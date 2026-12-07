@@ -28,14 +28,10 @@ dice cosa gli piace o no. In breve:
 - `android/app/debug.keystore`: chiave di firma fissa, così gli aggiornamenti si installano sopra la versione precedente.
 - Pulsante "Invia le novità a Claude" nell'app: apre una issue GitHub precompilata con etichetta `preferenza`.
 
-## Primi passi da fare (non ancora fatti)
-1. `git init -b main`, primo commit.
-2. Creare il repository **pubblico** e fare il push:
-   `gh repo create bologna-today --public --source=. --push`
-3. Creare l'etichetta per le preferenze: `gh label create preferenza --color B9853A`
-4. Controllare che il workflow "Build APK" vada a buon fine (`gh run watch`). L'APK non è mai stato
-   compilato finora: se fallisce, leggi il log (`gh run view --log-failed`) e correggi.
-5. Dire all'utente dove scaricare l'APK: pagina Releases del repository → `BolognaToday.apk`.
+## Stato
+Repository pubblico: https://github.com/Erevs26/bologna-today (creato il 7 dicembre 2026).
+Etichetta `preferenza` creata. Primo APK compilato e pubblicato nella release `latest`:
+https://github.com/Erevs26/bologna-today/releases/download/latest/BolognaToday.apk
 
 ## Aggiornamento settimanale degli eventi
 Comando pronto: `/aggiorna-eventi` (file `.claude/commands/aggiorna-eventi.md`). L'ideale è farlo
