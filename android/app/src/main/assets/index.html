@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bologna Today</title>
+<style>
+  :root {
+    --bg: #FBF7F2;
+    --card: #FFFFFF;
+    --ink: #2B2320;
+    --muted: #85786F;
+    --line: #ECE3D9;
+    --accent: #7A2E1F;
+    --accent-soft: #F6E7E1;
+    --gold: #B9853A;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 16px; }
+  header { background: var(--accent); color: #fff; padding: 18px 18px 14px; position: sticky; top: 0; z-index: 5; }
+  header .row { display: flex; align-items: center; justify-content: space-between; }
+  header h1 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: .2px; }
+  header .sub { font-size: 12.5px; opacity: .8; margin-top: 3px; }
+  .icon-btn { background: rgba(255,255,255,.15); border: 0; color: #fff; border-radius: 10px;
+    padding: 8px 12px; font-size: 14px; }
+  main { padding: 14px 14px 96px; }
+  .chips { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 12px; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex: 0 0 auto; border: 1px solid var(--line); background: var(--card); color: var(--ink);
+    padding: 8px 14px; border-radius: 999px; font-size: 14px; }
+  .chip.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted);
+    margin: 18px 4px 10px; font-weight: 600; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 14px 15px 12px; margin-bottom: 10px; }
+  .meta-top { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .badge { background: var(--accent-soft); color: var(--accent); font-weight: 600; font-size: 11px;
+    padding: 2px 8px; border-radius: 999px; }
+  .card h3 { margin: 0 0 6px; font-size: 17px; line-height: 1.25; }
+  .when { font-weight: 600; font-size: 14px; color: var(--accent); }
+  .where { font-size: 14px; color: var(--muted); margin-top: 2px; }
+  .desc { font-size: 14.5px; line-height: 1.45; margin: 8px 0 4px; }
+  .verify { font-size: 12px; color: var(--gold); margin-top: 4px; }
+  .actions { display: flex; gap: 8px; margin-top: 10px; }
+  .btn { flex: 1; border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+    border-radius: 12px; padding: 10px 8px; font-size: 14px; font-weight: 600; }
+  .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn.liked { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-soft); }
+  .empty { color: var(--muted); font-size: 14px; padding: 8px 4px 14px; }
+  nav { position: fixed; bottom: 0; left: 0; right: 0; display: flex; background: var(--card);
+    border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); z-index: 5; }
+  nav button { flex: 1; border: 0; background: none; padding: 14px 0 16px; font-size: 14px;
+    color: var(--muted); font-weight: 600; }
+  nav button.on { color: var(--accent); }
+  label { display: block; font-size: 13px; color: var(--muted); margin: 10px 0 4px; }
+  input, textarea, select { width: 100%; border: 1px solid var(--line); border-radius: 10px;
+    padding: 11px 12px; font: inherit; background: var(--bg); color: var(--ink); }
+  textarea { min-height: 70px; resize: vertical; }
+  .pref { display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .pref:last-child { border-bottom: 0; }
+  .pref small { color: var(--muted); display: block; font-size: 12.5px; }
+  .x { border: 0; background: none; color: var(--muted); font-size: 20px; padding: 4px 8px; }
+  .note { font-size: 13px; color: var(--muted); line-height: 1.45; }
+  .toast { position: fixed; left: 50%; bottom: 80px; transform: translateX(-50%); background: var(--ink);
+    color: #fff; padding: 10px 16px; border-radius: 12px; font-size: 14px; opacity: 0;
+    transition: opacity .25s; pointer-events: none; z-index: 10; max-width: 90%; text-align: center; }
+  .toast.show { opacity: 1; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<header>
+  <div class="row">
+    <div>
+      <h1>Bologna Today</h1>
+      <div class="sub" id="updated">Caricamento…</div>
+    </div>
+    <button class="icon-btn" id="refresh">Aggiorna</button>
+  </div>
+</header>
+
+<main>
+  <section id="view-events">
+    <div class="chips" id="chips"></div>
+    <div id="list"></div>
+  </section>
+
+  <section id="view-prefs" class="hidden">
+    <h2>Ho visto un evento che mi piaceva</h2>
+    <div class="card">
+      <label for="f-name">Nome dell'evento</label>
+      <input id="f-name" placeholder="Es. Fiera del vinile di Modena">
+      <label for="f-link">Link (facoltativo)</label>
+      <input id="f-link" type="url" placeholder="https://…">
+      <label for="f-type">Che tipo di evento è / cosa ti è piaciuto</label>
+      <textarea id="f-type" placeholder="Es. fiera di dischi usati, mi piacciono quelle grandi"></textarea>
+      <div class="actions"><button class="btn primary" id="f-save">Salva in memoria</button></div>
+    </div>
+
+    <h2>Tipi di evento che ti piacciono</h2>
+    <div class="card" id="prefs"></div>
+
+    <div class="actions" style="margin-top:4px">
+      <button class="btn primary" id="send">Invia le novità a Claude</button>
+    </div>
+    <p class="note" style="margin:10px 4px">Le preferenze restano salvate sul telefono e fanno salire in cima gli eventi simili.
+      "Invia le novità a Claude" apre GitHub con un messaggio già scritto: premi <b>Submit</b> e
+      al prossimo aggiornamento settimanale Claude le userà per cercare eventi adatti a te.</p>
+  </section>
+</main>
+
+<nav>
+  <button id="tab-events" class="on">Eventi</button>
+  <button id="tab-prefs">Le mie preferenze</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  // Il nome del repository viene inserito automaticamente durante la build su GitHub
+  var REPO = "__REPO__";
+  var HAS_REPO = REPO.indexOf("/") > 0 && REPO.indexOf("__") !== 0;
+  var DATA_URL = "https://raw.githubusercontent.com/" + REPO + "/main/data/events.json";
+  var FALLBACK = /*__FALLBACK__*/null;
+
+  var COLORS = { antiquariato: "#7A2E1F", usato: "#3F6B5B", fiere: "#B9853A", collezionismo: "#4B5D8C", laboratori: "#8C4B7A" };
+
+  var store = {
+    get: function (k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  };
+
+  var data = null;
+  var filter = "tutti";
+  var likes = store.get("bt_likes", []);        // [{tipo, categoria, esempio, sent}]
+  var reports = store.get("bt_reports", []);    // [{nome, link, tipo, data, sent}]
+
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function toast(msg) { var t = $("toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove("show"); }, 2200); }
+  function openUrl(u) { if (window.AndroidBridge) window.AndroidBridge.openUrl(u); else window.open(u, "_blank"); }
+
+  function iso(d) { var m = d.getMonth() + 1, g = d.getDate();
+    return d.getFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (g < 10 ? "0" : "") + g; }
+  var today = new Date(); today.setHours(0, 0, 0, 0);
+  var TODAY = iso(today);
+  // weekend in arrivo (se oggi è sabato o domenica, quello in corso)
+  var dow = today.getDay();
+  var sat = new Date(today); sat.setDate(today.getDate() + (dow === 0 ? -1 : 6 - dow));
+  var sun = new Date(sat); sun.setDate(sat.getDate() + 1);
+  var SAT = iso(sat), SUN = iso(sun);
+
+  function endOf(e) { return e.fine || e.inizio; }
+  function isPast(e) { return e.inizio && endOf(e) < TODAY; }
+  function inWeekend(e) { return e.inizio && e.inizio <= SUN && endOf(e) >= SAT && endOf(e) >= TODAY; }
+  function isLikedType(e) { return likes.some(function (l) { return l.tipo === e.tipo; }); }
+  function catName(id) { var c = (data.categorie || []).filter(function (x) { return x.id === id; })[0]; return c ? c.nome : id; }
+
+  function fmtDate(s) { var p = s.split("-"); return p[2] + "/" + p[1] + "/" + p[0]; }
+
+  function load(force) {
+    var cached = store.get("bt_data", null);
+    if (!data) data = cached || FALLBACK;
+    if (data) render();
+    if (!HAS_REPO) { if (!data) $("updated").textContent = "Nessun dato disponibile"; return; }
+    fetch(DATA_URL + "?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) { data = j; store.set("bt_data", j); render(); if (force) toast("Eventi aggiornati"); })
+      .catch(function () { if (force) toast("Senza connessione: mostro gli ultimi eventi salvati"); });
+  }
+
+  function render() {
+    $("updated").textContent = data.aggiornato ? "Aggiornato il " + fmtDate(data.aggiornato) : "";
+    renderChips(); renderList(); renderPrefs();
+  }
+
+  function renderChips() {
+    var cats = [{ id: "tutti", nome: "Tutti" }].concat(data.categorie || []);
+    if (likes.length) cats.splice(1, 0, { id: "pertee", nome: "Per te" });
+    $("chips").innerHTML = cats.map(function (c) {
+      return '<button class="chip' + (filter === c.id ? " on" : "") + '" data-f="' + esc(c.id) + '">' + esc(c.nome) + "</button>";
+    }).join("");
+  }
+
+  function card(e) {
+    var liked = isLikedType(e);
+    return '<div class="card">' +
+      '<div class="meta-top"><span class="dot" style="background:' + (COLORS[e.categoria] || "#999") + '"></span>' +
+      esc(catName(e.categoria)) + " · " + esc(e.tipo) + (liked ? ' <span class="badge">Per te</span>' : "") + "</div>" +
+      "<h3>" + esc(e.titolo) + "</h3>" +
+      '<div class="when">' + esc(e.quando) + "</div>" +
+      '<div class="where">' + esc(e.luogo) + (e.zona ? " · " + esc(e.zona) : "") + "</div>" +
+      (e.descrizione ? '<p class="desc">' + esc(e.descrizione) + "</p>" : "") +
+      (e.da_verificare ? '<div class="verify">Date o orari da verificare sul sito</div>' : "") +
+      '<div class="actions">' +
+      (e.link ? '<button class="btn primary" data-open="' + esc(e.link) + '">Vai al sito</button>' : "") +
+      '<button class="btn' + (liked ? " liked" : "") + '" data-like="' + esc(e.id) + '">' +
+      (liked ? "♥ Salvato" : "♡ Mi piace") + "</button></div></div>";
+  }
+
+  function renderList() {
+    var ev = (data.eventi || []).filter(function (e) { return !isPast(e); });
+    if (filter === "pertee") ev = ev.filter(isLikedType);
+    else if (filter !== "tutti") ev = ev.filter(function (e) { return e.categoria === filter; });
+
+    var dated = ev.filter(function (e) { return e.inizio; }).sort(function (a, b) {
+      var sa = a.inizio < TODAY ? TODAY : a.inizio, sb = b.inizio < TODAY ? TODAY : b.inizio;
+      if (sa !== sb) return sa < sb ? -1 : 1;
+      return (isLikedType(b) ? 1 : 0) - (isLikedType(a) ? 1 : 0);
+    });
+    var weekend = dated.filter(inWeekend);
+    var later = dated.filter(function (e) { return !inWeekend(e); });
+    var tba = ev.filter(function (e) { return !e.inizio; });
+
+    var html = "";
+    html += "<h2>Questo weekend · " + fmtDate(SAT).slice(0, 5) + "–" + fmtDate(SUN).slice(0, 5) + "</h2>";
+    html += weekend.length ? weekend.map(card).join("") : '<div class="empty">Niente in questa categoria per il weekend.</div>';
+    if (later.length) html += "<h2>Prossimamente</h2>" + later.map(card).join("");
+    if (tba.length) html += "<h2>Date da annunciare</h2>" + tba.map(card).join("");
+    $("list").innerHTML = html;
+  }
+
+  function renderPrefs() {
+    var rows = likes.map(function (l, i) {
+      return '<div class="pref"><div>' + esc(l.tipo) + "<small>" + esc(catName(l.categoria)) +
+        (l.esempio ? " · es. " + esc(l.esempio) : "") + (l.sent ? " · inviato" : "") +
+        '</small></div><button class="x" data-unlike="' + i + '" aria-label="Rimuovi">×</button></div>';
+    }).concat(reports.map(function (r, i) {
+      return '<div class="pref"><div>' + esc(r.nome) + "<small>" + esc(r.tipo || "segnalazione") +
+        (r.sent ? " · inviato" : "") + '</small></div><button class="x" data-unreport="' + i + '" aria-label="Rimuovi">×</button></div>';
+    }));
+    $("prefs").innerHTML = rows.length ? rows.join("") :
+      '<div class="empty">Ancora niente. Tocca "♡ Mi piace" su un evento, o segnalane uno qui sopra.</div>';
+  }
+
+  function toggleLike(id) {
+    var e = data.eventi.filter(function (x) { return x.id === id; })[0]; if (!e) return;
+    var i = likes.findIndex(function (l) { return l.tipo === e.tipo; });
+    if (i >= 0) { likes.splice(i, 1); toast("Tipo rimosso dalle preferenze"); }
+    else { likes.push({ tipo: e.tipo, categoria: e.categoria, esempio: e.titolo, sent: false }); toast("Salvato: ti mostrerò più eventi così"); }
+    store.set("bt_likes", likes); render();
+  }
+
+  function sendToClaude() {
+    var nl = likes.filter(function (l) { return !l.sent; });
+    var nr = reports.filter(function (r) { return !r.sent; });
+    if (!nl.length && !nr.length) { toast("Nessuna novità da inviare"); return; }
+    if (!HAS_REPO) { toast("Invio non disponibile in questa versione"); return; }
+    var body = "Nuove preferenze dall'app Bologna Today:\n\n";
+    if (nl.length) body += "Tipi di evento che mi piacciono:\n" + nl.map(function (l) {
+      return "- " + l.tipo + " (" + catName(l.categoria) + (l.esempio ? ", es. " + l.esempio : "") + ")"; }).join("\n") + "\n\n";
+    if (nr.length) body += "Eventi visti che mi sono piaciuti:\n" + nr.map(function (r) {
+      return "- " + r.nome + (r.tipo ? " — " + r.tipo : "") + (r.link ? " — " + r.link : ""); }).join("\n") + "\n";
+    var url = "https://github.com/" + REPO + "/issues/new?labels=preferenza&title=" +
+      encodeURIComponent("Preferenze " + fmtDate(TODAY)) + "&body=" + encodeURIComponent(body);
+    nl.forEach(function (l) { l.sent = true; }); nr.forEach(function (r) { r.sent = true; });
+    store.set("bt_likes", likes); store.set("bt_reports", reports); renderPrefs();
+    openUrl(url);
+  }
+
+  document.addEventListener("click", function (ev) {
+    var t = ev.target.closest("button"); if (!t) return;
+    if (t.dataset.f) { filter = t.dataset.f; renderChips(); renderList(); window.scrollTo(0, 0); }
+    else if (t.dataset.open) openUrl(t.dataset.open);
+    else if (t.dataset.like) toggleLike(t.dataset.like);
+    else if (t.dataset.unlike) { likes.splice(+t.dataset.unlike, 1); store.set("bt_likes", likes); render(); }
+    else if (t.dataset.unreport) { reports.splice(+t.dataset.unreport, 1); store.set("bt_reports", reports); renderPrefs(); }
+  });
+
+  $("refresh").onclick = function () { load(true); };
+  $("send").onclick = sendToClaude;
+  $("f-save").onclick = function () {
+    var nome = $("f-name").value.trim(), link = $("f-link").value.trim(), tipo = $("f-type").value.trim();
+    if (!nome && !tipo) { toast("Scrivi almeno il nome o il tipo di evento"); return; }
+    reports.push({ nome: nome || tipo, link: link, tipo: tipo, data: TODAY, sent: false });
+    store.set("bt_reports", reports);
+    $("f-name").value = $("f-link").value = $("f-type").value = "";
+    renderPrefs(); toast("Salvato in memoria");
+  };
+
+  function show(view) {
+    $("view-events").classList.toggle("hidden", view !== "events");
+    $("view-prefs").classList.toggle("hidden", view !== "prefs");
+    $("tab-events").classList.toggle("on", view === "events");
+    $("tab-prefs").classList.toggle("on", view === "prefs");
+    window.scrollTo(0, 0);
+  }
+  $("tab-events").onclick = function () { show("events"); };
+  $("tab-prefs").onclick = function () { show("prefs"); };
+
+  load(false);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'android/**'
+      - '.github/workflows/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Inserisci repository e dati iniziali nella pagina
+        run: |
+          python3 - <<'EOF'
+          import json, os
+          p = 'android/app/src/main/assets/index.html'
+          html = open(p, encoding='utf-8').read()
+          data = json.dumps(json.load(open('data/events.json', encoding='utf-8')), ensure_ascii=False)
+          html = html.replace('__REPO__', os.environ['GITHUB_REPOSITORY'])
+          html = html.replace('/*__FALLBACK__*/null', data.replace('</', '<\\/'))
+          open(p, 'w', encoding='utf-8').write(html)
+          EOF
+
+      - name: Compila
+        working-directory: android
+        run: gradle assembleDebug --no-daemon
+
+      - name: Prepara file
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk BolognaToday.apk
+
+      - name: Pubblica nella release "latest"
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Bologna Today – ultima versione
+          body: Scarica **BolognaToday.apk** qui sotto e aprilo sul telefono Android per installarlo o aggiornarlo.
+          files: BolognaToday.apk
+          make_latest: true
