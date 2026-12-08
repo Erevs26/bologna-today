@@ -1,0 +1,144 @@
+{
+  "macro": [
+    { "id": "antiquariato", "nome": "Antiquariato", "colore": "#7A2E1F", "sotto": [
+      { "id": "mercato-antiquario", "nome": "Mercati dell'antiquariato" },
+      { "id": "fiera-antiquariato", "nome": "Grandi fiere dell'antiquariato" },
+      { "id": "modernariato", "nome": "Modernariato e design '50-'80" },
+      { "id": "pulci", "nome": "Mercatini delle pulci" },
+      { "id": "stampe-antiche", "nome": "Stampe, mappe e quadri antichi" },
+      { "id": "orologi-gioielli", "nome": "Orologi e gioielli d'epoca" },
+      { "id": "mobili-antichi", "nome": "Mobili antichi" },
+      { "id": "restauro", "nome": "Restauro e mestieri antichi" }
+    ]},
+    { "id": "usato", "nome": "Usato e vintage", "colore": "#3F6B5B", "sotto": [
+      { "id": "mercatino-usato", "nome": "Mercatini dell'usato" },
+      { "id": "vintage-abbigliamento", "nome": "Abbigliamento vintage" },
+      { "id": "car-boot", "nome": "Car boot sale" },
+      { "id": "mercato-riuso", "nome": "Mercatini del riuso" },
+      { "id": "svuota-cantine", "nome": "Svuota cantine e garage sale" },
+      { "id": "swap-baratto", "nome": "Swap party e baratto" },
+      { "id": "usato-bambini", "nome": "Usato per bambini" },
+      { "id": "mercatino-libri", "nome": "Bancarelle di libri usati" }
+    ]},
+    { "id": "fiere", "nome": "Fiere", "colore": "#B9853A", "sotto": [
+      { "id": "fiera-tattoo", "nome": "Tatuaggio" },
+      { "id": "fiera-fumetto-cosplay", "nome": "Fumetto e cosplay" },
+      { "id": "fiera-videogiochi", "nome": "Videogiochi e nerd" },
+      { "id": "fiera-elettronica", "nome": "Elettronica e radioamatori" },
+      { "id": "fiera-giochi-tavolo", "nome": "Giochi da tavolo" },
+      { "id": "fiera-motori", "nome": "Auto e moto d'epoca" },
+      { "id": "fiera-agricola", "nome": "Agricoltura e macchine" },
+      { "id": "fiera-casa", "nome": "Casa, arredo e sposi" },
+      { "id": "fiera-animali", "nome": "Animali" },
+      { "id": "fiera-minerali", "nome": "Minerali e fossili" },
+      { "id": "fiera-libro", "nome": "Libri ed editoria" },
+      { "id": "fiera-caccia-pesca", "nome": "Caccia, pesca e outdoor" }
+    ]},
+    { "id": "collezionismo", "nome": "Collezionismo", "colore": "#4B5D8C", "sotto": [
+      { "id": "dischi", "nome": "Dischi e vinili" },
+      { "id": "libri-antichi", "nome": "Libri antichi" },
+      { "id": "fumetti-collezione", "nome": "Fumetti da collezione" },
+      { "id": "francobolli", "nome": "Francobolli" },
+      { "id": "monete", "nome": "Monete e banconote" },
+      { "id": "cartoline", "nome": "Cartoline e foto d'epoca" },
+      { "id": "modellismo", "nome": "Modellismo e trenini" },
+      { "id": "giocattoli-epoca", "nome": "Giocattoli d'epoca" },
+      { "id": "militaria", "nome": "Militaria" },
+      { "id": "figurine", "nome": "Figurine e carte da gioco" }
+    ]},
+    { "id": "laboratori", "nome": "Laboratori e corsi", "colore": "#8C4B7A", "sotto": [
+      { "id": "lab-ceramica", "nome": "Ceramica" },
+      { "id": "lab-legno", "nome": "Falegnameria e intaglio" },
+      { "id": "lab-cucina", "nome": "Cucina" },
+      { "id": "lab-pittura", "nome": "Pittura e disegno" },
+      { "id": "lab-fotografia", "nome": "Fotografia" },
+      { "id": "lab-giardinaggio", "nome": "Orto e giardinaggio" },
+      { "id": "repair-cafe", "nome": "Riparazioni (repair café)" },
+      { "id": "lab-cucito", "nome": "Cucito e maglia" },
+      { "id": "lab-maker", "nome": "Elettronica e maker" },
+      { "id": "lab-vino-birra", "nome": "Vino, birra e distillati fatti in casa" }
+    ]},
+    { "id": "musica", "nome": "Musica dal vivo", "colore": "#C0583A", "sotto": [
+      { "id": "musica-rock", "nome": "Rock e pop" },
+      { "id": "musica-jazz", "nome": "Jazz e blues" },
+      { "id": "musica-classica", "nome": "Classica e opera" },
+      { "id": "musica-liscio", "nome": "Liscio e musica popolare" },
+      { "id": "musica-elettronica", "nome": "DJ e musica elettronica" },
+      { "id": "musica-cori", "nome": "Cori e bande" },
+      { "id": "musica-cantautori", "nome": "Cantautori" },
+      { "id": "karaoke", "nome": "Karaoke e open mic" }
+    ]},
+    { "id": "arte", "nome": "Arte e cultura", "colore": "#5B6B3F", "sotto": [
+      { "id": "grandi-mostre", "nome": "Grandi mostre d'arte" },
+      { "id": "mostre-foto", "nome": "Mostre di fotografia" },
+      { "id": "fiera-arte", "nome": "Fiere d'arte" },
+      { "id": "musei-eventi", "nome": "Musei: aperture ed eventi speciali" },
+      { "id": "visite-guidate", "nome": "Visite guidate in città" },
+      { "id": "conferenze", "nome": "Conferenze e incontri" },
+      { "id": "presentazioni-libri", "nome": "Presentazioni di libri" },
+      { "id": "architettura", "nome": "Ville, castelli e architettura" },
+      { "id": "storia-locale", "nome": "Storia locale" }
+    ]},
+    { "id": "spettacoli", "nome": "Spettacoli", "colore": "#6B3F5B", "sotto": [
+      { "id": "teatro", "nome": "Teatro (prosa)" },
+      { "id": "teatro-dialettale", "nome": "Teatro dialettale" },
+      { "id": "cabaret", "nome": "Cabaret e comici" },
+      { "id": "cinema", "nome": "Cinema e rassegne" },
+      { "id": "danza", "nome": "Danza e balletto" },
+      { "id": "circo", "nome": "Circo e artisti di strada" },
+      { "id": "musical", "nome": "Musical" },
+      { "id": "burattini", "nome": "Burattini e spettacoli per bambini" }
+    ]},
+    { "id": "cibo", "nome": "Cibo e vino", "colore": "#9A6A2F", "sotto": [
+      { "id": "sagre", "nome": "Sagre" },
+      { "id": "cantine-aperte", "nome": "Cantine aperte e vino" },
+      { "id": "mercati-contadini", "nome": "Mercati contadini" },
+      { "id": "street-food", "nome": "Street food" },
+      { "id": "degustazioni", "nome": "Degustazioni guidate" },
+      { "id": "birra-artigianale", "nome": "Birra artigianale" },
+      { "id": "fiere-gastronomiche", "nome": "Fiere enogastronomiche" },
+      { "id": "cene-tema", "nome": "Cene a tema" }
+    ]},
+    { "id": "tradizioni", "nome": "Tradizioni e feste", "colore": "#A0442F", "sotto": [
+      { "id": "rievocazioni", "nome": "Rievocazioni storiche" },
+      { "id": "feste-paese", "nome": "Feste di paese" },
+      { "id": "carnevale", "nome": "Carnevale" },
+      { "id": "palio", "nome": "Palii e giostre" },
+      { "id": "fuochi", "nome": "Fuochi d'artificio" },
+      { "id": "feste-religiose", "nome": "Feste religiose e processioni" },
+      { "id": "presepi", "nome": "Presepi e presepi viventi" },
+      { "id": "mercatini-natale", "nome": "Mercatini di Natale" },
+      { "id": "mercatini-artigianato", "nome": "Mercatini di artigianato creativo" }
+    ]},
+    { "id": "natura", "nome": "Natura e all'aperto", "colore": "#2F7A5B", "sotto": [
+      { "id": "escursioni", "nome": "Escursioni guidate" },
+      { "id": "passeggiate", "nome": "Passeggiate facili" },
+      { "id": "cicloturismo", "nome": "Giri in bici" },
+      { "id": "giardini-aperti", "nome": "Giardini e orti aperti" },
+      { "id": "fiere-fiori", "nome": "Mostre di fiori e piante" },
+      { "id": "stelle", "nome": "Osservazione delle stelle" },
+      { "id": "fiume-lago", "nome": "Gite su fiume e lago" },
+      { "id": "animali-natura", "nome": "Fattorie e animali" }
+    ]},
+    { "id": "sport", "nome": "Sport", "colore": "#2F5B7A", "sotto": [
+      { "id": "calcio", "nome": "Partite di calcio" },
+      { "id": "basket-volley", "nome": "Basket e pallavolo" },
+      { "id": "corse", "nome": "Corse e camminate non competitive" },
+      { "id": "ciclismo-gare", "nome": "Gare di ciclismo" },
+      { "id": "motori-gare", "nome": "Gare di auto e moto" },
+      { "id": "sport-prova", "nome": "Sport da provare" },
+      { "id": "tornei", "nome": "Tornei (bocce, carte, scacchi)" },
+      { "id": "raduni-auto-moto", "nome": "Raduni di auto e moto" }
+    ]},
+    { "id": "altro", "nome": "Altro", "colore": "#6F6F6F", "sotto": [
+      { "id": "ballo", "nome": "Serate di ballo" },
+      { "id": "famiglie", "nome": "Eventi per famiglie" },
+      { "id": "tecnologia", "nome": "Tecnologia e scienza" },
+      { "id": "benessere", "nome": "Yoga e benessere" },
+      { "id": "volontariato", "nome": "Volontariato" },
+      { "id": "tombole", "nome": "Tombole e giochi di società" },
+      { "id": "fotografia-uscite", "nome": "Uscite fotografiche" },
+      { "id": "lingue", "nome": "Serate di lingue e culture" }
+    ]}
+  ]
+}

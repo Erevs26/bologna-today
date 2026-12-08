@@ -75,6 +75,19 @@ public class MainActivity extends Activity {
         public void openUrl(final String url) {
             runOnUiThread(() -> openExternal(url));
         }
+
+        @JavascriptInterface
+        public void share(final String text) {
+            runOnUiThread(() -> {
+                Intent i = new Intent(Intent.ACTION_SEND);
+                i.setType("text/plain");
+                i.putExtra(Intent.EXTRA_TEXT, text);
+                try {
+                    startActivity(Intent.createChooser(i, "Invia i tuoi gusti"));
+                } catch (ActivityNotFoundException ignored) {
+                }
+            });
+        }
     }
 
     @Override

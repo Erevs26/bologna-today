@@ -1,0 +1,41 @@
+{
+  "aree": [
+    { "id": "bologna", "nome": "Bologna e dintorni" },
+    { "id": "mareno", "nome": "Mareno di Piave e dintorni" }
+  ],
+  "profili": [
+    {
+      "id": "alessandro",
+      "nome": "Alessandro",
+      "citta": "Bologna",
+      "area": "bologna",
+      "lat": 44.4949, "lon": 11.3426,
+      "km": 80,
+      "personalizza_subito": true,
+      "preselezione": {
+        "piace": ["antiquariato/*", "usato/*", "fiere/*", "collezionismo/*", "laboratori/*"],
+        "no": ["musica/*", "mercatini-natale", "mercatini-artigianato", "swap-baratto"]
+      }
+    },
+    {
+      "id": "ezio",
+      "nome": "Ezio",
+      "citta": "Mareno di Piave",
+      "area": "mareno",
+      "lat": 45.8406, "lon": 12.3517,
+      "km": 40,
+      "personalizza_subito": false,
+      "preselezione": { "piace": [], "no": [] }
+    },
+    {
+      "id": "gabriella",
+      "nome": "Gabriella",
+      "citta": "Mareno di Piave",
+      "area": "mareno",
+      "lat": 45.8406, "lon": 12.3517,
+      "km": 40,
+      "personalizza_subito": false,
+      "preselezione": { "piace": [], "no": [] }
+    }
+  ]
+}

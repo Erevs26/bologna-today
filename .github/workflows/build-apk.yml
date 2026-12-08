@@ -15,9 +15,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
@@ -26,17 +26,27 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Inserisci repository e dati iniziali nella pagina
+      - name: Inserisci repository, chiave e dati iniziali nella pagina
+        env:
+          ISSUE_TOKEN: ${{ secrets.ISSUE_TOKEN }}
         run: |
-          python3 - <<'EOF'
-          import json, os
+          python3 - <<'PY'
+          import json, os, glob
           p = 'android/app/src/main/assets/index.html'
           html = open(p, encoding='utf-8').read()
-          data = json.dumps(json.load(open('data/events.json', encoding='utf-8')), ensure_ascii=False)
+          load = lambda f: json.load(open(f, encoding='utf-8'))
+          bundle = {
+              'profili': load('data/profili.json'),
+              'categorie': load('data/categorie.json'),
+              'eventi': {os.path.basename(f)[:-5]: load(f) for f in glob.glob('data/eventi/*.json')},
+          }
+          data = json.dumps(bundle, ensure_ascii=False)
           html = html.replace('__REPO__', os.environ['GITHUB_REPOSITORY'])
-          html = html.replace('/*__FALLBACK__*/null', data.replace('</', '<\\/'))
+          html = html.replace('"__TOKEN__"', json.dumps(os.environ.get('ISSUE_TOKEN', '')))
+          html = html.replace('/*__FALLBACK__*/null', data.replace('</', '<\/'))
           open(p, 'w', encoding='utf-8').write(html)
-          EOF
+          print('chiave per invio automatico:', 'presente' if os.environ.get('ISSUE_TOKEN') else 'assente')
+          PY
 
       - name: Compila
         working-directory: android
