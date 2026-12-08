@@ -357,7 +357,7 @@
   var START = ["welcome", "who", "city", "km", "tastes", "done"];
 
   function openWizard(mode, step) {
-    W.mode = mode; W.list = mode === "start" ? START : [step]; W.i = 0; W.open = {};
+    W.mode = mode; W.list = mode === "start" ? START : [step]; W.i = 0; W.open = {}; W.shown = null;
     W.d = st ? { who: profile.id, citta: st.citta, lat: st.lat, lon: st.lon, km: st.km, piace: JSON.parse(JSON.stringify(st.piace)) }
              : { who: null, citta: null, lat: null, lon: null, km: 50, piace: {} };
     W.other = false;
@@ -424,7 +424,9 @@
         (HAS_TOKEN ? "" : '<p class="help">Premendo «Inizia» ' + (p && p.proprietario ? "si aprirà GitHub: premi <b>Submit</b>." :
           "si aprirà l'elenco delle app: scegli <b>WhatsApp</b>, poi <b>Alessandro</b>, e premi invia.") + "</p>");
     }
-    $("wiz-body").innerHTML = h; $("wizard").scrollTop = 0;
+    // torna in cima solo quando si cambia passo, non quando si apre un argomento
+    var key = W.mode + W.i, wz = $("wizard"), top = wz.scrollTop;
+    $("wiz-body").innerHTML = h; wz.scrollTop = W.shown === key ? top : 0; W.shown = key;
     var last = W.i === W.list.length - 1;
     $("wiz-back").textContent = W.mode === "edit" ? "Annulla" : "Indietro";
     $("wiz-back").classList.toggle("hidden", W.mode === "start" && W.i === 0);
