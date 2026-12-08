@@ -1,41 +1,16 @@
 {
-  "aree": [
-    { "id": "bologna", "nome": "Bologna e dintorni" },
-    { "id": "mareno", "nome": "Mareno di Piave e dintorni" }
-  ],
   "profili": [
-    {
-      "id": "alessandro",
-      "nome": "Alessandro",
-      "citta": "Bologna",
-      "area": "bologna",
-      "lat": 44.4949, "lon": 11.3426,
-      "km": 80,
-      "personalizza_subito": true,
-      "preselezione": {
-        "piace": ["antiquariato/*", "usato/*", "fiere/*", "collezionismo/*", "laboratori/*"],
-        "no": ["musica/*", "mercatini-natale", "mercatini-artigianato", "swap-baratto"]
-      }
-    },
-    {
-      "id": "ezio",
-      "nome": "Ezio",
-      "citta": "Mareno di Piave",
-      "area": "mareno",
-      "lat": 45.8406, "lon": 12.3517,
-      "km": 40,
-      "personalizza_subito": false,
-      "preselezione": { "piace": [], "no": [] }
-    },
-    {
-      "id": "gabriella",
-      "nome": "Gabriella",
-      "citta": "Mareno di Piave",
-      "area": "mareno",
-      "lat": 45.8406, "lon": 12.3517,
-      "km": 40,
-      "personalizza_subito": false,
-      "preselezione": { "piace": [], "no": [] }
-    }
+    { "id": "alessandro", "nome": "Alessandro", "citta": "Bologna", "lat": 44.4949, "lon": 11.3426, "km": 50, "proprietario": true },
+    { "id": "ezio", "nome": "Ezio", "citta": "Mareno di Piave", "lat": 45.8406, "lon": 12.3517, "km": 50 },
+    { "id": "gabriella", "nome": "Gabriella", "citta": "Mareno di Piave", "lat": 45.8406, "lon": 12.3517, "km": 50 }
+  ],
+  "citta_suggerite": [
+    { "nome": "Bologna", "lat": 44.4949, "lon": 11.3426 },
+    { "nome": "Mareno di Piave", "lat": 45.8406, "lon": 12.3517 },
+    { "nome": "Conegliano", "lat": 45.8868, "lon": 12.2972 },
+    { "nome": "Treviso", "lat": 45.6669, "lon": 12.2430 },
+    { "nome": "Vittorio Veneto", "lat": 45.9877, "lon": 12.2985 },
+    { "nome": "Modena", "lat": 44.6471, "lon": 10.9252 },
+    { "nome": "Ferrara", "lat": 44.8381, "lon": 11.6198 }
   ]
 }

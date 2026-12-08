@@ -6,79 +6,95 @@
 <title>Bologna Today</title>
 <style>
   :root {
-    --bg: #FBF7F2; --card: #FFFFFF; --ink: #2B2320; --muted: #85786F; --line: #ECE3D9;
-    --accent: #7A2E1F; --accent-soft: #F6E7E1; --gold: #B9853A; --gold-soft: #FBF1DF;
-    --green: #3F6B5B; --green-soft: #E4EFEA;
+    --bg: #FBF7F2; --card: #FFFFFF; --ink: #2B2320; --muted: #7D7068; --line: #ECE3D9;
+    --accent: #7A2E1F; --accent-soft: #F6E7E1; --gold: #9A6A1F; --gold-soft: #FBF1DF;
+    --green: #2F6B55; --green-soft: #E2F0E9;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; background: var(--bg); color: var(--ink);
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 16px; }
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 17px; line-height: 1.4; }
+  button { font: inherit; cursor: pointer; }
   header { background: var(--accent); color: #fff; padding: 18px 18px 14px; position: sticky; top: 0; z-index: 5; }
   header .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-  header h1 { margin: 0; font-size: 21px; font-weight: 700; }
-  header .sub { font-size: 12.5px; opacity: .85; margin-top: 3px; }
-  .icon-btn { background: rgba(255,255,255,.15); border: 0; color: #fff; border-radius: 10px; padding: 8px 12px; font-size: 14px; }
-  main { padding: 14px 14px 96px; }
-  .chips { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 12px; scrollbar-width: none; }
-  .chips::-webkit-scrollbar { display: none; }
-  .chip { flex: 0 0 auto; border: 1px solid var(--line); background: var(--card); color: var(--ink);
-    padding: 8px 14px; border-radius: 999px; font-size: 14px; }
-  .chip.on { background: var(--ink); color: #fff; border-color: var(--ink); }
-  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin: 18px 4px 10px; font-weight: 600; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px 15px 12px; margin-bottom: 10px; }
+  header h1 { margin: 0; font-size: 22px; font-weight: 700; }
+  header .sub { font-size: 14px; opacity: .9; margin-top: 2px; }
+  .icon-btn { background: rgba(255,255,255,.18); border: 0; color: #fff; border-radius: 12px; padding: 10px 14px; font-size: 15px; }
+  main { padding: 14px 14px 100px; }
+  h2 { font-size: 14px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin: 22px 4px 6px; font-weight: 700; }
+  .help { font-size: 15px; color: var(--muted); margin: 0 4px 10px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px; margin-bottom: 12px; }
   .card.explore { background: var(--gold-soft); border-color: #EBD6B0; }
-  .meta-top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
-  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
-  .badge { background: var(--accent-soft); color: var(--accent); font-weight: 600; font-size: 11px; padding: 2px 8px; border-radius: 999px; }
-  .card h3 { margin: 0 0 6px; font-size: 17px; line-height: 1.25; }
-  .when { font-weight: 600; font-size: 14px; color: var(--accent); }
-  .where { font-size: 14px; color: var(--muted); margin-top: 2px; }
-  .desc { font-size: 14.5px; line-height: 1.45; margin: 8px 0 4px; }
-  .why { font-size: 14px; line-height: 1.4; margin: 8px 0 2px; font-style: italic; }
-  .verify { font-size: 12px; color: var(--gold); margin-top: 4px; }
-  .actions { display: flex; gap: 8px; margin-top: 10px; }
-  .btn { flex: 1; border: 1px solid var(--line); background: var(--bg); color: var(--ink);
-    border-radius: 12px; padding: 10px 8px; font-size: 14px; font-weight: 600; }
+  .card.notice { background: var(--green-soft); border-color: #C9E2D6; font-size: 16px; }
+  .meta-top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; font-size: 13.5px; color: var(--muted); margin-bottom: 6px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: 0 0 auto; }
+  .card h3 { margin: 0 0 6px; font-size: 19px; line-height: 1.25; }
+  .when { font-weight: 700; font-size: 16px; color: var(--accent); }
+  .where { font-size: 15.5px; color: var(--muted); margin-top: 2px; }
+  .desc { font-size: 16px; margin: 8px 0 4px; }
+  .why { font-size: 16px; margin: 8px 0 2px; font-style: italic; }
+  .verify { font-size: 13.5px; color: var(--gold); margin-top: 6px; }
+  .actions { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+  .btn { flex: 1; min-width: 120px; border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+    border-radius: 14px; padding: 14px 10px; font-size: 16px; font-weight: 700; }
   .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
   .btn.green { background: var(--green); color: #fff; border-color: var(--green); }
   .btn.liked { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-soft); }
-  .btn.small { flex: 0 0 auto; padding: 8px 12px; font-size: 13px; }
-  .empty { color: var(--muted); font-size: 14px; padding: 8px 4px 14px; }
+  .btn.small { flex: 0 0 auto; min-width: 0; padding: 10px 16px; font-size: 15px; }
+  .empty { color: var(--muted); font-size: 16px; padding: 6px 4px 14px; }
   nav { position: fixed; bottom: 0; left: 0; right: 0; display: flex; background: var(--card);
     border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); z-index: 5; }
-  nav button { flex: 1; border: 0; background: none; padding: 14px 0 16px; font-size: 14px; color: var(--muted); font-weight: 600; }
-  nav button.on { color: var(--accent); }
-  label { display: block; font-size: 13px; color: var(--muted); margin: 10px 0 4px; }
-  input, textarea { width: 100%; border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; font: inherit; background: var(--bg); color: var(--ink); }
-  input[type=range] { padding: 0; border: 0; background: none; accent-color: var(--accent); }
-  textarea { min-height: 70px; resize: vertical; }
-  .pref { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+  nav button { flex: 1; border: 0; background: none; padding: 16px 0 18px; font-size: 16px; color: var(--muted); font-weight: 700; }
+  nav button.on { color: var(--accent); box-shadow: inset 0 3px 0 var(--accent); }
+  input, textarea { width: 100%; border: 1px solid var(--line); border-radius: 12px; padding: 14px; font: inherit; background: var(--bg); color: var(--ink); }
+  textarea { min-height: 80px; resize: vertical; }
+  label { display: block; font-size: 15px; color: var(--muted); margin: 12px 0 6px; }
+  .setting { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .setting .val { font-size: 19px; font-weight: 700; }
+  .setting .exp { font-size: 15px; color: var(--muted); margin-top: 2px; }
+  .pref { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
   .pref:last-child { border-bottom: 0; }
-  .pref small { color: var(--muted); display: block; font-size: 12.5px; }
-  .x { border: 0; background: none; color: var(--muted); font-size: 20px; padding: 4px 8px; }
-  .note { font-size: 13px; color: var(--muted); line-height: 1.45; }
-  .toast { position: fixed; left: 50%; bottom: 80px; transform: translateX(-50%); background: var(--ink); color: #fff;
-    padding: 10px 16px; border-radius: 12px; font-size: 14px; opacity: 0; transition: opacity .25s; pointer-events: none; z-index: 30; max-width: 90%; text-align: center; }
+  .pref small { color: var(--muted); display: block; font-size: 14px; }
+  .x { border: 0; background: none; color: var(--muted); font-size: 24px; padding: 4px 10px; }
+  .toast { position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%); background: var(--ink); color: #fff;
+    padding: 12px 18px; border-radius: 14px; font-size: 16px; opacity: 0; transition: opacity .25s; pointer-events: none; z-index: 40; max-width: 90%; text-align: center; }
   .toast.show { opacity: 1; }
   .hidden { display: none !important; }
-  /* schermate a tutto schermo (scelta profilo, gusti) */
-  .screen { position: fixed; inset: 0; background: var(--bg); z-index: 20; overflow-y: auto; padding: 22px 16px 110px; }
-  .screen h1 { font-size: 24px; margin: 8px 4px 6px; color: var(--accent); }
-  .screen .lead { font-size: 15px; line-height: 1.45; color: var(--ink); margin: 0 4px 16px; }
-  .who { display: block; width: 100%; text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 16px;
-    padding: 16px; margin-bottom: 10px; font: inherit; color: var(--ink); }
-  .who b { font-size: 18px; display: block; }
-  .who span { font-size: 14px; color: var(--muted); }
-  .macro { margin: 18px 4px 8px; font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
-  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
-  .tag { border: 1px solid var(--line); background: var(--card); color: var(--ink); padding: 8px 12px; border-radius: 999px; font-size: 14px; }
+
+  /* ---------- benvenuto a passi ---------- */
+  .wizard { position: fixed; inset: 0; background: var(--bg); z-index: 20; overflow-y: auto; padding: 20px 18px 120px; }
+  .steps { display: flex; gap: 6px; margin: 4px 0 18px; }
+  .steps span { flex: 1; height: 6px; border-radius: 3px; background: var(--line); }
+  .steps span.on { background: var(--accent); }
+  .step-n { font-size: 14px; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
+  .wizard h1 { font-size: 27px; line-height: 1.2; margin: 0 0 10px; color: var(--accent); }
+  .wizard .lead { font-size: 18px; margin: 0 0 18px; }
+  .big-choice { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; background: var(--card);
+    border: 2px solid var(--line); border-radius: 18px; padding: 18px; margin-bottom: 12px; color: var(--ink); font-size: 19px; font-weight: 700; }
+  .big-choice small { display: block; font-size: 15px; font-weight: 400; color: var(--muted); }
+  .big-choice.on { border-color: var(--accent); background: var(--accent-soft); }
+  .big-choice .tick { margin-left: auto; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--line);
+    display: flex; align-items: center; justify-content: center; font-size: 18px; color: #fff; flex: 0 0 auto; }
+  .big-choice.on .tick { background: var(--accent); border-color: var(--accent); }
+  .theme { background: var(--card); border: 2px solid var(--line); border-radius: 18px; margin-bottom: 12px; overflow: hidden; }
+  .theme.has { border-color: var(--green); }
+  .theme-head { display: flex; align-items: center; gap: 12px; width: 100%; background: none; border: 0; padding: 16px; text-align: left; color: var(--ink); }
+  .theme-head b { font-size: 18px; display: block; }
+  .theme-head small { font-size: 14.5px; color: var(--muted); display: block; }
+  .theme-head .count { margin-left: auto; font-size: 14px; color: var(--green); font-weight: 700; white-space: nowrap; }
+  .theme-body { padding: 0 14px 16px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .tag { border: 2px solid var(--line); background: var(--bg); color: var(--ink); padding: 11px 15px; border-radius: 999px; font-size: 16px; }
   .tag.yes { background: var(--green); border-color: var(--green); color: #fff; }
-  .tag.no { background: #EDE7E2; border-color: #EDE7E2; color: var(--muted); text-decoration: line-through; }
-  .legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin: 0 4px 6px; }
+  .tag.yes::before { content: "✓ "; }
+  .warn { background: var(--gold-soft); border: 1px solid #EBD6B0; border-radius: 16px; padding: 14px 16px; font-size: 16px; margin: 14px 0; }
+  .summary div { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 17px; }
+  .summary div:last-child { border-bottom: 0; }
+  .summary span { color: var(--muted); font-size: 15px; display: block; }
   .bottom-bar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--card); border-top: 1px solid var(--line);
-    padding: 12px 14px calc(12px + env(safe-area-inset-bottom)); display: flex; gap: 8px; z-index: 21; }
-  .km { display: flex; align-items: center; gap: 12px; }
-  .km b { min-width: 64px; text-align: right; font-size: 15px; }
+    padding: 12px 14px calc(12px + env(safe-area-inset-bottom)); display: flex; gap: 10px; z-index: 21; }
+  .bottom-bar .btn { padding: 16px 10px; font-size: 17px; }
+  .km-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .km-grid .big-choice { flex-direction: column; align-items: flex-start; gap: 2px; margin: 0; }
+  .km-grid .big-choice b { font-size: 24px; }
 </style>
 </head>
 <body>
@@ -86,7 +102,7 @@
   <div class="row">
     <div>
       <h1 id="hello">Bologna Today</h1>
-      <div class="sub" id="updated">Caricamento…</div>
+      <div class="sub" id="updated"></div>
     </div>
     <button class="icon-btn" id="refresh">Aggiorna</button>
   </div>
@@ -94,70 +110,65 @@
 
 <main>
   <section id="view-events">
-    <div class="chips" id="chips"></div>
+    <div id="notice"></div>
     <div id="explore"></div>
     <div id="list"></div>
   </section>
 
   <section id="view-prefs" class="hidden">
-    <h2>Profilo</h2>
-    <div class="card">
-      <div class="pref"><div><span id="p-name"></span><small id="p-city"></small></div>
-        <button class="btn small" id="change-profile">Cambia</button></div>
-      <label for="km">Fino a quanti km di distanza?</label>
-      <div class="km"><input type="range" id="km" min="5" max="150" step="5"><b id="km-val"></b></div>
-    </div>
+    <div class="card notice">Le modifiche si vedranno <b>da giovedì sera</b>, quando arrivano i nuovi eventi scelti per te.</div>
 
-    <h2>I miei gusti</h2>
-    <div class="card">
-      <div class="note" id="tastes-summary"></div>
-      <div class="actions"><button class="btn primary" id="edit-tastes">Scegli le categorie</button></div>
-    </div>
+    <h2>Chi sei</h2>
+    <div class="card"><div class="setting"><div><div class="val" id="s-name"></div>
+      <div class="exp">La persona che usa l'app su questo telefono.</div></div>
+      <button class="btn small" data-edit="who">Cambia</button></div></div>
 
-    <h2>Ho visto un evento che mi piaceva</h2>
+    <h2>La tua città</h2>
+    <div class="card"><div class="setting"><div><div class="val" id="s-city"></div>
+      <div class="exp">Cerchiamo gli eventi intorno a questa città.</div></div>
+      <button class="btn small" data-edit="city">Cambia</button></div></div>
+
+    <h2>Distanza</h2>
+    <div class="card"><div class="setting"><div><div class="val" id="s-km"></div>
+      <div class="exp">Fin dove sei disposto ad andare per un evento.</div></div>
+      <button class="btn small" data-edit="km">Cambia</button></div></div>
+
+    <h2>Cosa ti piace</h2>
+    <div class="card"><div class="exp" id="s-tastes" style="font-size:16px"></div>
+      <div class="actions"><button class="btn primary" data-edit="tastes">Scegli cosa ti piace</button></div></div>
+
+    <h2>Eventi che ti sono piaciuti</h2>
+    <p class="help">Quelli dove hai toccato «♡ Mi piace». Servono a capire i tuoi gusti.</p>
+    <div class="card" id="likes"></div>
+
+    <h2>Hai visto un evento che ti piaceva?</h2>
+    <p class="help">Scrivilo qui: ne cercheremo altri simili.</p>
     <div class="card">
-      <label for="f-name">Nome dell'evento</label>
-      <input id="f-name" placeholder="Es. Fiera del vinile di Modena">
-      <label for="f-link">Link (facoltativo)</label>
+      <label for="f-name">Nome o tipo di evento</label>
+      <input id="f-name" placeholder="Es. mercatino di Treviso">
+      <label for="f-link">Link, se ce l'hai (non serve)</label>
       <input id="f-link" type="url" placeholder="https://…">
-      <label for="f-type">Che tipo di evento è / cosa ti è piaciuto</label>
-      <textarea id="f-type" placeholder="Es. fiera di dischi usati, mi piacciono quelle grandi"></textarea>
       <div class="actions"><button class="btn primary" id="f-save">Salva</button></div>
     </div>
 
-    <h2>Eventi che ti sono piaciuti</h2>
-    <div class="card" id="prefs"></div>
-
-    <div class="actions" style="margin-top:4px">
-      <button class="btn primary" id="send">Invia le novità a Claude</button>
+    <h2>Manda le tue scelte</h2>
+    <div class="card">
+      <div class="exp" id="send-note" style="font-size:16px"></div>
+      <div class="actions"><button class="btn green" id="send">Manda le mie scelte</button></div>
     </div>
-    <p class="note" style="margin:10px 4px" id="send-note"></p>
   </section>
 </main>
 
 <nav>
   <button id="tab-events" class="on">Eventi</button>
-  <button id="tab-prefs">Le mie preferenze</button>
+  <button id="tab-prefs">Le mie scelte</button>
 </nav>
 
-<!-- Scelta del profilo -->
-<div class="screen hidden" id="screen-who">
-  <h1>Ciao! Chi sei?</h1>
-  <p class="lead">Scegli il tuo nome: vedrai gli eventi vicino a casa tua e l'app imparerà i tuoi gusti.</p>
-  <div id="who-list"></div>
-</div>
-
-<!-- Scelta dei gusti -->
-<div class="screen hidden" id="screen-tastes">
-  <h1>Cosa ti piace?</h1>
-  <p class="lead">Tocca le cose che ti interessano. Non serve sceglierle tutte: puoi cambiarle quando vuoi,
-    e l'app ti proporrà anche cose nuove per scoprire cosa ti piace.</p>
-  <div class="legend"><span>1 tocco = <b style="color:var(--green)">mi piace</b></span>
-    <span>2 tocchi = <b>non mi interessa</b></span><span>3 tocchi = neutro</span></div>
-  <div id="tastes-list"></div>
+<div class="wizard hidden" id="wizard">
+  <div id="wiz-body"></div>
   <div class="bottom-bar">
-    <button class="btn" id="tastes-skip">Salta</button>
-    <button class="btn primary" id="tastes-done">Fatto</button>
+    <button class="btn" id="wiz-back">Indietro</button>
+    <button class="btn primary" id="wiz-next">Avanti</button>
   </div>
 </div>
 
@@ -171,25 +182,25 @@
   var HAS_REPO = REPO.indexOf("/") > 0 && REPO.indexOf("__") !== 0;
   var HAS_TOKEN = TOKEN.length > 20 && TOKEN.indexOf("__") !== 0;
   var RAW = "https://raw.githubusercontent.com/" + REPO + "/main/data/";
-  var FALLBACK = /*__FALLBACK__*/null;   // { profili, categorie, eventi: { area: {...} } }
+  var FALLBACK = /*__FALLBACK__*/null;   // { profili, categorie, eventi: { idProfilo: {...} } }
+  var K = "bt3_";                         // prefisso della memoria sul telefono
 
   var store = {
-    get: function (k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
-    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+    get: function (k, d) { try { var v = localStorage.getItem(K + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set: function (k, v) { try { localStorage.setItem(K + k, JSON.stringify(v)); } catch (e) {} }
   };
   var $ = function (id) { return document.getElementById(id); };
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
     return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function toast(msg) { var t = $("toast"); t.textContent = msg; t.classList.add("show");
-    clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove("show"); }, 2400); }
+    clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove("show"); }, 2600); }
   function openUrl(u) { if (window.AndroidBridge) window.AndroidBridge.openUrl(u); else window.open(u, "_blank"); }
 
   // ---------- date ----------
   function iso(d) { var m = d.getMonth() + 1, g = d.getDate();
     return d.getFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (g < 10 ? "0" : "") + g; }
   var today = new Date(); today.setHours(0, 0, 0, 0);
-  var TODAY = iso(today);
-  var dow = today.getDay();
+  var TODAY = iso(today), dow = today.getDay();
   var sat = new Date(today); sat.setDate(today.getDate() + (dow === 0 ? -1 : 6 - dow));
   var sun = new Date(sat); sun.setDate(sat.getDate() + 1);
   var SAT = iso(sat), SUN = iso(sun);
@@ -199,377 +210,356 @@
   function inWeekend(e) { return e.inizio && e.inizio <= SUN && endOf(e) >= SAT && endOf(e) >= TODAY; }
 
   // ---------- dati ----------
-  var cfg = store.get("bt_cfg", null) || (FALLBACK && { profili: FALLBACK.profili, categorie: FALLBACK.categorie });
-  var areaData = {};          // area -> {aggiornato, eventi}
-  var profile = null;         // profilo scelto (da profili.json)
-  var st = null;              // stato locale del profilo
+  var cfg = store.get("cfg", null) || (FALLBACK && { profili: FALLBACK.profili, categorie: FALLBACK.categorie });
+  var events = null, profile = null, st = null;
+  function macros() { return (cfg && cfg.categorie && cfg.categorie.macro) || []; }
+  function people() { return (cfg && cfg.profili && cfg.profili.profili) || []; }
+  function profileById(id) { return people().filter(function (p) { return p.id === id; })[0]; }
+  function subName(id) { var n = id; macros().forEach(function (m) { m.sotto.forEach(function (s) { if (s.id === id) n = s.nome; }); }); return n; }
+  function macroOf(id) { return macros().filter(function (m) { return m.id === id; })[0]; }
 
-  function subIndex() {
-    var idx = {};
-    ((cfg && cfg.categorie && cfg.categorie.macro) || []).forEach(function (m) {
-      m.sotto.forEach(function (s) { idx[s.id] = { nome: s.nome, macro: m }; });
-    });
-    return idx;
+  function newState(p) {
+    return { citta: p.citta, lat: p.lat, lon: p.lon, km: p.km || 50, piace: {}, noCount: {}, nonPiace: {},
+      likes: [], reports: [], esplora: {}, onboarded: false, pending: false, lastSent: null };
   }
-  var SUB = {};
-  function macroOf(id) { return ((cfg.categorie && cfg.categorie.macro) || []).filter(function (m) { return m.id === id; })[0]; }
-
-  function profileById(id) { return ((cfg && cfg.profili && cfg.profili.profili) || []).filter(function (p) { return p.id === id; })[0]; }
-
-  function expand(list) {    // "antiquariato/*" -> tutte le sottocategorie
-    var out = [];
-    (list || []).forEach(function (x) {
-      if (/\/\*$/.test(x)) { var m = macroOf(x.slice(0, -2)); if (m) m.sotto.forEach(function (s) { out.push(s.id); }); }
-      else out.push(x);
-    });
-    return out;
-  }
-
-  function loadState(p) {
-    var s = store.get("bt_p_" + p.id, null);
-    if (!s) {
-      s = { gusti: {}, km: p.km || 40, likes: [], reports: [], esplora: {}, noCount: {}, onboarded: false, pending: false, lastSent: null };
-      var pre = p.preselezione || {};
-      expand(pre.piace).forEach(function (id) { s.gusti[id] = 1; });
-      expand(pre.no).forEach(function (id) { s.gusti[id] = -1; });
-    }
-    return s;
-  }
-  function save(changed) { if (changed) st.pending = true; store.set("bt_p_" + profile.id, st); }
+  function save(changed) { if (changed) st.pending = true; store.set("p_" + profile.id, st); }
 
   function fetchJson(path) {
     return fetch(RAW + path + "?t=" + Date.now(), { cache: "no-store" }).then(function (r) {
       if (!r.ok) throw new Error(r.status); return r.json(); });
   }
-
-  function loadArea(force) {
-    var area = profile.area;
-    areaData[area] = areaData[area] || store.get("bt_ev_" + area, null) || (FALLBACK && FALLBACK.eventi && FALLBACK.eventi[area]) || null;
-    renderAll();
-    if (!HAS_REPO) return;
-    fetchJson("eventi/" + area + ".json").then(function (j) {
-      areaData[area] = j; store.set("bt_ev_" + area, j); renderAll(); if (force) toast("Eventi aggiornati");
-    }).catch(function () { if (force) toast("Senza connessione: mostro gli ultimi eventi salvati"); });
-  }
-
   function loadConfig() {
     if (!HAS_REPO) return Promise.resolve();
     return Promise.all([fetchJson("profili.json"), fetchJson("categorie.json")]).then(function (r) {
-      cfg = { profili: r[0], categorie: r[1] }; store.set("bt_cfg", cfg); SUB = subIndex();
+      cfg = { profili: r[0], categorie: r[1] }; store.set("cfg", cfg);
     }).catch(function () {});
+  }
+  function loadEvents(force) {
+    var id = profile.id;
+    events = store.get("ev_" + id, null) || (FALLBACK && FALLBACK.eventi && FALLBACK.eventi[id]) || null;
+    renderAll();
+    if (!HAS_REPO) return;
+    fetchJson("eventi/" + id + ".json").then(function (j) {
+      if (!profile || profile.id !== id) return;
+      events = j; store.set("ev_" + id, j); renderAll(); if (force) toast("Eventi aggiornati");
+    }).catch(function () { if (force) toast("Niente internet: ti mostro gli ultimi eventi salvati"); });
   }
 
   // ---------- distanza ----------
   function distKm(e) {
-    if (e.lat == null || e.lon == null) return null;
-    var R = 6371, toR = Math.PI / 180;
-    var dLat = (e.lat - profile.lat) * toR, dLon = (e.lon - profile.lon) * toR;
-    var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-      Math.cos(profile.lat * toR) * Math.cos(e.lat * toR) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    var lat = st.lat != null ? st.lat : profile.lat, lon = st.lon != null ? st.lon : profile.lon;
+    if (e.lat == null || e.lon == null || lat == null) return null;
+    var R = 6371, r = Math.PI / 180, dLat = (e.lat - lat) * r, dLon = (e.lon - lon) * r;
+    var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(lat * r) * Math.cos(e.lat * r) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
     return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
   }
 
-  // ---------- algoritmo dei gusti ----------
-  // personalizza_subito = false: i gusti scelti nell'app vengono solo inviati a Claude,
-  // che li usa al prossimo aggiornamento (campo "per" degli eventi). Nessun filtro immediato.
-  function taste(sub) { return st.gusti[sub] || 0; }
-  function localOn() { return profile.personalizza_subito !== false; }
-  function score(e) {
-    var s = 0;
-    if ((e.per || []).indexOf(profile.id) >= 0) s += 3;
-    if (!localOn()) return s;
-    s += 3 * taste(e.sottocategoria);
-    var liked = st.likes.filter(function (l) { return l.sub === e.sottocategoria; }).length;
-    s += Math.min(liked, 2) * 1.5;
-    var m = macroOf(e.categoria);
-    if (m) { var pos = m.sotto.filter(function (x) { return taste(x.id) > 0; }).length;
-      if (pos) s += Math.min(1.5, pos / m.sotto.length * 2); }
-    return s;
+  function visible() {
+    return ((events && events.eventi) || []).filter(function (e) {
+      if (isPast(e)) return false; var k = distKm(e); return k == null || k <= st.km; });
   }
-  function hidden(e) { return localOn() && taste(e.sottocategoria) < 0; }
   function isLiked(e) { return st.likes.some(function (l) { return l.id === e.id; }); }
 
-  function visibleEvents() {
-    var d = areaData[profile.area];
-    return ((d && d.eventi) || []).filter(function (e) {
-      if (isPast(e) || hidden(e)) return false;
-      var k = distKm(e); return k == null || k <= st.km;
-    });
-  }
-
-  // Proposte "fuori dai gusti": sottocategorie mai valutate, per allargare i gusti
+  // Eventi "diversi dal solito": per scoprire nuovi gusti
   function explorePicks(ev) {
-    var c = ev.filter(function (e) {
-      return st.esplora[e.id] == null && !isLiked(e) && taste(e.sottocategoria) === 0 && (e.per || []).indexOf(profile.id) < 0;
-    });
-    c.sort(function (a, b) {
-      var pa = a.esplora ? 0 : 1, pb = b.esplora ? 0 : 1; if (pa !== pb) return pa - pb;
-      var da = a.inizio || "9999", db = b.inizio || "9999"; return da < db ? -1 : da > db ? 1 : 0;
-    });
-    var seen = {}, out = [];   // una per sottocategoria
+    var c = ev.filter(function (e) { return st.esplora[e.id] == null && !isLiked(e) && !st.piace[e.sottocategoria]; });
+    c.sort(function (a, b) { var pa = a.esplora ? 0 : 1, pb = b.esplora ? 0 : 1; if (pa !== pb) return pa - pb;
+      var da = a.inizio || "9999", db = b.inizio || "9999"; return da < db ? -1 : da > db ? 1 : 0; });
+    var seen = {}, out = [];
     for (var i = 0; i < c.length && out.length < 2; i++) {
-      if (seen[c[i].sottocategoria]) continue; seen[c[i].sottocategoria] = 1; out.push(c[i]);
-    }
+      if (seen[c[i].sottocategoria]) continue; seen[c[i].sottocategoria] = 1; out.push(c[i]); }
     return out;
   }
 
-  // ---------- render ----------
-  var filter = "tutti";
-  function renderAll() {
-    if (!profile) return;
-    var d = areaData[profile.area];
-    $("hello").textContent = "Ciao " + profile.nome;
-    $("updated").textContent = profile.citta + (d && d.aggiornato ? " · aggiornato il " + fmtDate(d.aggiornato) : "");
-    renderChips(); renderList(); renderPrefs();
-  }
-
-  function renderChips() {
-    var ev = visibleEvents(), present = {};
-    ev.forEach(function (e) { present[e.categoria] = 1; });
-    var cats = [{ id: "tutti", nome: "Tutti" }, { id: "pertee", nome: "Per te" }].concat(
-      ((cfg.categorie && cfg.categorie.macro) || []).filter(function (m) { return present[m.id]; }));
-    if (filter !== "tutti" && filter !== "pertee" && !present[filter]) filter = "tutti";
-    $("chips").innerHTML = cats.map(function (c) {
-      return '<button class="chip' + (filter === c.id ? " on" : "") + '" data-f="' + esc(c.id) + '">' + esc(c.nome) + "</button>";
-    }).join("");
-  }
-
-  function metaLine(e, extra) {
-    var m = macroOf(e.categoria), sub = SUB[e.sottocategoria], k = distKm(e);
+  // ---------- schermata eventi ----------
+  function meta(e, badge) {
+    var m = macroOf(e.categoria), k = distKm(e);
     return '<div class="meta-top"><span class="dot" style="background:' + ((m && m.colore) || "#999") + '"></span>' +
-      esc(sub ? sub.nome : e.tipo) + (k != null ? " · " + (k < 2 ? "vicino a te" : k + " km") : "") + (extra || "") + "</div>";
+      esc(subName(e.sottocategoria) || e.tipo) + (k != null ? " · " + (k < 3 ? "vicino a te" : k + " km") : "") + (badge || "") + "</div>";
   }
-
   function card(e) {
-    var liked = isLiked(e), forYou = score(e) >= 2.5;
-    return '<div class="card">' + metaLine(e, forYou ? ' <span class="badge">Per te</span>' : "") +
-      "<h3>" + esc(e.titolo) + "</h3>" +
+    var liked = isLiked(e);
+    return '<div class="card">' + meta(e) + "<h3>" + esc(e.titolo) + "</h3>" +
       '<div class="when">' + esc(e.quando) + "</div>" +
       '<div class="where">' + esc(e.luogo) + (e.zona ? " · " + esc(e.zona) : "") + "</div>" +
       (e.descrizione ? '<p class="desc">' + esc(e.descrizione) + "</p>" : "") +
-      (e.da_verificare ? '<div class="verify">Date o orari da verificare sul sito</div>' : "") +
+      (e.da_verificare ? '<div class="verify">Prima di andare controlla data e orari sul sito.</div>' : "") +
       '<div class="actions">' +
       (e.link ? '<button class="btn primary" data-open="' + esc(e.link) + '">Vai al sito</button>' : "") +
-      '<button class="btn' + (liked ? " liked" : "") + '" data-like="' + esc(e.id) + '">' +
-      (liked ? "♥ Mi piace" : "♡ Mi piace") + "</button></div></div>";
+      '<button class="btn' + (liked ? " liked" : "") + '" data-like="' + esc(e.id) + '">' + (liked ? "♥ Mi piace" : "♡ Mi piace") + "</button></div></div>";
   }
-
   function exploreCard(e) {
-    var sub = SUB[e.sottocategoria];
-    var why = e.perche || ("Una proposta diversa dal solito" + (sub ? " (" + sub.nome.toLowerCase() + ")" : "") + ": ti andrebbe di provare?");
-    return '<div class="card explore">' + metaLine(e, ' <span class="badge" style="background:#F2DFB8;color:#7A5418">Novità per te</span>') +
-      "<h3>" + esc(e.titolo) + "</h3>" +
+    var why = e.perche || "Un evento diverso dal solito. Ti interessa?";
+    return '<div class="card explore">' + meta(e) + "<h3>" + esc(e.titolo) + "</h3>" +
       '<div class="when">' + esc(e.quando) + "</div>" +
       '<div class="where">' + esc(e.luogo) + (e.zona ? " · " + esc(e.zona) : "") + "</div>" +
       '<p class="why">' + esc(why) + "</p>" +
-      '<div class="actions">' +
-      '<button class="btn green" data-xyes="' + esc(e.id) + '">Sì, mi interessa</button>' +
-      '<button class="btn" data-xno="' + esc(e.id) + '">No, grazie</button>' +
-      (e.link ? '<button class="btn small" data-open="' + esc(e.link) + '">Sito</button>' : "") +
-      "</div></div>";
+      '<div class="actions"><button class="btn green" data-xyes="' + esc(e.id) + '">Sì, mi interessa</button>' +
+      '<button class="btn" data-xno="' + esc(e.id) + '">No, grazie</button></div>' +
+      (e.link ? '<div class="actions"><button class="btn small" data-open="' + esc(e.link) + '">Vedi il sito</button></div>' : "") + "</div>";
   }
 
-  function renderList() {
-    var all = visibleEvents();
-    var picks = filter === "tutti" ? explorePicks(all) : [];
-    $("explore").innerHTML = picks.length ? "<h2>Ti potrebbe piacere?</h2>" + picks.map(exploreCard).join("") : "";
-    var pickIds = picks.map(function (e) { return e.id; });
+  function renderAll() {
+    if (!profile) return;
+    $("hello").textContent = "Ciao " + profile.nome + "!";
+    $("updated").textContent = st.citta + " · entro " + st.km + " km" + (events && events.aggiornato ? " · eventi del " + fmtDate(events.aggiornato) : "");
+    renderEvents(); renderPrefs();
+  }
 
-    var ev = all.filter(function (e) { return pickIds.indexOf(e.id) < 0; });
-    if (filter === "pertee") ev = ev.filter(function (e) { return score(e) >= 2.5 || isLiked(e); });
-    else if (filter !== "tutti") ev = ev.filter(function (e) { return e.categoria === filter; });
-
+  function renderEvents() {
+    $("notice").innerHTML = st.pending
+      ? '<div class="card notice">Hai fatto nuove scelte. <b>Giovedì sera</b> arriveranno gli eventi scelti per te.' +
+        (HAS_TOKEN ? "" : ' Ricordati di <b>mandare le tue scelte</b> da «Le mie scelte».') + "</div>" : "";
+    var all = visible(), picks = explorePicks(all), ids = picks.map(function (e) { return e.id; });
+    $("explore").innerHTML = picks.length ? "<h2>Ti potrebbe piacere?</h2>" +
+      '<p class="help">Due eventi diversi dal solito. Rispondi Sì o No: così impariamo cosa ti piace.</p>' + picks.map(exploreCard).join("") : "";
+    var ev = all.filter(function (e) { return ids.indexOf(e.id) < 0; });
     var dated = ev.filter(function (e) { return e.inizio; }).sort(function (a, b) {
-      var sa = a.inizio < TODAY ? TODAY : a.inizio, sb = b.inizio < TODAY ? TODAY : b.inizio;
-      if (sa !== sb) return sa < sb ? -1 : 1;
-      return score(b) - score(a);
-    });
-    var weekend = dated.filter(inWeekend);
-    var later = dated.filter(function (e) { return !inWeekend(e); });
-    var tba = ev.filter(function (e) { return !e.inizio; }).sort(function (a, b) { return score(b) - score(a); });
-
-    var html = "<h2>Questo weekend · " + fmtDate(SAT).slice(0, 5) + "–" + fmtDate(SUN).slice(0, 5) + "</h2>";
-    html += weekend.length ? weekend.map(card).join("") : '<div class="empty">Niente in programma per il weekend.</div>';
-    if (later.length) html += "<h2>Prossimamente</h2>" + later.map(card).join("");
-    if (tba.length) html += "<h2>Date da annunciare</h2>" + tba.map(card).join("");
-    if (!areaData[profile.area]) html = '<div class="empty">Sto caricando gli eventi… serve la connessione a internet la prima volta.</div>';
-    else if (!ev.length && !picks.length) html += '<div class="empty">Nessun evento entro ' + st.km + ' km. Prova ad aumentare la distanza in "Le mie preferenze".</div>';
+      var sa = a.inizio < TODAY ? TODAY : a.inizio, sb = b.inizio < TODAY ? TODAY : b.inizio; return sa < sb ? -1 : sa > sb ? 1 : 0; });
+    var wk = dated.filter(inWeekend), later = dated.filter(function (e) { return !inWeekend(e); }), tba = ev.filter(function (e) { return !e.inizio; });
+    var html = "";
+    if (!events) html = '<div class="card">Sto scaricando gli eventi… La prima volta serve internet.</div>';
+    else if (!all.length) html = '<div class="card"><h3>I tuoi eventi stanno arrivando</h3><p class="desc">Ogni <b>giovedì sera</b> Claude cerca gli eventi vicino a te in base a quello che ti piace. ' +
+      'Nel frattempo puoi scegliere i tuoi gusti in «Le mie scelte».</p></div>';
+    else {
+      html += "<h2>Questo weekend · " + fmtDate(SAT).slice(0, 5) + "–" + fmtDate(SUN).slice(0, 5) + "</h2>";
+      html += wk.length ? wk.map(card).join("") : '<div class="empty">Niente in programma per questo weekend.</div>';
+      if (later.length) html += "<h2>Prossimamente</h2>" + later.map(card).join("");
+      if (tba.length) html += "<h2>Date ancora da decidere</h2>" + tba.map(card).join("");
+      html += '<p class="help" style="margin-top:16px">«Vai al sito» apre la pagina dell\'evento. «♡ Mi piace» ci dice che ti interessa.</p>';
+    }
     $("list").innerHTML = html;
   }
 
-  function tastesSummary() {
-    var yes = [], no = [];
-    Object.keys(st.gusti).forEach(function (k) { var n = SUB[k] ? SUB[k].nome : k;
-      if (st.gusti[k] > 0) yes.push(n); else if (st.gusti[k] < 0) no.push(n); });
-    return { yes: yes, no: no };
-  }
-
   function renderPrefs() {
-    $("p-name").textContent = profile.nome;
-    $("p-city").textContent = profile.citta;
-    $("km").value = st.km; $("km-val").textContent = st.km + " km";
-    var t = tastesSummary();
-    $("tastes-summary").innerHTML = (t.yes.length || t.no.length)
-      ? "<b>Ti piace:</b> " + (t.yes.length ? esc(t.yes.slice(0, 12).join(", ")) + (t.yes.length > 12 ? " e altre " + (t.yes.length - 12) : "") : "—") +
-        "<br><b>Non ti interessa:</b> " + (t.no.length ? esc(t.no.slice(0, 8).join(", ")) + (t.no.length > 8 ? " e altre " + (t.no.length - 8) : "") : "—")
-      : "Non hai ancora scelto niente. Più cose scegli, più gli eventi saranno adatti a te.";
-
+    $("s-name").textContent = profile.nome;
+    $("s-city").textContent = st.citta;
+    $("s-km").textContent = "Fino a " + st.km + " km";
+    var yes = Object.keys(st.piace).map(subName);
+    $("s-tastes").innerHTML = yes.length ? "<b>Ti piace:</b> " + esc(yes.join(", ")) : "Non hai ancora scelto niente. Tocca il pulsante qui sotto.";
     var rows = st.likes.map(function (l, i) {
-      return '<div class="pref"><div>' + esc(l.titolo) + "<small>" + esc(SUB[l.sub] ? SUB[l.sub].nome : "") +
-        '</small></div><button class="x" data-unlike="' + i + '" aria-label="Rimuovi">×</button></div>';
+      return '<div class="pref"><div>' + esc(l.titolo) + "<small>" + esc(subName(l.sub)) + '</small></div><button class="x" data-unlike="' + i + '" aria-label="Togli">×</button></div>';
     }).concat(st.reports.map(function (r, i) {
-      return '<div class="pref"><div>' + esc(r.nome) + "<small>" + esc(r.tipo || "segnalazione") +
-        '</small></div><button class="x" data-unreport="' + i + '" aria-label="Rimuovi">×</button></div>';
+      return '<div class="pref"><div>' + esc(r.nome) + '<small>segnalato da te</small></div><button class="x" data-unreport="' + i + '" aria-label="Togli">×</button></div>';
     }));
-    $("prefs").innerHTML = rows.length ? rows.join("") : '<div class="empty">Ancora niente. Tocca "♡ Mi piace" su un evento.</div>';
-
-    var note = HAS_TOKEN
-      ? "I tuoi gusti vengono inviati a Claude in automatico. Ogni giovedì sera prepara i nuovi eventi pensando a te."
-      : "Il pulsante prepara un messaggio con i tuoi gusti da mandare ad Alessandro (es. su WhatsApp), che lo girerà a Claude.";
-    if (localOn() === false) note += " I tuoi gusti verranno usati dal prossimo aggiornamento degli eventi.";
-    note += st.pending ? " <b>Ci sono novità non ancora inviate.</b>" : (st.lastSent ? " Ultimo invio: " + fmtDate(st.lastSent) + "." : "");
+    $("likes").innerHTML = rows.length ? rows.join("") : '<div class="empty">Ancora nessuno.</div>';
+    var note;
+    if (HAS_TOKEN) note = "Le tue scelte arrivano a Claude da sole. Se vuoi, puoi mandarle anche adesso.";
+    else if (profile.proprietario) note = "Si apre GitHub con un messaggio già scritto: premi <b>Submit</b>.";
+    else note = "Si apre l'elenco delle app: scegli <b>WhatsApp</b>, poi <b>Alessandro</b>, e premi invia.";
+    note += st.pending ? "<br><b>Hai scelte nuove da mandare.</b>" : (st.lastSent ? "<br>Ultimo invio: " + fmtDate(st.lastSent) + "." : "");
     $("send-note").innerHTML = note;
   }
 
-  // ---------- schermata gusti ----------
-  var draft = null;
-  function openTastes() {
-    draft = JSON.parse(JSON.stringify(st.gusti));
-    $("tastes-list").innerHTML = ((cfg.categorie && cfg.categorie.macro) || []).map(function (m) {
-      return '<div class="macro"><span class="dot" style="background:' + m.colore + '"></span>' + esc(m.nome) + '</div><div class="tags">' +
-        m.sotto.map(function (s) { var v = draft[s.id] || 0;
-          return '<button class="tag' + (v > 0 ? " yes" : v < 0 ? " no" : "") + '" data-tag="' + esc(s.id) + '">' + esc(s.nome) + "</button>";
-        }).join("") + "</div>";
-    }).join("");
-    $("screen-tastes").classList.remove("hidden"); $("screen-tastes").scrollTop = 0;
+  // ---------- benvenuto a passi ----------
+  // mode "start": tutti i passi in ordine; mode "edit": un solo passo
+  var W = { mode: "start", i: 0, list: [], d: null, open: {}, other: false };
+  var START = ["welcome", "who", "city", "km", "tastes", "done"];
+
+  function openWizard(mode, step) {
+    W.mode = mode; W.list = mode === "start" ? START : [step]; W.i = 0; W.open = {};
+    W.d = st ? { who: profile.id, citta: st.citta, lat: st.lat, lon: st.lon, km: st.km, piace: JSON.parse(JSON.stringify(st.piace)) }
+             : { who: null, citta: null, lat: null, lon: null, km: 50, piace: {} };
+    W.other = false;
+    $("wizard").classList.remove("hidden"); renderStep();
   }
-  function closeTastes(saveIt) {
-    if (saveIt) { st.gusti = draft; st.onboarded = true; save(true); autoSend(); toast("Gusti salvati"); }
-    else if (!st.onboarded) { st.onboarded = true; save(false); }
-    $("screen-tastes").classList.add("hidden"); renderAll();
+  function closeWizard() { $("wizard").classList.add("hidden"); }
+
+  function stepsBar() {
+    if (W.mode !== "start") return "";
+    return '<div class="steps">' + START.map(function (s, i) { return '<span class="' + (i <= W.i ? "on" : "") + '"></span>'; }).join("") + "</div>" +
+      (W.i > 0 ? '<div class="step-n">Passo ' + W.i + " di " + (START.length - 1) + "</div>" : "");
+  }
+  function choice(attr, val, title, sub, on) {
+    return '<button class="big-choice' + (on ? " on" : "") + '" data-' + attr + '="' + esc(val) + '"><span>' + esc(title) +
+      (sub ? "<small>" + esc(sub) + "</small>" : "") + '</span><span class="tick">' + (on ? "✓" : "") + "</span></button>";
+  }
+  var WARN = '<div class="warn">Le modifiche si vedranno <b>da giovedì sera</b>, quando arrivano i nuovi eventi.</div>';
+
+  function renderStep() {
+    var s = W.list[W.i], h = stepsBar();
+    if (s === "welcome") {
+      h += "<h1>Benvenuto!</h1>" +
+        '<p class="lead">Questa app ti mostra gli <b>eventi vicino a casa tua</b>: mercatini, fiere, feste, spettacoli e tanto altro.</p>' +
+        '<div class="card"><b>Come funziona</b><p class="desc">1. Ci dici chi sei e dove abiti.<br>2. Scegli le cose che ti piacciono.<br>' +
+        "3. Ogni <b>giovedì sera</b> arrivano gli eventi scelti per te.</p></div>" +
+        '<p class="help">Ci vuole un minuto. Puoi cambiare tutto quando vuoi.</p>';
+    } else if (s === "who") {
+      h += "<h1>Chi sei?</h1><p class=\"lead\">Tocca il tuo nome.</p>" +
+        people().map(function (p) { return choice("pick-who", p.id, p.nome, null, W.d.who === p.id); }).join("");
+      if (!people().length) h += '<div class="card">Sto caricando… serve internet la prima volta.</div>';
+    } else if (s === "city") {
+      var sugg = (cfg.profili && cfg.profili.citta_suggerite) || [];
+      var known = sugg.some(function (c) { return c.nome === W.d.citta; });
+      h += "<h1>Dove abiti?</h1><p class=\"lead\">Tocca la tua città. Cercheremo gli eventi lì intorno.</p>" +
+        sugg.map(function (c) { return choice("pick-city", c.nome, c.nome, null, !W.other && W.d.citta === c.nome); }).join("") +
+        choice("pick-city", "__altra", "Un'altra città", "Scrivi tu il nome", W.other || (W.d.citta && !known));
+      if (W.other || (W.d.citta && !known)) h += '<input id="city-other" placeholder="Scrivi qui la tua città" value="' + esc(known ? "" : W.d.citta || "") + '">';
+      if (W.mode === "edit") h += WARN;
+    } else if (s === "km") {
+      h += "<h1>Quanto lontano?</h1><p class=\"lead\">Fin dove sei disposto ad andare per un evento?</p><div class=\"km-grid\">" +
+        [[10, "Solo in zona"], [25, "Paesi vicini"], [50, "Mezz'ora, un'ora di strada"], [100, "Anche gite lunghe"]].map(function (k) {
+          return '<button class="big-choice' + (W.d.km === k[0] ? " on" : "") + '" data-pick-km="' + k[0] + '"><b>' + k[0] + " km</b><small>" + k[1] + "</small></button>";
+        }).join("") + "</div>";
+      if (W.mode === "edit") h += WARN;
+    } else if (s === "tastes") {
+      h += "<h1>Cosa ti piace?</h1><p class=\"lead\">Tocca un argomento per aprirlo, poi tocca le cose che ti piacciono. Diventano verdi ✓.</p>" +
+        '<p class="help">Non serve scegliere tutto. Ti proporremo anche cose nuove.</p>' +
+        macros().map(function (m) {
+          var n = m.sotto.filter(function (x) { return W.d.piace[x.id]; }).length, open = W.open[m.id];
+          return '<div class="theme' + (n ? " has" : "") + '"><button class="theme-head" data-theme="' + esc(m.id) + '">' +
+            '<span class="dot" style="background:' + m.colore + '"></span><span><b>' + esc(m.nome) + "</b><small>" +
+            esc(m.sotto.slice(0, 3).map(function (x) { return x.nome; }).join(", ")) + "…</small></span>" +
+            '<span class="count">' + (n ? n + " ✓" : open ? "▲" : "▼") + "</span></button>" +
+            (open ? '<div class="theme-body">' + m.sotto.map(function (x) {
+              return '<button class="tag' + (W.d.piace[x.id] ? " yes" : "") + '" data-pick-sub="' + esc(x.id) + '">' + esc(x.nome) + "</button>"; }).join("") + "</div>" : "") + "</div>";
+        }).join("");
+      if (W.mode === "edit") h += WARN;
+    } else if (s === "done") {
+      var p = profileById(W.d.who), n = Object.keys(W.d.piace).length;
+      h += "<h1>Tutto pronto!</h1><p class=\"lead\">Ecco le tue scelte:</p><div class=\"card summary\">" +
+        "<div><span>Nome</span>" + esc(p ? p.nome : "") + "</div><div><span>Città</span>" + esc(W.d.citta) + "</div>" +
+        "<div><span>Distanza</span>Fino a " + W.d.km + " km</div><div><span>Cose che ti piacciono</span>" + (n ? n + (n === 1 ? " scelta" : " scelte") : "Nessuna, ti proporremo un po' di tutto") + "</div></div>" +
+        '<div class="warn">I tuoi eventi arriveranno <b>giovedì sera</b>. Fino ad allora potresti vedere pochi eventi, o quelli di prima.</div>' +
+        (HAS_TOKEN ? "" : '<p class="help">Premendo «Inizia» ' + (p && p.proprietario ? "si aprirà GitHub: premi <b>Submit</b>." :
+          "si aprirà l'elenco delle app: scegli <b>WhatsApp</b>, poi <b>Alessandro</b>, e premi invia.") + "</p>");
+    }
+    $("wiz-body").innerHTML = h; $("wizard").scrollTop = 0;
+    var last = W.i === W.list.length - 1;
+    $("wiz-back").textContent = W.mode === "edit" ? "Annulla" : "Indietro";
+    $("wiz-back").classList.toggle("hidden", W.mode === "start" && W.i === 0);
+    $("wiz-next").textContent = W.mode === "edit" ? "Salva" : s === "welcome" ? "Iniziamo" : last ? "Inizia" : "Avanti";
+    var co = $("city-other"); if (co) co.oninput = function () { W.d.citta = this.value.trim(); W.d.lat = W.d.lon = null; };
   }
 
-  // ---------- scelta profilo ----------
-  function openWho() {
-    var list = (cfg && cfg.profili && cfg.profili.profili) || [];
-    $("who-list").innerHTML = list.length ? list.map(function (p) {
-      return '<button class="who" data-who="' + esc(p.id) + '"><b>' + esc(p.nome) + "</b><span>" + esc(p.citta) + "</span></button>";
-    }).join("") : '<div class="empty">Sto caricando i profili… serve la connessione a internet la prima volta.</div>';
-    $("screen-who").classList.remove("hidden");
+  function stepOk(s) {
+    if (s === "who" && !W.d.who) { toast("Tocca il tuo nome"); return false; }
+    if (s === "city" && !W.d.citta) { toast("Scegli o scrivi la tua città"); return false; }
+    return true;
   }
-  function choose(id) {
+
+  function applyWho(id) {
     var p = profileById(id); if (!p) return;
-    profile = p; st = loadState(p); store.set("bt_profile", id); filter = "tutti";
-    $("screen-who").classList.add("hidden");
-    show("events");
-    loadArea(false);
-    if (!st.onboarded) openTastes();
-    else autoSend();
+    profile = p; store.set("profile", id);
+    st = store.get("p_" + id, null) || newState(p);
+  }
+
+  function wizNext() {
+    var s = W.list[W.i]; if (!stepOk(s)) return;
+    if (W.mode === "start" && s === "who" && (!profile || profile.id !== W.d.who)) {   // prende città e km del profilo
+      applyWho(W.d.who); W.d.citta = st.citta; W.d.lat = st.lat; W.d.lon = st.lon; W.d.km = st.km; W.d.piace = JSON.parse(JSON.stringify(st.piace));
+    }
+    if (W.mode === "edit" && s === "who") { applyWho(W.d.who);
+      if (!st.onboarded) { openWizard("start"); W.i = 2; renderStep(); return; }
+      closeWizard(); show("events"); loadEvents(false); return; }
+    if (W.i < W.list.length - 1) { W.i++; renderStep(); return; }
+    // salva
+    var ch = st.citta !== W.d.citta || st.km !== W.d.km || JSON.stringify(st.piace) !== JSON.stringify(W.d.piace) || W.mode === "start";
+    st.citta = W.d.citta; st.lat = W.d.lat; st.lon = W.d.lon; st.km = W.d.km; st.piace = W.d.piace;
+    if (W.mode === "start") st.onboarded = true;
+    save(ch); closeWizard(); show("events"); loadEvents(false);
+    if (W.mode === "start") sendChoices(true); else { toast("Salvato. Lo vedrai da giovedì sera."); autoSend(); }
+  }
+  function wizBack() {
+    if (W.mode === "edit" || W.i === 0) { if (st && st.onboarded) closeWizard(); return; }
+    W.i--; renderStep();
   }
 
   // ---------- invio a Claude ----------
   function buildMessage() {
-    var t = tastesSummary();
-    var piace = [], no = [];
-    Object.keys(st.gusti).forEach(function (k) { if (st.gusti[k] > 0) piace.push(k); else if (st.gusti[k] < 0) no.push(k); });
-    var xs = [], xn = [];
-    var d = areaData[profile.area], byId = {};
-    ((d && d.eventi) || []).forEach(function (e) { byId[e.id] = e; });
-    Object.keys(st.esplora).forEach(function (id) { var e = byId[id]; var lbl = e ? e.titolo + " [" + e.sottocategoria + "]" : id;
-      (st.esplora[id] > 0 ? xs : xn).push(lbl); });
-    var dati = { profilo: profile.id, km: st.km, piace: piace, non_piace: no,
+    var byId = {}; ((events && events.eventi) || []).forEach(function (e) { byId[e.id] = e; });
+    var si = [], no = [];
+    Object.keys(st.esplora).forEach(function (id) { var e = byId[id], l = e ? e.titolo + " [" + e.sottocategoria + "]" : id; (st.esplora[id] > 0 ? si : no).push(l); });
+    var dati = { profilo: profile.id, citta: st.citta, lat: st.lat, lon: st.lon, km: st.km,
+      piace: Object.keys(st.piace), non_piace: Object.keys(st.nonPiace),
       mi_piace_eventi: st.likes.map(function (l) { return l.titolo + " [" + l.sub + "]"; }),
-      proposte_si: xs, proposte_no: xn,
-      segnalazioni: st.reports.map(function (r) { return r.nome + (r.tipo ? " — " + r.tipo : "") + (r.link ? " — " + r.link : ""); }) };
-    var body = "Preferenze di " + profile.nome + " (" + profile.citta + ", entro " + st.km + " km)\n\n" +
-      "Mi piace: " + (t.yes.join(", ") || "—") + "\n" +
-      "Non mi interessa: " + (t.no.join(", ") || "—") + "\n" +
+      proposte_si: si, proposte_no: no,
+      segnalazioni: st.reports.map(function (r) { return r.nome + (r.link ? " — " + r.link : ""); }) };
+    var body = "Scelte di " + profile.nome + ": " + st.citta + ", entro " + st.km + " km\n\n" +
+      "Mi piace: " + (dati.piace.map(subName).join(", ") || "—") + "\n" +
+      (dati.non_piace.length ? "Non mi interessa: " + dati.non_piace.map(subName).join(", ") + "\n" : "") +
       (dati.mi_piace_eventi.length ? "Eventi con ♡: " + dati.mi_piace_eventi.join("; ") + "\n" : "") +
-      (xs.length ? "Proposte nuove che mi interessano: " + xs.join("; ") + "\n" : "") +
-      (xn.length ? "Proposte nuove che non mi interessano: " + xn.join("; ") + "\n" : "") +
+      (si.length ? "Proposte nuove che mi interessano: " + si.join("; ") + "\n" : "") +
+      (no.length ? "Proposte nuove che non mi interessano: " + no.join("; ") + "\n" : "") +
       (dati.segnalazioni.length ? "Eventi segnalati: " + dati.segnalazioni.join("; ") + "\n" : "") +
       "\n```json\n" + JSON.stringify(dati) + "\n```\n";
     return { title: "Preferenze " + profile.nome + " " + fmtDate(TODAY), body: body };
   }
+  function markSent() { st.pending = false; st.lastSent = TODAY; save(false); renderAll(); }
 
   var sending = false;
   function sendApi(quiet) {
     if (sending) return; sending = true;
     var m = buildMessage();
-    fetch("https://api.github.com/repos/" + REPO + "/issues", {
-      method: "POST",
+    fetch("https://api.github.com/repos/" + REPO + "/issues", { method: "POST",
       headers: { "Authorization": "Bearer " + TOKEN, "Accept": "application/vnd.github+json", "Content-Type": "application/json" },
       body: JSON.stringify({ title: m.title, body: m.body, labels: ["preferenza"] })
-    }).then(function (r) { if (!r.ok) throw new Error(r.status);
-      st.pending = false; st.lastSent = TODAY; save(false); renderPrefs(); if (!quiet) toast("Inviato a Claude");
-    }).catch(function () { if (!quiet) toast("Invio non riuscito, riprovo più tardi"); })
+    }).then(function (r) { if (!r.ok) throw new Error(r.status); markSent(); if (!quiet) toast("Scelte mandate!"); })
+      .catch(function () { if (!quiet) toast("Non sono riuscito a mandarle. Riprovo più tardi."); })
       .then(function () { sending = false; });
   }
   function autoSend() { if (HAS_TOKEN && st && st.pending) sendApi(true); }
-
-  function sendToClaude() {
-    if (HAS_TOKEN) { sendApi(false); return; }
+  function sendChoices(fromStart) {
+    if (HAS_TOKEN) { sendApi(!fromStart); return; }
     var m = buildMessage();
-    if (window.AndroidBridge && window.AndroidBridge.share) window.AndroidBridge.share(m.title + "\n\n" + m.body);
-    else if (HAS_REPO) openUrl("https://github.com/" + REPO + "/issues/new?labels=preferenza&title=" +
+    if (profile.proprietario && HAS_REPO) openUrl("https://github.com/" + REPO + "/issues/new?labels=preferenza&title=" +
       encodeURIComponent(m.title) + "&body=" + encodeURIComponent(m.body));
-    else { toast("Invio non disponibile in questa versione"); return; }
-    st.pending = false; st.lastSent = TODAY; save(false); renderPrefs();
+    else if (window.AndroidBridge && window.AndroidBridge.share) window.AndroidBridge.share(m.title + "\n\n" + m.body);
+    else { toast("Invio non disponibile qui"); return; }
+    markSent();
   }
 
   // ---------- azioni ----------
-  function eventById(id) { var d = areaData[profile.area]; return ((d && d.eventi) || []).filter(function (x) { return x.id === id; })[0]; }
+  function eventById(id) { return ((events && events.eventi) || []).filter(function (x) { return x.id === id; })[0]; }
   function toggleLike(id) {
     var e = eventById(id); if (!e) return;
     var i = st.likes.findIndex(function (l) { return l.id === id; });
     if (i >= 0) { st.likes.splice(i, 1); toast("Tolto dai Mi piace"); }
-    else { st.likes.push({ id: e.id, titolo: e.titolo, sub: e.sottocategoria });
-      toast(localOn() ? "Salvato: ti mostrerò più eventi così" : "Salvato: Claude ne terrà conto al prossimo aggiornamento"); }
-    save(true); renderAll();
+    else { st.likes.push({ id: e.id, titolo: e.titolo, sub: e.sottocategoria }); toast("Segnato! Ne cercheremo di simili"); }
+    save(true); renderAll(); autoSend();
   }
   function answerExplore(id, yes) {
     var e = eventById(id); if (!e) return;
-    st.esplora[id] = yes ? 1 : -1;
-    if (yes) { st.gusti[e.sottocategoria] = 1; toast("Bene! Ti proporrò altri eventi così"); }
-    else { st.noCount[e.sottocategoria] = (st.noCount[e.sottocategoria] || 0) + 1;
-      if (st.noCount[e.sottocategoria] >= 2) st.gusti[e.sottocategoria] = -1;
-      toast("Ok, ne terrò conto"); }
-    save(true); renderAll();
+    var s = e.sottocategoria; st.esplora[id] = yes ? 1 : -1;
+    if (yes) { st.piace[s] = 1; delete st.nonPiace[s]; toast("Bene! Ti proporremo altri eventi così"); }
+    else { st.noCount[s] = (st.noCount[s] || 0) + 1; if (st.noCount[s] >= 2) st.nonPiace[s] = 1; toast("Va bene, ne terremo conto"); }
+    save(true); renderAll(); autoSend();
   }
 
   document.addEventListener("click", function (ev) {
     var t = ev.target.closest("button"); if (!t) return;
     var d = t.dataset;
-    if (d.f) { filter = d.f; renderChips(); renderList(); window.scrollTo(0, 0); }
-    else if (d.open) openUrl(d.open);
+    if (d.open) openUrl(d.open);
     else if (d.like) toggleLike(d.like);
     else if (d.xyes) answerExplore(d.xyes, true);
     else if (d.xno) answerExplore(d.xno, false);
     else if (d.unlike) { st.likes.splice(+d.unlike, 1); save(true); renderAll(); }
-    else if (d.unreport) { st.reports.splice(+d.unreport, 1); save(true); renderPrefs(); }
-    else if (d.who) choose(d.who);
-    else if (d.tag) { var v = draft[d.tag] || 0; v = v === 0 ? 1 : v === 1 ? -1 : 0;
-      if (v) draft[d.tag] = v; else delete draft[d.tag];
-      t.className = "tag" + (v > 0 ? " yes" : v < 0 ? " no" : ""); }
+    else if (d.unreport) { st.reports.splice(+d.unreport, 1); save(true); renderAll(); }
+    else if (d.edit) openWizard("edit", d.edit);
+    else if (d.pickWho) { W.d.who = d.pickWho; renderStep(); }
+    else if (d.pickCity) {
+      if (d.pickCity === "__altra") { W.other = true; W.d.citta = ""; W.d.lat = W.d.lon = null; renderStep(); var c = $("city-other"); if (c) c.focus(); }
+      else { var c2 = ((cfg.profili && cfg.profili.citta_suggerite) || []).filter(function (x) { return x.nome === d.pickCity; })[0];
+        W.other = false; W.d.citta = c2.nome; W.d.lat = c2.lat; W.d.lon = c2.lon; renderStep(); }
+    }
+    else if (d.pickKm) { W.d.km = +d.pickKm; renderStep(); }
+    else if (d.theme) { W.open[d.theme] = !W.open[d.theme]; renderStep(); }
+    else if (d.pickSub) { if (W.d.piace[d.pickSub]) delete W.d.piace[d.pickSub]; else W.d.piace[d.pickSub] = 1;
+      t.classList.toggle("yes"); var th = t.closest(".theme"), m = macroOf(th.querySelector(".theme-head").dataset.theme);
+      var n = m.sotto.filter(function (x) { return W.d.piace[x.id]; }).length;
+      th.classList.toggle("has", n > 0); th.querySelector(".count").textContent = n ? n + " ✓" : "▲"; }
   });
 
-  $("refresh").onclick = function () { loadConfig().then(function () { if (profile) { profile = profileById(profile.id) || profile; loadArea(true); } }); };
-  $("send").onclick = sendToClaude;
-  $("edit-tastes").onclick = openTastes;
-  $("tastes-done").onclick = function () { closeTastes(true); };
-  $("tastes-skip").onclick = function () { closeTastes(false); };
-  $("change-profile").onclick = openWho;
-  $("km").oninput = function () { $("km-val").textContent = this.value + " km"; };
-  $("km").onchange = function () { st.km = +this.value; save(true); renderAll(); };
+  $("wiz-next").onclick = wizNext;
+  $("wiz-back").onclick = wizBack;
+  $("refresh").onclick = function () { loadConfig().then(function () { if (profile) { profile = profileById(profile.id) || profile; loadEvents(true); } }); };
+  $("send").onclick = function () { sendChoices(false); };
   $("f-save").onclick = function () {
-    var nome = $("f-name").value.trim(), link = $("f-link").value.trim(), tipo = $("f-type").value.trim();
-    if (!nome && !tipo) { toast("Scrivi almeno il nome o il tipo di evento"); return; }
-    st.reports.push({ nome: nome || tipo, link: link, tipo: tipo, data: TODAY });
-    save(true);
-    $("f-name").value = $("f-link").value = $("f-type").value = "";
-    renderPrefs(); toast("Salvato");
+    var nome = $("f-name").value.trim(), link = $("f-link").value.trim();
+    if (!nome) { toast("Scrivi il nome o il tipo di evento"); return; }
+    st.reports.push({ nome: nome, link: link, data: TODAY }); save(true);
+    $("f-name").value = $("f-link").value = ""; renderAll(); toast("Salvato!"); autoSend();
   };
-
   function show(view) {
     $("view-events").classList.toggle("hidden", view !== "events");
     $("view-prefs").classList.toggle("hidden", view !== "prefs");
@@ -582,11 +572,12 @@
 
   // ---------- avvio ----------
   function start() {
-    SUB = subIndex();
-    var saved = store.get("bt_profile", null);
-    if (saved && profileById(saved)) choose(saved); else openWho();
+    var id = store.get("profile", null), p = id && profileById(id);
+    if (p) { applyWho(id); if (st.onboarded) { loadEvents(false); autoSend(); return; } }
+    openWizard("start");
   }
-  if (cfg) { start(); loadConfig().then(function () { if (profile) { profile = profileById(profile.id) || profile; renderAll(); } else openWho(); }); }
+  if (cfg) { start(); loadConfig().then(function () { if (profile) profile = profileById(profile.id) || profile;
+    if (!$("wizard").classList.contains("hidden")) renderStep(); else renderAll(); }); }
   else loadConfig().then(start);
 })();
 </script>

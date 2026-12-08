@@ -6,8 +6,8 @@ Profilo appena creato: gusti ancora da scoprire.
 Proporre eventi **vari**, di tutti i tipi, senza indirizzare verso un genere preciso.
 I gusti si costruiscono dalle scelte fatte nell'app (categorie, "♡ Mi piace", risposte a "Ti potrebbe piacere?").
 
-## Distanza
-40 km da Mareno di Piave (modificabile nell'app)
+## Città e distanza
+Mareno di Piave, 50 km (modificabili nell'app)
 
 ## Piace
 
