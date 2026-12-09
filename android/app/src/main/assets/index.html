@@ -39,6 +39,7 @@
   .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
   .btn.green { background: var(--green); color: #fff; border-color: var(--green); }
   .btn.liked { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-soft); }
+  .btn.disliked { background: #EEE8E3; color: var(--ink); border-color: #DDD3CA; }
   .btn.small { flex: 0 0 auto; min-width: 0; padding: 10px 16px; font-size: 15px; }
   .empty { color: var(--muted); font-size: 16px; padding: 6px 4px 14px; }
   nav { position: fixed; bottom: 0; left: 0; right: 0; display: flex; background: var(--card);
@@ -59,6 +60,11 @@
     padding: 12px 18px; border-radius: 14px; font-size: 16px; opacity: 0; transition: opacity .25s; pointer-events: none; z-index: 40; max-width: 90%; text-align: center; }
   .toast.show { opacity: 1; }
   .hidden { display: none !important; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .chip { background: var(--green-soft); border: 1px solid #C9E2D6; border-radius: 999px; padding: 8px 6px 8px 14px; font-size: 15.5px; display: inline-flex; align-items: center; }
+  .chip .x { font-size: 20px; padding: 0 8px; }
+  .add-row { display: flex; gap: 8px; margin-top: 8px; }
+  .add-row input { flex: 1; }
 
   /* ---------- benvenuto a passi ---------- */
   .wizard { position: fixed; inset: 0; background: var(--bg); z-index: 20; overflow-y: auto; padding: 20px 18px 120px; }
@@ -137,12 +143,21 @@
     <div class="card"><div class="exp" id="s-tastes" style="font-size:16px"></div>
       <div class="actions"><button class="btn primary" data-edit="tastes">Scegli cosa ti piace</button></div></div>
 
+    <h2>Avvisi sul telefono</h2>
+    <div class="card"><div class="setting"><div><div class="val" id="s-notify"></div>
+      <div class="exp">Ti avvisiamo quando arrivano gli eventi nuovi e il giorno prima degli eventi dove hai messo 👍.</div></div>
+      <button class="btn small" id="notify-btn"></button></div></div>
+
     <h2>Eventi che ti sono piaciuti</h2>
-    <p class="help">Quelli dove hai toccato «♡ Mi piace». Servono a capire i tuoi gusti.</p>
+    <p class="help">Quelli dove hai toccato 👍. Ne cercheremo di simili.</p>
     <div class="card" id="likes"></div>
 
+    <h2>Eventi che non ti interessano</h2>
+    <p class="help">Quelli dove hai toccato 👎. Non te li mostriamo più. Tocca × per rimetterli.</p>
+    <div class="card" id="dislikes"></div>
+
     <h2>Hai visto un evento che ti piaceva?</h2>
-    <p class="help">Scrivilo qui: ne cercheremo altri simili.</p>
+    <p class="help">Scrivilo qui: lo studieremo e, se ne troviamo di simili, te li segnaliamo.</p>
     <div class="card">
       <label for="f-name">Nome o tipo di evento</label>
       <input id="f-name" placeholder="Es. mercatino di Treviso">
@@ -220,8 +235,9 @@
 
   function newState(p) {
     return { citta: p.citta, lat: p.lat, lon: p.lon, km: p.km || 50, piace: {}, noCount: {}, nonPiace: {},
-      likes: [], reports: [], esplora: {}, onboarded: false, pending: false, lastSent: null };
+      likes: [], dislikes: [], altri: [], reports: [], esplora: {}, onboarded: false, pending: false, lastSent: null };
   }
+  function fix(s) { s.dislikes = s.dislikes || []; s.altri = s.altri || []; s.avvisi = !!s.avvisi; return s; }
   function save(changed) { if (changed) st.pending = true; store.set("p_" + profile.id, st); }
 
   function fetchJson(path) {
@@ -256,9 +272,10 @@
 
   function visible() {
     return ((events && events.eventi) || []).filter(function (e) {
-      if (isPast(e)) return false; var k = distKm(e); return k == null || k <= st.km; });
+      if (isPast(e) || isDisliked(e)) return false; var k = distKm(e); return k == null || k <= st.km; });
   }
   function isLiked(e) { return st.likes.some(function (l) { return l.id === e.id; }); }
+  function isDisliked(e) { return st.dislikes.some(function (l) { return l.id === e.id; }); }
 
   // Eventi "diversi dal solito": per scoprire nuovi gusti
   function explorePicks(ev) {
@@ -286,7 +303,9 @@
       (e.da_verificare ? '<div class="verify">Prima di andare controlla data e orari sul sito.</div>' : "") +
       '<div class="actions">' +
       (e.link ? '<button class="btn primary" data-open="' + esc(e.link) + '">Vai al sito</button>' : "") +
-      '<button class="btn' + (liked ? " liked" : "") + '" data-like="' + esc(e.id) + '">' + (liked ? "♥ Mi piace" : "♡ Mi piace") + "</button></div></div>";
+      (e.inizio ? '<button class="btn" data-cal="' + esc(e.id) + '">📅 Calendario</button>' : "") + "</div>" +
+      '<div class="actions"><button class="btn' + (liked ? " liked" : "") + '" data-like="' + esc(e.id) + '">👍 ' + (liked ? "Mi piace!" : "Mi piace") + "</button>" +
+      '<button class="btn" data-dislike="' + esc(e.id) + '">👎 Non mi piace</button></div></div>';
   }
   function exploreCard(e) {
     var why = e.perche || "Un evento diverso dal solito. Ti interessa?";
@@ -303,7 +322,15 @@
     if (!profile) return;
     $("hello").textContent = "Ciao " + profile.nome + "!";
     $("updated").textContent = st.citta + " · entro " + st.km + " km" + (events && events.aggiornato ? " · eventi del " + fmtDate(events.aggiornato) : "");
-    renderEvents(); renderPrefs();
+    renderEvents(); renderPrefs(); syncAvvisi();
+    if (events && events.aggiornato && window.AndroidBridge && AndroidBridge.seen) AndroidBridge.seen(events.aggiornato);
+  }
+  var HAS_AVVISI = !!(window.AndroidBridge && window.AndroidBridge.setAvvisi);
+  function syncAvvisi() {
+    if (!HAS_AVVISI || !profile) return;
+    var byId = {}; ((events && events.eventi) || []).forEach(function (e) { byId[e.id] = e; });
+    var liked = st.likes.map(function (l) { var e = byId[l.id] || {}; return { id: l.id, titolo: l.titolo, inizio: e.inizio || l.inizio || "", quando: e.quando || l.quando || "" }; });
+    AndroidBridge.setAvvisi(!!st.avvisi, profile.id, REPO, JSON.stringify(liked));
   }
 
   function renderEvents() {
@@ -326,7 +353,7 @@
       html += wk.length ? wk.map(card).join("") : '<div class="empty">Niente in programma per questo weekend.</div>';
       if (later.length) html += "<h2>Prossimamente</h2>" + later.map(card).join("");
       if (tba.length) html += "<h2>Date ancora da decidere</h2>" + tba.map(card).join("");
-      html += '<p class="help" style="margin-top:16px">«Vai al sito» apre la pagina dell\'evento. «♡ Mi piace» ci dice che ti interessa.</p>';
+      html += '<p class="help" style="margin-top:16px">«Vai al sito» apre la pagina dell\'evento. 👍 e 👎 ci insegnano i tuoi gusti. «📅 Calendario» lo aggiunge al calendario del telefono.</p>';
     }
     $("list").innerHTML = html;
   }
@@ -336,7 +363,13 @@
     $("s-city").textContent = st.citta;
     $("s-km").textContent = "Fino a " + st.km + " km";
     var yes = Object.keys(st.piace).map(subName);
-    $("s-tastes").innerHTML = yes.length ? "<b>Ti piace:</b> " + esc(yes.join(", ")) : "Non hai ancora scelto niente. Tocca il pulsante qui sotto.";
+    $("s-tastes").innerHTML = (yes.length ? "<b>Ti piace:</b> " + esc(yes.join(", ")) : "Non hai ancora scelto niente. Tocca il pulsante qui sotto.") +
+      (st.altri.length ? "<br><b>Altro:</b> " + esc(st.altri.join(", ")) : "");
+    $("s-notify").textContent = st.avvisi ? "Avvisi accesi" : "Avvisi spenti";
+    $("notify-btn").textContent = st.avvisi ? "Spegni" : "Accendi";
+    $("dislikes").innerHTML = st.dislikes.length ? st.dislikes.map(function (l, i) {
+      return '<div class="pref"><div>' + esc(l.titolo) + "<small>" + esc(subName(l.sub)) + '</small></div><button class="x" data-undislike="' + i + '" aria-label="Rimetti">×</button></div>'; }).join("")
+      : '<div class="empty">Ancora nessuno.</div>';
     var rows = st.likes.map(function (l, i) {
       return '<div class="pref"><div>' + esc(l.titolo) + "<small>" + esc(subName(l.sub)) + '</small></div><button class="x" data-unlike="' + i + '" aria-label="Togli">×</button></div>';
     }).concat(st.reports.map(function (r, i) {
@@ -358,8 +391,8 @@
 
   function openWizard(mode, step) {
     W.mode = mode; W.list = mode === "start" ? START : [step]; W.i = 0; W.open = {}; W.shown = null;
-    W.d = st ? { who: profile.id, citta: st.citta, lat: st.lat, lon: st.lon, km: st.km, piace: JSON.parse(JSON.stringify(st.piace)) }
-             : { who: null, citta: null, lat: null, lon: null, km: 50, piace: {} };
+    W.d = st ? { who: profile.id, citta: st.citta, lat: st.lat, lon: st.lon, km: st.km, piace: JSON.parse(JSON.stringify(st.piace)), altri: st.altri.slice() }
+             : { who: null, citta: null, lat: null, lon: null, km: 50, piace: {}, altri: [] };
     W.other = false;
     $("wizard").classList.remove("hidden"); renderStep();
   }
@@ -413,13 +446,19 @@
             '<span class="count">' + (n ? n + " ✓" : open ? "▲" : "▼") + "</span></button>" +
             (open ? '<div class="theme-body">' + m.sotto.map(function (x) {
               return '<button class="tag' + (W.d.piace[x.id] ? " yes" : "") + '" data-pick-sub="' + esc(x.id) + '">' + esc(x.nome) + "</button>"; }).join("") + "</div>" : "") + "</div>";
-        }).join("");
+        }).join("") +
+        '<div class="card"><b>Manca qualcosa?</b><p class="help" style="margin:4px 0 0">Scrivi altre cose che ti piacciono, anche se non sono in elenco. Le studieremo e ti segnaleremo eventi simili.</p>' +
+        '<div class="add-row"><input id="altro-in" placeholder="Es. musica irlandese, trenini"><button class="btn small primary" id="altro-add">Aggiungi</button></div>' +
+        '<div class="chips">' + W.d.altri.map(function (a, i) { return '<span class="chip">' + esc(a) + '<button class="x" data-unaltro="' + i + '" aria-label="Togli">×</button></span>'; }).join("") + "</div></div>";
       if (W.mode === "edit") h += WARN;
     } else if (s === "done") {
       var p = profileById(W.d.who), n = Object.keys(W.d.piace).length;
       h += "<h1>Tutto pronto!</h1><p class=\"lead\">Ecco le tue scelte:</p><div class=\"card summary\">" +
         "<div><span>Nome</span>" + esc(p ? p.nome : "") + "</div><div><span>Città</span>" + esc(W.d.citta) + "</div>" +
-        "<div><span>Distanza</span>Fino a " + W.d.km + " km</div><div><span>Cose che ti piacciono</span>" + (n ? n + (n === 1 ? " scelta" : " scelte") : "Nessuna, ti proporremo un po' di tutto") + "</div></div>" +
+        "<div><span>Distanza</span>Fino a " + W.d.km + " km</div><div><span>Cose che ti piacciono</span>" + (n ? n + (n === 1 ? " scelta" : " scelte") : "Nessuna, ti proporremo un po' di tutto") + "</div>" +
+        (W.d.altri.length ? "<div><span>Altro che ti piace</span>" + esc(W.d.altri.join(", ")) + "</div>" : "") + "</div>" +
+        '<div class="card"><b>Vuoi gli avvisi sul telefono?</b><p class="desc">Ti avvisiamo quando arrivano gli eventi nuovi e il giorno prima degli eventi dove metti 👍. Puoi cambiarlo quando vuoi.</p>' +
+        '<div class="actions"><button class="btn' + (W.d.avvisi ? " green" : "") + '" data-wavvisi="1">Sì, avvisami</button><button class="btn' + (W.d.avvisi === false ? " liked" : "") + '" data-wavvisi="0">No, grazie</button></div></div>' +
         '<div class="warn">I tuoi eventi arriveranno <b>giovedì sera</b>. Fino ad allora potresti vedere pochi eventi, o quelli di prima.</div>' +
         (HAS_TOKEN ? "" : '<p class="help">Premendo «Inizia» ' + (p && p.proprietario ? "si aprirà GitHub: premi <b>Submit</b>." :
           "si aprirà l'elenco delle app: scegli <b>WhatsApp</b>, poi <b>Alessandro</b>, e premi invia.") + "</p>");
@@ -431,6 +470,9 @@
     $("wiz-back").textContent = W.mode === "edit" ? "Annulla" : "Indietro";
     $("wiz-back").classList.toggle("hidden", W.mode === "start" && W.i === 0);
     $("wiz-next").textContent = W.mode === "edit" ? "Salva" : s === "welcome" ? "Iniziamo" : last ? "Inizia" : "Avanti";
+    var ai = $("altro-in"); if (ai) { var addAltro = function () { var v = ai.value.trim(); if (!v) { toast("Scrivi qualcosa"); return; }
+      if (W.d.altri.indexOf(v) < 0) W.d.altri.push(v); renderStep(); };
+      $("altro-add").onclick = addAltro; ai.onkeydown = function (e) { if (e.key === "Enter") addAltro(); }; }
     var co = $("city-other"); if (co) co.oninput = function () { W.d.citta = this.value.trim(); W.d.lat = W.d.lon = null; };
   }
 
@@ -443,21 +485,22 @@
   function applyWho(id) {
     var p = profileById(id); if (!p) return;
     profile = p; store.set("profile", id);
-    st = store.get("p_" + id, null) || newState(p);
+    st = fix(store.get("p_" + id, null) || newState(p));
   }
 
   function wizNext() {
     var s = W.list[W.i]; if (!stepOk(s)) return;
     if (W.mode === "start" && s === "who" && (!profile || profile.id !== W.d.who)) {   // prende città e km del profilo
-      applyWho(W.d.who); W.d.citta = st.citta; W.d.lat = st.lat; W.d.lon = st.lon; W.d.km = st.km; W.d.piace = JSON.parse(JSON.stringify(st.piace));
+      applyWho(W.d.who); W.d.citta = st.citta; W.d.lat = st.lat; W.d.lon = st.lon; W.d.km = st.km; W.d.piace = JSON.parse(JSON.stringify(st.piace)); W.d.altri = st.altri.slice();
     }
     if (W.mode === "edit" && s === "who") { applyWho(W.d.who);
       if (!st.onboarded) { openWizard("start"); W.i = 2; renderStep(); return; }
       closeWizard(); show("events"); loadEvents(false); return; }
     if (W.i < W.list.length - 1) { W.i++; renderStep(); return; }
     // salva
-    var ch = st.citta !== W.d.citta || st.km !== W.d.km || JSON.stringify(st.piace) !== JSON.stringify(W.d.piace) || W.mode === "start";
-    st.citta = W.d.citta; st.lat = W.d.lat; st.lon = W.d.lon; st.km = W.d.km; st.piace = W.d.piace;
+    var ch = st.citta !== W.d.citta || st.km !== W.d.km || JSON.stringify(st.piace) !== JSON.stringify(W.d.piace) || JSON.stringify(st.altri) !== JSON.stringify(W.d.altri) || W.mode === "start";
+    st.citta = W.d.citta; st.lat = W.d.lat; st.lon = W.d.lon; st.km = W.d.km; st.piace = W.d.piace; st.altri = W.d.altri;
+    if (W.mode === "start" && W.d.avvisi != null) st.avvisi = W.d.avvisi;
     if (W.mode === "start") st.onboarded = true;
     save(ch); closeWizard(); show("events"); loadEvents(false);
     if (W.mode === "start") sendChoices(true); else { toast("Salvato. Lo vedrai da giovedì sera."); autoSend(); }
@@ -475,12 +518,16 @@
     var dati = { profilo: profile.id, citta: st.citta, lat: st.lat, lon: st.lon, km: st.km,
       piace: Object.keys(st.piace), non_piace: Object.keys(st.nonPiace),
       mi_piace_eventi: st.likes.map(function (l) { return l.titolo + " [" + l.sub + "]"; }),
+      non_mi_piace_eventi: st.dislikes.map(function (l) { return l.titolo + " [" + l.sub + "]"; }),
+      altri_gusti: st.altri,
       proposte_si: si, proposte_no: no,
       segnalazioni: st.reports.map(function (r) { return r.nome + (r.link ? " — " + r.link : ""); }) };
     var body = "Scelte di " + profile.nome + ": " + st.citta + ", entro " + st.km + " km\n\n" +
       "Mi piace: " + (dati.piace.map(subName).join(", ") || "—") + "\n" +
       (dati.non_piace.length ? "Non mi interessa: " + dati.non_piace.map(subName).join(", ") + "\n" : "") +
-      (dati.mi_piace_eventi.length ? "Eventi con ♡: " + dati.mi_piace_eventi.join("; ") + "\n" : "") +
+      (st.altri.length ? "Altro che mi piace: " + st.altri.join("; ") + "\n" : "") +
+      (dati.mi_piace_eventi.length ? "Eventi con 👍: " + dati.mi_piace_eventi.join("; ") + "\n" : "") +
+      (dati.non_mi_piace_eventi.length ? "Eventi con 👎: " + dati.non_mi_piace_eventi.join("; ") + "\n" : "") +
       (si.length ? "Proposte nuove che mi interessano: " + si.join("; ") + "\n" : "") +
       (no.length ? "Proposte nuove che non mi interessano: " + no.join("; ") + "\n" : "") +
       (dati.segnalazioni.length ? "Eventi segnalati: " + dati.segnalazioni.join("; ") + "\n" : "") +
@@ -517,8 +564,21 @@
     var e = eventById(id); if (!e) return;
     var i = st.likes.findIndex(function (l) { return l.id === id; });
     if (i >= 0) { st.likes.splice(i, 1); toast("Tolto dai Mi piace"); }
-    else { st.likes.push({ id: e.id, titolo: e.titolo, sub: e.sottocategoria }); toast("Segnato! Ne cercheremo di simili"); }
+    else { st.likes.push({ id: e.id, titolo: e.titolo, sub: e.sottocategoria, inizio: e.inizio, quando: e.quando });
+      st.dislikes = st.dislikes.filter(function (l) { return l.id !== id; }); toast(st.avvisi ? "Segnato! Ti avviseremo il giorno prima" : "Segnato! Ne cercheremo di simili"); }
     save(true); renderAll(); autoSend();
+  }
+  function dislike(id) {
+    var e = eventById(id); if (!e) return;
+    st.likes = st.likes.filter(function (l) { return l.id !== id; });
+    st.dislikes.push({ id: e.id, titolo: e.titolo, sub: e.sottocategoria });
+    toast("Va bene, non te lo mostriamo più"); save(true); renderAll(); autoSend();
+  }
+  function addCal(id) {
+    var e = eventById(id); if (!e || !e.inizio) return;
+    if (window.AndroidBridge && AndroidBridge.addToCalendar)
+      AndroidBridge.addToCalendar(e.titolo, e.inizio, e.fine || e.inizio, (e.luogo || "") + (e.zona ? ", " + e.zona : ""), (e.quando || "") + (e.link ? "\n" + e.link : ""));
+    else toast("Il calendario si apre solo sul telefono");
   }
   function answerExplore(id, yes) {
     var e = eventById(id); if (!e) return;
@@ -533,6 +593,11 @@
     var d = t.dataset;
     if (d.open) openUrl(d.open);
     else if (d.like) toggleLike(d.like);
+    else if (d.dislike) dislike(d.dislike);
+    else if (d.cal) addCal(d.cal);
+    else if (d.undislike) { st.dislikes.splice(+d.undislike, 1); save(true); renderAll(); autoSend(); }
+    else if (d.unaltro) { W.d.altri.splice(+d.unaltro, 1); renderStep(); }
+    else if (d.wavvisi) { W.d.avvisi = d.wavvisi === "1"; renderStep(); }
     else if (d.xyes) answerExplore(d.xyes, true);
     else if (d.xno) answerExplore(d.xno, false);
     else if (d.unlike) { st.likes.splice(+d.unlike, 1); save(true); renderAll(); }
@@ -556,6 +621,9 @@
   $("wiz-back").onclick = wizBack;
   $("refresh").onclick = function () { loadConfig().then(function () { if (profile) { profile = profileById(profile.id) || profile; loadEvents(true); } }); };
   $("send").onclick = function () { sendChoices(false); };
+  $("notify-btn").onclick = function () {
+    if (!HAS_AVVISI) { toast("Gli avvisi funzionano solo sul telefono"); return; }
+    st.avvisi = !st.avvisi; save(false); renderAll(); toast(st.avvisi ? "Avvisi accesi" : "Avvisi spenti"); };
   $("f-save").onclick = function () {
     var nome = $("f-name").value.trim(), link = $("f-link").value.trim();
     if (!nome) { toast("Scrivi il nome o il tipo di evento"); return; }

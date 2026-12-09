@@ -35,6 +35,9 @@ nuove (`esplora: true` con `perche`).
 Repository pubblico: https://github.com/Erevs26/bologna-today (creato il 7 dicembre 2026).
 APK nella release `latest`: https://github.com/Erevs26/bologna-today/releases/download/latest/BolognaToday.apk
 Versione 3 (8 dicembre 2026): benvenuto a passi semplice, un file eventi per persona, città scelta nell'app.
+Versione 4 (9 dicembre 2026): pollice su/giù sugli eventi, "📅 Calendario", avvisi sul telefono (eventi nuovi e
+promemoria il giorno prima degli eventi con 👍, `AvvisiJob`), "Altro che ti piace" scritto liberamente.
+L'attività cloud del giovedì può pubblicare solo se la Claude GitHub App è installata sul repository.
 
 ## Aggiornamento settimanale degli eventi
 Comando: `/aggiorna-eventi` (file `.claude/commands/aggiorna-eventi.md`), ogni giovedì sera,

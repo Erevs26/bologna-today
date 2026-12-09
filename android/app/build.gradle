@@ -10,8 +10,8 @@ android {
         applicationId 'it.bolognatoday.app'
         minSdk 24
         targetSdk 34
-        versionCode 3
-        versionName '3.0'
+        versionCode 4
+        versionName '4.0'
     }
 
     // Chiave fissa: così gli aggiornamenti si installano sopra la versione precedente
