@@ -1,6 +1,6 @@
 # Preferenze eventi – Alessandro
 
-Aggiornato: 9 dicembre 2026
+Aggiornato: 9 dicembre 2026 (sera)
 
 ## Città e distanza
 Bologna, 50 km (modificabili nell'app)
@@ -68,11 +68,17 @@ Bologna, 50 km (modificabili nell'app)
 - Tombole e giochi di società
 - Uscite fotografiche
 - Serate di lingue e culture
+- Mercati contadini
+- Pittura e disegno
+- Fiere d'arte
 
 Gusti molto ampi: ama soprattutto antiquariato, usato, collezionismo e fiere. Le proposte nuove possono puntare su musica, teatro, laboratori artistici e tradizioni.
 
 ## Non piace
-(nulla indicato)
+- Classica e opera
 
 ## Preferenze arrivate dall'app
 - 9/12/2026 (issue #2): scelte iniziali dall'app, 57 sottocategorie. Nessun evento con ♡ e nessuna risposta alle proposte.
+- 9/12/2026 (issue #14, la più recente; #3-#13 erano versioni precedenti): 60 sottocategorie; non piace: Classica e opera.
+  👍 eventi: Incanti & Mercanti a Budrio, Nerd Show. 👎 eventi: Antica Fiera di Santa Lucia, Bologna Sposi, Slow Wine Fair, SANA Food (tolti dall'elenco).
+  Risposte "Ti potrebbe piacere?": sì a Nadèl dal Cuntadèn, Laboratori al MAMbo, Arte Fiera; no a Santa Lucia e ai due concerti di musica classica.

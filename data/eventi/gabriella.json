@@ -1,5 +1,5 @@
 {
-  "aggiornato": "2026-12-08",
+  "aggiornato": "2026-12-09",
   "eventi": [
     {
       "id": "natale-conegliano-2026",
@@ -14,11 +14,14 @@
       "zona": "Conegliano (TV)",
       "lat": 45.8868,
       "lon": 12.2972,
-      "descrizione": "Casette natalizie, pista di ghiaccio, ruota panoramica e casetta di Babbo Natale nel centro di Conegliano.",
-      "link": "https://sagr.it/veneto/prosecco-e-asolo/eventi/la-magia-del-natale-a-conegliano",
+      "descrizione": "Villaggio di Natale con pista di pattinaggio e ruota panoramica nel centro di Conegliano.",
+      "link": "https://coneglianovaldobbiadenecittadelvino.it/programma",
       "da_verificare": true,
       "esplora": false,
-      "perche": null
+      "perche": null,
+      "orario": null,
+      "prezzo": "Ingresso libero",
+      "gratis": true
     },
     {
       "id": "ciarlatani-treviso-2026-12-10",
@@ -37,7 +40,10 @@
       "link": "https://www.teatro.it/spettacoli/treviso",
       "da_verificare": true,
       "esplora": false,
-      "perche": null
+      "perche": null,
+      "orario": null,
+      "prezzo": null,
+      "gratis": null
     },
     {
       "id": "sinfonia-urbana-conegliano-2026-12-19",
@@ -47,16 +53,19 @@
       "tipo": "visita guidata",
       "inizio": "2026-12-19",
       "fine": "2026-12-19",
-      "quando": "Sabato 19 dicembre, ore 16",
+      "quando": "Sabato 19 dicembre",
       "luogo": "Ritrovo all'Ufficio IAT, viale Carducci 20",
       "zona": "Conegliano (TV)",
       "lat": 45.8868,
       "lon": 12.2972,
       "descrizione": "Passeggiata guidata dal centro storico fino al Castello di Conegliano.",
-      "link": "https://www.eventivenetando.it/it/eventi/cultura-e-spettacolo/visitconegliano--autunno-2026/16563",
+      "link": "https://coneglianovaldobbiadenecittadelvino.it/programma",
       "da_verificare": true,
       "esplora": false,
-      "perche": null
+      "perche": null,
+      "orario": "10 e 16 (quella delle 16 è esaurita)",
+      "prezzo": "10 €, gratis sotto i 12 anni; su prenotazione",
+      "gratis": null
     },
     {
       "id": "santa-klaus-run-conegliano-2026",
@@ -72,10 +81,13 @@
       "lat": 45.8868,
       "lon": 12.2972,
       "descrizione": "Corsa e camminata vestiti da Babbo Natale per le vie della città, 11ª edizione.",
-      "link": "https://www.eventivenetando.it/it/eventi/cultura-e-spettacolo/visitconegliano--autunno-2026/16563",
+      "link": "https://coneglianovaldobbiadenecittadelvino.it/programma",
       "da_verificare": true,
       "esplora": false,
-      "perche": null
+      "perche": null,
+      "orario": "Partenza ore 10",
+      "prezzo": null,
+      "gratis": null
     },
     {
       "id": "schiaccianoci-conegliano-2026-12-27",
@@ -94,7 +106,10 @@
       "link": "https://festscanner.com/it/conegliano/culture",
       "da_verificare": true,
       "esplora": false,
-      "perche": null
+      "perche": null,
+      "orario": null,
+      "prezzo": null,
+      "gratis": null
     },
     {
       "id": "borgo-cavour-treviso-2026-12",
@@ -113,7 +128,10 @@
       "link": "https://www.cosedicasa.com/mercatini/provincia/treviso",
       "da_verificare": true,
       "esplora": false,
-      "perche": null
+      "perche": null,
+      "orario": null,
+      "prezzo": null,
+      "gratis": null
     },
     {
       "id": "villaggio-natale-vittorio-veneto-2026",
@@ -132,7 +150,10 @@
       "link": "https://sagramap.com/evento/villaggio-di-natale-di-vittorio-veneto",
       "da_verificare": true,
       "esplora": false,
-      "perche": null
+      "perche": null,
+      "orario": null,
+      "prezzo": null,
+      "gratis": null
     },
     {
       "id": "mostra-arte-africana-treviso",
@@ -151,7 +172,10 @@
       "link": "https://www.trevisoinfo.it/eventitreviso.htm",
       "da_verificare": true,
       "esplora": false,
-      "perche": null
+      "perche": null,
+      "orario": null,
+      "prezzo": null,
+      "gratis": null
     },
     {
       "id": "roncade-antiquariato-2027-01",
@@ -170,7 +194,10 @@
       "link": "https://www.trevisoeventi.com/calendario-eventi-treviso.htm",
       "da_verificare": true,
       "esplora": false,
-      "perche": null
+      "perche": null,
+      "orario": null,
+      "prezzo": null,
+      "gratis": null
     },
     {
       "id": "mostra-disco-pordenone-2027",
@@ -185,11 +212,14 @@
       "zona": "Pordenone",
       "lat": 45.9564,
       "lon": 12.6615,
-      "descrizione": "Vinili, CD e memorabilia musicali da collezione.",
-      "link": "https://www.eventseye.com/ferias/cy3_ferias-pordenone.html",
-      "da_verificare": true,
+      "descrizione": "Fiera dei dischi usati e da collezione, 37ª edizione, a Pordenone Fiere.",
+      "link": "https://fierapordenone.it/en",
+      "da_verificare": false,
       "esplora": false,
-      "perche": null
+      "perche": null,
+      "orario": null,
+      "prezzo": null,
+      "gratis": null
     },
     {
       "id": "carnevali-di-marca-2027",
@@ -208,7 +238,10 @@
       "link": "https://www.itinerarinelgusto.it/sagre-e-feste/carnevali-di-marca-1395",
       "da_verificare": true,
       "esplora": false,
-      "perche": null
+      "perche": null,
+      "orario": null,
+      "prezzo": null,
+      "gratis": null
     },
     {
       "id": "citta-del-vino-conegliano-2027",
@@ -227,7 +260,10 @@
       "link": "https://coneglianovaldobbiadenecittadelvino.it/programma",
       "da_verificare": true,
       "esplora": false,
-      "perche": null
+      "perche": null,
+      "orario": null,
+      "prezzo": null,
+      "gratis": null
     },
     {
       "id": "orto-giardino-pordenone-2027",
@@ -245,6 +281,163 @@
       "descrizione": "Grande fiera di piante, fiori, orto e giardinaggio.",
       "link": "https://fierapordenone.it/en",
       "da_verificare": true,
+      "esplora": false,
+      "perche": null,
+      "orario": null,
+      "prezzo": null,
+      "gratis": null
+    },
+    {
+      "id": "note-natale-farra-13dic26",
+      "titolo": "Concerto «Note di Natale»",
+      "categoria": "musica",
+      "sottocategoria": "musica-classica",
+      "tipo": "Concerto",
+      "inizio": "2026-12-13",
+      "fine": "2026-12-13",
+      "quando": "Domenica 13 dicembre",
+      "orario": "20:30",
+      "prezzo": null,
+      "gratis": null,
+      "luogo": "Auditorium Santo Stefano",
+      "zona": "Farra di Soligo (TV)",
+      "lat": 45.9,
+      "lon": 12.1583,
+      "descrizione": "Concerto di canti di Natale.",
+      "link": "https://coneglianovaldobbiadenecittadelvino.it/programma",
+      "da_verificare": false,
+      "esplora": true,
+      "perche": "Un concerto di Natale nelle colline del Prosecco."
+    },
+    {
+      "id": "mercatini-valdobbiadene-dic26",
+      "titolo": "Mercatini di Natale di Valdobbiadene",
+      "categoria": "tradizioni",
+      "sottocategoria": "mercatini-natale",
+      "tipo": "Mercatino di Natale",
+      "inizio": "2026-12-13",
+      "fine": "2026-12-20",
+      "quando": "Domenica 13 e domenica 20 dicembre",
+      "orario": "Dalle 9; il 20 dicembre concerto in Duomo alle 17",
+      "prezzo": null,
+      "gratis": null,
+      "luogo": "Piazza Marconi e via Garibaldi",
+      "zona": "Valdobbiadene (TV)",
+      "lat": 45.9,
+      "lon": 11.9983,
+      "descrizione": "Bancarelle di Natale nel centro, con concerto in Duomo il 20 dicembre.",
+      "link": "https://coneglianovaldobbiadenecittadelvino.it/programma",
+      "da_verificare": false,
+      "esplora": false,
+      "perche": null
+    },
+    {
+      "id": "presepi-mura-cison-2026",
+      "titolo": "Mostra dei Presepi a Mura",
+      "categoria": "tradizioni",
+      "sottocategoria": "presepi",
+      "tipo": "Mostra di presepi",
+      "inizio": "2026-12-13",
+      "fine": "2027-01-06",
+      "quando": "Dal 13 dicembre al 6 gennaio",
+      "orario": null,
+      "prezzo": null,
+      "gratis": null,
+      "luogo": "Borgo di Mura",
+      "zona": "Cison di Valmarino (TV)",
+      "lat": 45.9833,
+      "lon": 12.1833,
+      "descrizione": "Più di cento presepi esposti lungo le vie del borgo.",
+      "link": "https://coneglianovaldobbiadenecittadelvino.it/programma",
+      "da_verificare": false,
+      "esplora": true,
+      "perche": "Una passeggiata tra più di cento presepi in un borgo di collina."
+    },
+    {
+      "id": "magie-inverno-san-vendemiano-2026",
+      "titolo": "Magie d'Inverno: pista di ghiaccio",
+      "categoria": "altro",
+      "sottocategoria": "famiglie",
+      "tipo": "Pista di pattinaggio",
+      "inizio": "2026-11-28",
+      "fine": "2027-01-10",
+      "quando": "Fino al 10 gennaio",
+      "orario": "Sabato 15-18; domenica 10-12 e 15-18",
+      "prezzo": null,
+      "gratis": null,
+      "luogo": "Piazzale Manifestazioni",
+      "zona": "San Vendemiano (TV)",
+      "lat": 45.8872,
+      "lon": 12.3836,
+      "descrizione": "Pista di ghiaccio di 1.100 metri quadrati; parcheggio gratuito.",
+      "link": "https://coneglianovaldobbiadenecittadelvino.it/programma",
+      "da_verificare": false,
+      "esplora": true,
+      "perche": "Una pista di ghiaccio vicino a casa: da provare o da guardare in famiglia."
+    },
+    {
+      "id": "capodanno-conegliano-2026",
+      "titolo": "Capodanno in Piazza",
+      "categoria": "tradizioni",
+      "sottocategoria": "feste-paese",
+      "tipo": "Festa di piazza",
+      "inizio": "2026-12-31",
+      "fine": "2026-12-31",
+      "quando": "Giovedì 31 dicembre",
+      "orario": "In serata",
+      "prezzo": null,
+      "gratis": null,
+      "luogo": "Scalinata degli Alpini",
+      "zona": "Conegliano (TV)",
+      "lat": 45.8868,
+      "lon": 12.2972,
+      "descrizione": "Festa di fine anno in piazza.",
+      "link": "https://coneglianovaldobbiadenecittadelvino.it/programma",
+      "da_verificare": false,
+      "esplora": false,
+      "perche": null
+    },
+    {
+      "id": "panevin-pieve-soligo-2027",
+      "titolo": "«A ciamar Panevin»",
+      "categoria": "tradizioni",
+      "sottocategoria": "fuochi",
+      "tipo": "Falò tradizionale",
+      "inizio": "2027-01-05",
+      "fine": "2027-01-05",
+      "quando": "Martedì 5 gennaio",
+      "orario": null,
+      "prezzo": null,
+      "gratis": null,
+      "luogo": "Sagrato del Duomo",
+      "zona": "Pieve di Soligo (TV)",
+      "lat": 45.9,
+      "lon": 12.1667,
+      "descrizione": "Benedizione del fuoco e partenza dei tedofori per i falò dell'Epifania, 34ª edizione.",
+      "link": "https://coneglianovaldobbiadenecittadelvino.it/programma",
+      "da_verificare": false,
+      "esplora": true,
+      "perche": "Una tradizione veneta di inizio anno: i grandi falò dell'Epifania."
+    },
+    {
+      "id": "stelle-natale-cison-2026",
+      "titolo": "Stelle a Natale",
+      "categoria": "tradizioni",
+      "sottocategoria": "mercatini-natale",
+      "tipo": "Mercatino di Natale",
+      "inizio": "2026-12-05",
+      "fine": "2026-12-13",
+      "quando": "Fino a domenica 13 dicembre",
+      "orario": null,
+      "prezzo": null,
+      "gratis": null,
+      "luogo": "Centro storico",
+      "zona": "Cison di Valmarino (TV)",
+      "lat": 45.9833,
+      "lon": 12.1833,
+      "descrizione": "Mercatino di Natale nel borgo.",
+      "link": "https://coneglianovaldobbiadenecittadelvino.it/programma",
+      "da_verificare": false,
       "esplora": false,
       "perche": null
     }
