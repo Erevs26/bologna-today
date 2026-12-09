@@ -28,7 +28,9 @@ for (const f of fs.readdirSync("data/eventi")) {
     if (!e.prezzo && e.gratis == null) w("manca il prezzo (o gratis)");
     if (e.esplora) { nEsplora++; if (!e.perche) err("proposta nuova senza perche"); }
   }
-  console.log(f + ": " + (d.eventi || []).length + " eventi, " + nEsplora + " proposte nuove");
+  const ev = d.eventi || [], pc = n => ev.length ? Math.round(100 * n / ev.length) + "%" : "-";
+  console.log(f + ": " + ev.length + " eventi, " + nEsplora + " proposte nuove, orario " + pc(ev.filter(e => e.orario).length) +
+    ", prezzo " + pc(ev.filter(e => e.prezzo || e.gratis != null).length) + ", verificati " + pc(ev.filter(e => !e.da_verificare).length));
 }
 if (errori) { console.log(errori + " errori da correggere"); process.exit(1); }
 console.log("Tutto a posto");

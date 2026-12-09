@@ -553,18 +553,27 @@
   }
   function markSent() { st.pending = false; st.lastSent = TODAY; save(false); renderAll(); }
 
-  var sending = false;
+  // Un solo messaggio per persona: se quello già mandato non è ancora stato letto (è aperto), lo aggiorna.
+  var sending = false, sendTimer = null;
+  var API = "https://api.github.com/repos/" + REPO + "/issues";
+  var HDR = { "Authorization": "Bearer " + TOKEN, "Accept": "application/vnd.github+json", "Content-Type": "application/json" };
   function sendApi(quiet) {
-    if (sending) return; sending = true;
-    var m = buildMessage();
-    fetch("https://api.github.com/repos/" + REPO + "/issues", { method: "POST",
-      headers: { "Authorization": "Bearer " + TOKEN, "Accept": "application/vnd.github+json", "Content-Type": "application/json" },
-      body: JSON.stringify({ title: m.title, body: m.body, labels: ["preferenza"] })
-    }).then(function (r) { if (!r.ok) throw new Error(r.status); markSent(); if (!quiet) toast("Scelte mandate!"); })
+    if (sending) return; sending = true; clearTimeout(sendTimer);
+    var m = buildMessage(), num = st.issue;
+    var open = num ? fetch(API + "/" + num, { headers: HDR, cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { return j && j.state === "open"; }).catch(function () { return false; }) : Promise.resolve(false);
+    open.then(function (isOpen) {
+      return isOpen
+        ? fetch(API + "/" + num, { method: "PATCH", headers: HDR, body: JSON.stringify({ title: m.title, body: m.body }) })
+        : fetch(API, { method: "POST", headers: HDR, body: JSON.stringify({ title: m.title, body: m.body, labels: ["preferenza"] }) });
+    }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) { if (j && j.number) st.issue = j.number; markSent(); if (!quiet) toast("Scelte mandate!"); })
       .catch(function () { if (!quiet) toast("Non sono riuscito a mandarle. Riprovo più tardi."); })
       .then(function () { sending = false; });
   }
-  function autoSend() { if (HAS_TOKEN && st && st.pending) sendApi(true); }
+  // aspetta un po' dopo l'ultimo tocco, così più scelte di fila partono insieme
+  function autoSend() { if (!HAS_TOKEN || !st || !st.pending) return; clearTimeout(sendTimer); sendTimer = setTimeout(function () { sendApi(true); }, 30000); }
+  document.addEventListener("visibilitychange", function () { if (document.hidden && HAS_TOKEN && st && st.pending) sendApi(true); });
   function sendChoices(fromStart) {
     if (HAS_TOKEN) { sendApi(!fromStart); return; }
     var m = buildMessage();

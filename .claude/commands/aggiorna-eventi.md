@@ -9,6 +9,14 @@ Ogni persona ha il suo profilo e il suo elenco di eventi:
 L'aggiornamento gira il **lunedì e il giovedì sera**. Ogni volta fai il lavoro completo: leggi le scelte nuove,
 aggiungi gli eventi annunciati da poco, ricontrolla date e link di quelli già presenti.
 
+**Non avere fretta: la qualità conta più della velocità.** Un buon aggiornamento richiede di solito 30-60 minuti.
+Obiettivi minimi, da rispettare prima di pubblicare:
+- almeno **15 ricerche web per zona** (Bologna e dintorni; Mareno/Treviso/Pordenone e dintorni);
+- **ogni evento** aperto con WebFetch almeno una volta, sul link che metti nell'app;
+- **orario** presente in almeno l'80% degli eventi e **prezzo o gratis** in almeno il 70%
+  (lo script `node scripts/controlla-eventi.js` stampa le percentuali: se sei sotto, continua a cercare);
+- almeno **20 eventi** a persona, se la zona ne offre.
+
 1. `git pull`, poi leggi tutti questi file.
 
 2. Scelte arrivate dall'app: `gh issue list --label preferenza --state open --author Erevs26`
