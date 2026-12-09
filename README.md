@@ -10,11 +10,11 @@ Le nuove versioni si installano sopra la precedente.
 
 ## Come funziona
 - Al primo avvio un benvenuto a passi: chi sei, dove abiti, quanto lontano, cosa ti piace, riepilogo.
-- Tutto si cambia da «Le mie scelte». I cambiamenti si vedono da giovedì sera, quando arrivano i nuovi eventi.
+- Tutto si cambia da «Le mie scelte». I cambiamenti si vedono dal lunedì o giovedì sera successivo, quando arrivano i nuovi eventi.
 - «Ti potrebbe piacere?» propone eventi diversi dal solito: con Sì e No l'app impara i gusti.
 - Le scelte arrivano a Claude come issue GitHub con etichetta `preferenza`: da sole se l'APK ha la chiave
   `ISSUE_TOKEN`, altrimenti con il pulsante «Manda le mie scelte» (WhatsApp verso Alessandro).
-- Ogni giovedì sera Claude legge le scelte, aggiorna `data/profili*` e riscrive `data/eventi/<persona>.json`.
+- Ogni lunedì e giovedì sera Claude legge le scelte, aggiorna `data/profili*` e riscrive `data/eventi/<persona>.json`.
   L'app scarica i dati a ogni apertura: non serve reinstallarla.
 - Ogni modifica a `android/` ricompila l'APK con GitHub Actions e lo pubblica nella release `latest`.
 

@@ -95,7 +95,26 @@ public class AvvisiJob extends JobService {
                 fatti.add(id + inizio);
             }
         }
+        // nuova versione dell'app
+        try {
+            JSONObject v = new JSONObject(scarica("https://raw.githubusercontent.com/" + repo
+                    + "/main/data/versione.json?t=" + System.currentTimeMillis()));
+            int nuova = v.optInt("versionCode", 0);
+            if (nuova > versione(c) && nuova > p.getInt("versioneAvvisata", 0)) {
+                notifica(c, 2, "C'è una nuova versione dell'app", "Apri l'app e tocca «Scarica la nuova versione».");
+                ed.putInt("versioneAvvisata", nuova);
+            }
+        } catch (Exception ignored) { }
         ed.putStringSet("ricordati", fatti).apply();
+    }
+
+    static int versione(Context c) {
+        try {
+            android.content.pm.PackageInfo pi = c.getPackageManager().getPackageInfo(c.getPackageName(), 0);
+            return Build.VERSION.SDK_INT >= 28 ? (int) pi.getLongVersionCode() : pi.versionCode;
+        } catch (Exception e) {
+            return 0;
+        }
     }
 
     private static String scarica(String u) throws Exception {

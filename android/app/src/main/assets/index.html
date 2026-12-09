@@ -32,6 +32,10 @@
   .where { font-size: 15.5px; color: var(--muted); margin-top: 2px; }
   .desc { font-size: 16px; margin: 8px 0 4px; }
   .why { font-size: 16px; margin: 8px 0 2px; font-style: italic; }
+  .price { font-size: 15.5px; margin-top: 4px; }
+  .price.free { color: var(--green); font-weight: 700; }
+  .card.update { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .card.update .btn { background: #fff; color: var(--accent); border-color: #fff; }
   .verify { font-size: 13.5px; color: var(--gold); margin-top: 6px; }
   .actions { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
   .btn { flex: 1; min-width: 120px; border: 1px solid var(--line); background: var(--bg); color: var(--ink);
@@ -116,13 +120,18 @@
 
 <main>
   <section id="view-events">
+    <div id="update"></div>
     <div id="notice"></div>
     <div id="explore"></div>
     <div id="list"></div>
   </section>
 
+  <section id="view-next" class="hidden">
+    <div id="list-next"></div>
+  </section>
+
   <section id="view-prefs" class="hidden">
-    <div class="card notice">Le modifiche si vedranno <b>da giovedì sera</b>, quando arrivano i nuovi eventi scelti per te.</div>
+    <div class="card notice">Le modifiche si vedranno <b>al prossimo aggiornamento</b> (lunedì o giovedì sera), quando arrivano i nuovi eventi scelti per te.</div>
 
     <h2>Chi sei</h2>
     <div class="card"><div class="setting"><div><div class="val" id="s-name"></div>
@@ -175,7 +184,8 @@
 </main>
 
 <nav>
-  <button id="tab-events" class="on">Eventi</button>
+  <button id="tab-events" class="on">Weekend</button>
+  <button id="tab-next">Prossimamente</button>
   <button id="tab-prefs">Le mie scelte</button>
 </nav>
 
@@ -294,25 +304,30 @@
     return '<div class="meta-top"><span class="dot" style="background:' + ((m && m.colore) || "#999") + '"></span>' +
       esc(subName(e.sottocategoria) || e.tipo) + (k != null ? " · " + (k < 3 ? "vicino a te" : k + " km") : "") + (badge || "") + "</div>";
   }
+  function priceLine(e) {
+    if (e.gratis) return '<div class="price free">Ingresso libero' + (e.prezzo && !/libero|gratu/i.test(e.prezzo) ? " · " + esc(e.prezzo) : "") + "</div>";
+    return e.prezzo ? '<div class="price">💶 ' + esc(e.prezzo) + "</div>" : "";
+  }
+  function whenLine(e) { return '<div class="when">' + esc(e.quando) + (e.orario ? " · " + esc(e.orario) : "") + "</div>"; }
   function card(e) {
     var liked = isLiked(e);
-    return '<div class="card">' + meta(e) + "<h3>" + esc(e.titolo) + "</h3>" +
-      '<div class="when">' + esc(e.quando) + "</div>" +
+    return '<div class="card">' + meta(e) + "<h3>" + esc(e.titolo) + "</h3>" + whenLine(e) +
       '<div class="where">' + esc(e.luogo) + (e.zona ? " · " + esc(e.zona) : "") + "</div>" +
+      priceLine(e) +
       (e.descrizione ? '<p class="desc">' + esc(e.descrizione) + "</p>" : "") +
       (e.da_verificare ? '<div class="verify">Prima di andare controlla data e orari sul sito.</div>' : "") +
       '<div class="actions">' +
       (e.link ? '<button class="btn primary" data-open="' + esc(e.link) + '">Vai al sito</button>' : "") +
       (e.inizio ? '<button class="btn" data-cal="' + esc(e.id) + '">📅 Calendario</button>' : "") + "</div>" +
       '<div class="actions"><button class="btn' + (liked ? " liked" : "") + '" data-like="' + esc(e.id) + '">👍 ' + (liked ? "Mi piace!" : "Mi piace") + "</button>" +
-      '<button class="btn" data-dislike="' + esc(e.id) + '">👎 Non mi piace</button></div></div>';
+      '<button class="btn" data-dislike="' + esc(e.id) + '">👎 Non mi piace</button></div>' +
+      '<div class="actions"><button class="btn" data-share="' + esc(e.id) + '">📤 Manda a qualcuno</button></div></div>';
   }
   function exploreCard(e) {
     var why = e.perche || "Un evento diverso dal solito. Ti interessa?";
-    return '<div class="card explore">' + meta(e) + "<h3>" + esc(e.titolo) + "</h3>" +
-      '<div class="when">' + esc(e.quando) + "</div>" +
+    return '<div class="card explore">' + meta(e) + "<h3>" + esc(e.titolo) + "</h3>" + whenLine(e) +
       '<div class="where">' + esc(e.luogo) + (e.zona ? " · " + esc(e.zona) : "") + "</div>" +
-      '<p class="why">' + esc(why) + "</p>" +
+      priceLine(e) + '<p class="why">' + esc(why) + "</p>" +
       '<div class="actions"><button class="btn green" data-xyes="' + esc(e.id) + '">Sì, mi interessa</button>' +
       '<button class="btn" data-xno="' + esc(e.id) + '">No, grazie</button></div>' +
       (e.link ? '<div class="actions"><button class="btn small" data-open="' + esc(e.link) + '">Vedi il sito</button></div>' : "") + "</div>";
@@ -335,7 +350,7 @@
 
   function renderEvents() {
     $("notice").innerHTML = st.pending
-      ? '<div class="card notice">Hai fatto nuove scelte. <b>Giovedì sera</b> arriveranno gli eventi scelti per te.' +
+      ? '<div class="card notice">Hai fatto nuove scelte. Arriveranno <b>lunedì o giovedì sera</b>, con i nuovi eventi.' +
         (HAS_TOKEN ? "" : ' Ricordati di <b>mandare le tue scelte</b> da «Le mie scelte».') + "</div>" : "";
     var all = visible(), picks = explorePicks(all), ids = picks.map(function (e) { return e.id; });
     $("explore").innerHTML = picks.length ? "<h2>Ti potrebbe piacere?</h2>" +
@@ -344,18 +359,20 @@
     var dated = ev.filter(function (e) { return e.inizio; }).sort(function (a, b) {
       var sa = a.inizio < TODAY ? TODAY : a.inizio, sb = b.inizio < TODAY ? TODAY : b.inizio; return sa < sb ? -1 : sa > sb ? 1 : 0; });
     var wk = dated.filter(inWeekend), later = dated.filter(function (e) { return !inWeekend(e); }), tba = ev.filter(function (e) { return !e.inizio; });
-    var html = "";
-    if (!events) html = '<div class="card">Sto scaricando gli eventi… La prima volta serve internet.</div>';
-    else if (!all.length) html = '<div class="card"><h3>I tuoi eventi stanno arrivando</h3><p class="desc">Ogni <b>giovedì sera</b> Claude cerca gli eventi vicino a te in base a quello che ti piace. ' +
-      'Nel frattempo puoi scegliere i tuoi gusti in «Le mie scelte».</p></div>';
+    var html = "", next = "";
+    if (!events) html = next = '<div class="card">Sto scaricando gli eventi… La prima volta serve internet.</div>';
+    else if (!all.length) html = '<div class="card"><h3>I tuoi eventi stanno arrivando</h3><p class="desc">Ogni <b>lunedì e giovedì sera</b> Claude cerca gli eventi vicino a te in base a quello che ti piace. ' +
+      'Nel frattempo puoi scegliere i tuoi gusti in «Le mie scelte».</p></div>'; if (events && !all.length) next = html;
     else {
       html += "<h2>Questo weekend · " + fmtDate(SAT).slice(0, 5) + "–" + fmtDate(SUN).slice(0, 5) + "</h2>";
       html += wk.length ? wk.map(card).join("") : '<div class="empty">Niente in programma per questo weekend.</div>';
-      if (later.length) html += "<h2>Prossimamente</h2>" + later.map(card).join("");
-      if (tba.length) html += "<h2>Date ancora da decidere</h2>" + tba.map(card).join("");
-      html += '<p class="help" style="margin-top:16px">«Vai al sito» apre la pagina dell\'evento. 👍 e 👎 ci insegnano i tuoi gusti. «📅 Calendario» lo aggiunge al calendario del telefono.</p>';
+      html += '<div class="card notice">Altri <b>' + (later.length + tba.length) + ' eventi</b> nelle prossime settimane: tocca <b>Prossimamente</b> qui sotto.</div>';
+      next = '<p class="help" style="margin-top:4px">Gli eventi delle prossime settimane e mesi, in ordine di data.</p>';
+      next += later.length ? later.map(card).join("") : '<div class="empty">Per ora niente di nuovo più avanti.</div>';
+      if (tba.length) next += "<h2>Date ancora da decidere</h2>" + tba.map(card).join("");
+      html += '<p class="help" style="margin-top:16px">«Vai al sito» apre la pagina dell\'evento. 👍 e 👎 ci insegnano i tuoi gusti. «📅 Calendario» lo aggiunge al calendario del telefono. «📤 Manda a qualcuno» lo gira su WhatsApp.</p>';
     }
-    $("list").innerHTML = html;
+    $("list").innerHTML = html; $("list-next").innerHTML = next;
   }
 
   function renderPrefs() {
@@ -407,7 +424,7 @@
     return '<button class="big-choice' + (on ? " on" : "") + '" data-' + attr + '="' + esc(val) + '"><span>' + esc(title) +
       (sub ? "<small>" + esc(sub) + "</small>" : "") + '</span><span class="tick">' + (on ? "✓" : "") + "</span></button>";
   }
-  var WARN = '<div class="warn">Le modifiche si vedranno <b>da giovedì sera</b>, quando arrivano i nuovi eventi.</div>';
+  var WARN = '<div class="warn">Le modifiche si vedranno <b>al prossimo aggiornamento</b> (lunedì o giovedì sera).</div>';
 
   function renderStep() {
     var s = W.list[W.i], h = stepsBar();
@@ -415,7 +432,7 @@
       h += "<h1>Benvenuto!</h1>" +
         '<p class="lead">Questa app ti mostra gli <b>eventi vicino a casa tua</b>: mercatini, fiere, feste, spettacoli e tanto altro.</p>' +
         '<div class="card"><b>Come funziona</b><p class="desc">1. Ci dici chi sei e dove abiti.<br>2. Scegli le cose che ti piacciono.<br>' +
-        "3. Ogni <b>giovedì sera</b> arrivano gli eventi scelti per te.</p></div>" +
+        "3. Ogni <b>lunedì e giovedì sera</b> arrivano gli eventi scelti per te.</p></div>" +
         '<p class="help">Ci vuole un minuto. Puoi cambiare tutto quando vuoi.</p>';
     } else if (s === "who") {
       h += "<h1>Chi sei?</h1><p class=\"lead\">Tocca il tuo nome.</p>" +
@@ -459,7 +476,7 @@
         (W.d.altri.length ? "<div><span>Altro che ti piace</span>" + esc(W.d.altri.join(", ")) + "</div>" : "") + "</div>" +
         '<div class="card"><b>Vuoi gli avvisi sul telefono?</b><p class="desc">Ti avvisiamo quando arrivano gli eventi nuovi e il giorno prima degli eventi dove metti 👍. Puoi cambiarlo quando vuoi.</p>' +
         '<div class="actions"><button class="btn' + (W.d.avvisi ? " green" : "") + '" data-wavvisi="1">Sì, avvisami</button><button class="btn' + (W.d.avvisi === false ? " liked" : "") + '" data-wavvisi="0">No, grazie</button></div></div>' +
-        '<div class="warn">I tuoi eventi arriveranno <b>giovedì sera</b>. Fino ad allora potresti vedere pochi eventi, o quelli di prima.</div>' +
+        '<div class="warn">I tuoi eventi arriveranno <b>lunedì o giovedì sera</b>. Fino ad allora potresti vedere pochi eventi, o quelli di prima.</div>' +
         (HAS_TOKEN ? "" : '<p class="help">Premendo «Inizia» ' + (p && p.proprietario ? "si aprirà GitHub: premi <b>Submit</b>." :
           "si aprirà l'elenco delle app: scegli <b>WhatsApp</b>, poi <b>Alessandro</b>, e premi invia.") + "</p>");
     }
@@ -503,7 +520,7 @@
     if (W.mode === "start" && W.d.avvisi != null) st.avvisi = W.d.avvisi;
     if (W.mode === "start") st.onboarded = true;
     save(ch); closeWizard(); show("events"); loadEvents(false);
-    if (W.mode === "start") sendChoices(true); else { toast("Salvato. Lo vedrai da giovedì sera."); autoSend(); }
+    if (W.mode === "start") sendChoices(true); else { toast("Salvato. Lo vedrai al prossimo aggiornamento."); autoSend(); }
   }
   function wizBack() {
     if (W.mode === "edit" || W.i === 0) { if (st && st.onboarded) closeWizard(); return; }
@@ -580,6 +597,14 @@
       AndroidBridge.addToCalendar(e.titolo, e.inizio, e.fine || e.inizio, (e.luogo || "") + (e.zona ? ", " + e.zona : ""), (e.quando || "") + (e.link ? "\n" + e.link : ""));
     else toast("Il calendario si apre solo sul telefono");
   }
+  function shareEvent(id) {
+    var e = eventById(id); if (!e) return;
+    var t = e.titolo + "\n" + e.quando + (e.orario ? ", " + e.orario : "") + "\n" + (e.luogo || "") + (e.zona ? ", " + e.zona : "") +
+      (e.gratis ? "\nIngresso libero" : e.prezzo ? "\n" + e.prezzo : "") + (e.link ? "\n" + e.link : "");
+    if (window.AndroidBridge && AndroidBridge.shareText) AndroidBridge.shareText(t, "Manda l'evento a…");
+    else if (navigator.share) navigator.share({ text: t }).catch(function () {});
+    else toast("Si può mandare solo dal telefono");
+  }
   function answerExplore(id, yes) {
     var e = eventById(id); if (!e) return;
     var s = e.sottocategoria; st.esplora[id] = yes ? 1 : -1;
@@ -595,6 +620,7 @@
     else if (d.like) toggleLike(d.like);
     else if (d.dislike) dislike(d.dislike);
     else if (d.cal) addCal(d.cal);
+    else if (d.share) shareEvent(d.share);
     else if (d.undislike) { st.dislikes.splice(+d.undislike, 1); save(true); renderAll(); autoSend(); }
     else if (d.unaltro) { W.d.altri.splice(+d.unaltro, 1); renderStep(); }
     else if (d.wavvisi) { W.d.avvisi = d.wavvisi === "1"; renderStep(); }
@@ -619,7 +645,7 @@
 
   $("wiz-next").onclick = wizNext;
   $("wiz-back").onclick = wizBack;
-  $("refresh").onclick = function () { loadConfig().then(function () { if (profile) { profile = profileById(profile.id) || profile; loadEvents(true); } }); };
+  $("refresh").onclick = function () { checkVersion(); loadConfig().then(function () { if (profile) { profile = profileById(profile.id) || profile; loadEvents(true); } }); };
   $("send").onclick = function () { sendChoices(false); };
   $("notify-btn").onclick = function () {
     if (!HAS_AVVISI) { toast("Gli avvisi funzionano solo sul telefono"); return; }
@@ -631,14 +657,26 @@
     $("f-name").value = $("f-link").value = ""; renderAll(); toast("Salvato!"); autoSend();
   };
   function show(view) {
-    $("view-events").classList.toggle("hidden", view !== "events");
-    $("view-prefs").classList.toggle("hidden", view !== "prefs");
-    $("tab-events").classList.toggle("on", view === "events");
-    $("tab-prefs").classList.toggle("on", view === "prefs");
+    ["events", "next", "prefs"].forEach(function (v) {
+      $("view-" + v).classList.toggle("hidden", view !== v); $("tab-" + v).classList.toggle("on", view === v); });
     window.scrollTo(0, 0);
   }
   $("tab-events").onclick = function () { show("events"); };
   $("tab-prefs").onclick = function () { show("prefs"); };
+  $("tab-next").onclick = function () { show("next"); };
+
+  // ---------- nuova versione dell'app ----------
+  var APK = "https://github.com/" + REPO + "/releases/download/latest/BolognaToday.apk";
+  function checkVersion() {
+    if (!HAS_REPO || !window.AndroidBridge || !AndroidBridge.appVersion) return;
+    var mine = AndroidBridge.appVersion();
+    fetchJson("versione.json").then(function (v) {
+      if (!v || !(v.versionCode > mine)) { $("update").innerHTML = ""; return; }
+      $("update").innerHTML = '<div class="card update"><b>È uscita una nuova versione dell\'app</b>' +
+        '<p class="desc">' + esc(v.novita || "") + '</p><p class="desc">Tocca il pulsante: si scarica il file. Poi aprilo e premi <b>Installa</b> (o <b>Aggiorna</b>). Le tue scelte restano.</p>' +
+        '<div class="actions"><button class="btn" data-open="' + APK + '">Scarica la nuova versione</button></div></div>';
+    }).catch(function () {});
+  }
 
   // ---------- avvio ----------
   function start() {
@@ -646,6 +684,7 @@
     if (p) { applyWho(id); if (st.onboarded) { loadEvents(false); autoSend(); return; } }
     openWizard("start");
   }
+  checkVersion();
   if (cfg) { start(); loadConfig().then(function () { if (profile) profile = profileById(profile.id) || profile;
     if (!$("wizard").classList.contains("hidden")) renderStep(); else renderAll(); }); }
   else loadConfig().then(start);

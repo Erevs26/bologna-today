@@ -6,6 +6,9 @@ Ogni persona ha il suo profilo e il suo elenco di eventi:
 - `data/eventi/<id>.json`: gli eventi scelti per quella persona;
 - `data/categorie.json`: temi e sottocategorie (usa solo quegli id).
 
+L'aggiornamento gira il **lunedì e il giovedì sera**. Ogni volta fai il lavoro completo: leggi le scelte nuove,
+aggiungi gli eventi annunciati da poco, ricontrolla date e link di quelli già presenti.
+
 1. `git pull`, poi leggi tutti questi file.
 
 2. Scelte arrivate dall'app: `gh issue list --label preferenza --state open --author Erevs26`
@@ -23,36 +26,50 @@ Ogni persona ha il suo profilo e il suo elenco di eventi:
    Poi chiudi ogni issue: `gh issue close <n> -c "Aggiunto alle preferenze"`.
 
 3. Per ogni profilo cerca sul web gli eventi delle prossime settimane entro i suoi `km` dalla sua città.
-   Non c'è un numero massimo: metti tutti gli eventi buoni che trovi (di solito 20-40 a persona), cercando con
-   più ricerche diverse, una per ogni gusto o gruppo di gusti. Meglio tanti eventi giusti che pochi.
+   Non c'è un numero massimo: metti tutti gli eventi buoni che trovi (di solito 20-40 a persona). Meglio tanti
+   eventi giusti che pochi.
    - **`altri_gusti` e `segnalazioni`**: studiali (cosa sono, dove si fanno, che pubblico hanno) e cerca eventi simili;
      se trovi l'evento segnalato o uno simile entro i km, aggiungilo e in `perche` scrivi "Simile a quello che ci hai segnalato".
    - **Pollice in su** (`mi_piace_eventi`): cerca eventi dello stesso tipo e, se ricorrono, la prossima edizione.
    - **Pollice in giù** (`non_mi_piace_eventi`): non riproporre quegli eventi; se ce ne sono 2 o più della stessa
      sottocategoria, trattala come "Non piace".
    - **~70% in linea con i gusti** del profilo: eventi del prossimo weekend e delle 3-4 settimane seguenti,
-     più le fiere e i grandi eventi dei prossimi 3-4 mesi anche se le date non sono ancora certe;
+     più le fiere e i grandi eventi dei prossimi 3-4 mesi;
    - **~30% proposte nuove**, fuori dai gusti noti ma plausibili, per scoprire cose nuove: `"esplora": true` e in
      `"perche"` una frase breve e semplice rivolta alla persona (es. "Ti piacciono le sagre: qui c'è anche musica popolare").
      Non riproporre sottocategorie in "Non piace".
    - Se il profilo non ha ancora gusti, proponi eventi **vari**, di molti generi diversi, senza indirizzarlo.
    Due persone nella stessa città possono avere eventi in comune: cerca una volta sola e scegli per ciascuno.
 
+   **Come cercare bene:**
+   - fai molte ricerche (anche 20-30): per città vicine, per gusto, per tipo di evento, per mese;
+   - apri le pagine con WebFetch per leggere date, orari e prezzi: non fidarti solo del riassunto della ricerca,
+     e leggi tutto l'elenco dei risultati (spesso la risposta è in un risultato secondario);
+   - per ogni evento cerca il **sito ufficiale** (organizzatore, Comune, fiera, teatro) e usa quello come link;
+     i siti che raccolgono calendari vanno bene solo per scoprire gli eventi;
+   - prima di scrivere "data da confermare", fai una ricerca apposta solo per quell'evento (nome + anno, e il suo
+     sito ufficiale): spesso la data c'è già;
+   - se un sito non si apre (errore di rete), prova un'altra fonte e annota il nome del sito per il riepilogo.
+
 4. Riscrivi ogni `data/eventi/<id>.json` (`aggiornato`, `profilo`, `eventi`). Campi di ogni evento:
-   `id, titolo, categoria (id tema), sottocategoria (id), tipo, inizio, fine, quando, luogo, zona, lat, lon,
-   descrizione, link, da_verificare, esplora, perche`.
+   `id, titolo, categoria (id tema), sottocategoria (id), tipo, inizio, fine, quando, orario, prezzo, gratis,
+   luogo, zona, lat, lon, descrizione, link, da_verificare, esplora, perche`.
+   - `quando`: i giorni in parole semplici ("Sabato 12 e domenica 13 dicembre"), **senza** l'orario;
+   - `orario`: es. "9-18", "ore 21", "sabato 10-19, domenica 10-18"; `null` se non si trova;
+   - `prezzo`: es. "Intero 12 €, ridotto 8 €", "Da 25 €"; `gratis: true` se l'ingresso è libero; `null` se non si trova;
    - togli gli eventi finiti, aggiorna le date dei ricorrenti alla prossima occorrenza;
    - `lat`/`lon` del luogo (basta il centro del paese) per il filtro dei km;
    - testi brevi e semplici: chi legge non è pratico di tecnologia;
-   - usa solo link reali trovati nella ricerca, mai inventati; preferisci il sito ufficiale;
-   - `da_verificare: true` se la data viene da una sola fonte o da un calendario generico;
-   - prima di scrivere "data da confermare", fai una ricerca apposta solo per quell'evento (nome + anno, e il suo
-     sito ufficiale): spesso la data c'è già;
-   - `inizio`/`fine` a `null` se la data non è annunciata; `aggiornato` con la data di oggi.
+   - usa solo link reali trovati nella ricerca, mai inventati;
+   - `inizio`/`fine` a `null` solo se la data non è davvero annunciata; `aggiornato` con la data di oggi.
 
-5. Controlla che i JSON siano validi e che ogni `sottocategoria` esista in `categorie.json`, per esempio con
-   `node -e "for (const f of require('fs').readdirSync('data/eventi')) JSON.parse(require('fs').readFileSync('data/eventi/'+f,'utf8'))"`,
-   poi commit e push su `main`. Non serve ricompilare l'APK: l'app scarica i dati da sola.
+5. **Controllo finale, evento per evento.** Per ogni evento apri il link con WebFetch e verifica che la pagina
+   esista e che data, luogo, orario e prezzo coincidano. Se il link non funziona cercane un altro; se l'evento
+   risulta annullato o la data è diversa, correggi o togli l'evento.
+   `da_verificare: false` solo se la data è confermata dal sito ufficiale; altrimenti `true`.
 
-6. Alla fine scrivi un riepilogo breve per persona: le 2-3 cose migliori del weekend, le fiere trovate
-   e le proposte nuove fatte.
+6. Esegui `node scripts/controlla-eventi.js`: correggi tutti gli ERRORI; per gli avvisi (orario, prezzo, km)
+   correggi quello che puoi. Poi commit e push su `main`. Non serve ricompilare l'APK: l'app scarica i dati da sola.
+
+7. Alla fine scrivi un riepilogo breve per persona: le 2-3 cose migliori del weekend, le fiere trovate,
+   le proposte nuove fatte e i siti che non si sono aperti (se ce ne sono).

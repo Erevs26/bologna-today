@@ -127,6 +127,24 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public void shareText(final String text, final String titolo) {
+            runOnUiThread(() -> {
+                Intent i = new Intent(Intent.ACTION_SEND);
+                i.setType("text/plain");
+                i.putExtra(Intent.EXTRA_TEXT, text);
+                try {
+                    startActivity(Intent.createChooser(i, titolo));
+                } catch (ActivityNotFoundException ignored) {
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public int appVersion() {
+            return AvvisiJob.versione(MainActivity.this);
+        }
+
+        @JavascriptInterface
         public boolean hasAvvisi() {
             return true;
         }
