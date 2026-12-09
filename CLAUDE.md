@@ -37,6 +37,8 @@ APK nella release `latest`: https://github.com/Erevs26/bologna-today/releases/do
 Versione 3 (8 dicembre 2026): benvenuto a passi semplice, un file eventi per persona, città scelta nell'app.
 Versione 4 (9 dicembre 2026): pollice su/giù sugli eventi, "📅 Calendario", avvisi sul telefono (eventi nuovi e
 promemoria il giorno prima degli eventi con 👍, `AvvisiJob`), "Altro che ti piace" scritto liberamente.
+Versione 7 (10 dicembre 2026): eventi divisi per città (campo `zona`), pulsanti compatti, «Ci sei andato?» (`ci_sono_stato`).
+La ricerca nel cloud usa Opus.
 Versione 5 (9 dicembre 2026): orario e prezzo (campi `orario`, `prezzo`, `gratis`), «Manda a qualcuno», scheda
 «Prossimamente» separata, avviso di nuova versione (`data/versione.json`: alzarlo insieme a versionCode).
 L'attività cloud può pubblicare solo se la Claude GitHub App è installata sul repository.
