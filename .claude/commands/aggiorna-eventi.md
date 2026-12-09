@@ -46,6 +46,8 @@ Ogni persona ha il suo profilo e il suo elenco di eventi:
    - testi brevi e semplici: chi legge non è pratico di tecnologia;
    - usa solo link reali trovati nella ricerca, mai inventati; preferisci il sito ufficiale;
    - `da_verificare: true` se la data viene da una sola fonte o da un calendario generico;
+   - prima di scrivere "data da confermare", fai una ricerca apposta solo per quell'evento (nome + anno, e il suo
+     sito ufficiale): spesso la data c'è già;
    - `inizio`/`fine` a `null` se la data non è annunciata; `aggiornato` con la data di oggi.
 
 5. Controlla che i JSON siano validi e che ogni `sottocategoria` esista in `categorie.json`, per esempio con
