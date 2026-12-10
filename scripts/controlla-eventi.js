@@ -26,6 +26,7 @@ for (const f of fs.readdirSync("data/eventi")) {
     else if (p && km(p.lat, p.lon, e.lat, e.lon) > p.km) w("oltre " + p.km + " km (" + Math.round(km(p.lat, p.lon, e.lat, e.lon)) + ")");
     if (!e.orario) w("manca l'orario");
     if (!e.prezzo && e.gratis == null) w("manca il prezzo (o gratis)");
+    if (!e.immagine) w("manca la foto (esegui node scripts/trova-immagini.js)");
     if (e.esplora) { nEsplora++; if (!e.perche) err("proposta nuova senza perche"); }
   }
   const ev = d.eventi || [], pc = n => ev.length ? Math.round(100 * n / ev.length) + "%" : "-";

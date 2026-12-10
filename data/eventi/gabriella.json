@@ -21,7 +21,10 @@
       "perche": null,
       "orario": null,
       "prezzo": "Ingresso libero",
-      "gratis": true
+      "gratis": true,
+      "immagine_cerca": "Conegliano",
+      "immagine": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Conegliano_vista_dal_Castello.jpg/960px-Conegliano_vista_dal_Castello.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "immagine_fonte": "wikimedia"
     },
     {
       "id": "ciarlatani-treviso-2026-12-10",
@@ -43,7 +46,10 @@
       "perche": null,
       "orario": null,
       "prezzo": null,
-      "gratis": null
+      "gratis": null,
+      "immagine_cerca": "Teatro Comunale Treviso",
+      "immagine": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Foyer_Teatro_Comunale_Treviso_2.jpg/960px-Foyer_Teatro_Comunale_Treviso_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "immagine_fonte": "wikimedia"
     },
     {
       "id": "sinfonia-urbana-conegliano-2026-12-19",
@@ -65,7 +71,10 @@
       "perche": null,
       "orario": "10 e 16 (quella delle 16 è esaurita)",
       "prezzo": "10 €, gratis sotto i 12 anni; su prenotazione",
-      "gratis": null
+      "gratis": null,
+      "immagine_cerca": "Conegliano",
+      "immagine": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Conegliano_Castello_2007.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "immagine_fonte": "wikimedia"
     },
     {
       "id": "santa-klaus-run-conegliano-2026",
@@ -87,7 +96,10 @@
       "perche": null,
       "orario": "Partenza ore 10",
       "prezzo": null,
-      "gratis": null
+      "gratis": null,
+      "immagine_cerca": "Santa Claus run",
+      "immagine": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/NATO_soldiers_participate_in_%22Run_with_Santa_Claus%22_for_charity_%286995899%29.jpg/960px-NATO_soldiers_participate_in_%22Run_with_Santa_Claus%22_for_charity_%286995899%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "immagine_fonte": "wikimedia"
     },
     {
       "id": "schiaccianoci-conegliano-2026-12-27",
@@ -109,7 +121,10 @@
       "perche": null,
       "orario": null,
       "prezzo": null,
-      "gratis": null
+      "gratis": null,
+      "immagine_cerca": "Nutcracker ballet",
+      "immagine": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Boston_Ballet_The_Nutcracker_2007.jpg/960px-Boston_Ballet_The_Nutcracker_2007.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "immagine_fonte": "wikimedia"
     },
     {
       "id": "borgo-cavour-treviso-2026-12",
@@ -131,7 +146,10 @@
       "perche": null,
       "orario": null,
       "prezzo": null,
-      "gratis": null
+      "gratis": null,
+      "immagine_cerca": "antiques market vintage objects",
+      "immagine": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Antiques_and_Vintage_Market%2C_Faversham_-_geograph.org.uk_-_3764308.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "immagine_fonte": "wikimedia"
     },
     {
       "id": "villaggio-natale-vittorio-veneto-2026",
@@ -153,7 +171,9 @@
       "perche": null,
       "orario": null,
       "prezzo": null,
-      "gratis": null
+      "gratis": null,
+      "immagine": "https://sagramap.com/og/evento/villaggio-di-natale-di-vittorio-veneto?v=182rif7",
+      "immagine_fonte": "sito"
     },
     {
       "id": "mostra-arte-africana-treviso",
@@ -175,7 +195,10 @@
       "perche": null,
       "orario": null,
       "prezzo": null,
-      "gratis": null
+      "gratis": null,
+      "immagine_cerca": "African contemporary art",
+      "immagine": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Zeitz_Museum_of_Contemporary_Art_Africa%2C_Cape_Town_%28_1050775%29.jpg/960px-Zeitz_Museum_of_Contemporary_Art_Africa%2C_Cape_Town_%28_1050775%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "immagine_fonte": "wikimedia"
     },
     {
       "id": "roncade-antiquariato-2027-01",
@@ -197,7 +220,9 @@
       "perche": null,
       "orario": null,
       "prezzo": null,
-      "gratis": null
+      "gratis": null,
+      "immagine": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Castello_di_Roncade_3.jpg/960px-Castello_di_Roncade_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "immagine_fonte": "wikimedia"
     },
     {
       "id": "mostra-disco-pordenone-2027",
@@ -219,7 +244,10 @@
       "perche": null,
       "orario": null,
       "prezzo": null,
-      "gratis": null
+      "gratis": null,
+      "immagine_cerca": "vinyl records market",
+      "immagine": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Vinyl_Records_sold_on_the_Byward_Market_%2827280642887%29.jpg/960px-Vinyl_Records_sold_on_the_Byward_Market_%2827280642887%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "immagine_fonte": "wikimedia"
     },
     {
       "id": "carnevali-di-marca-2027",
@@ -241,7 +269,9 @@
       "perche": null,
       "orario": null,
       "prezzo": null,
-      "gratis": null
+      "gratis": null,
+      "immagine": "https://cdn.itinerarinelgusto.it/pics/carnevali-di-marca.jpg",
+      "immagine_fonte": "sito"
     },
     {
       "id": "citta-del-vino-conegliano-2027",
@@ -263,7 +293,10 @@
       "perche": null,
       "orario": null,
       "prezzo": null,
-      "gratis": null
+      "gratis": null,
+      "immagine_cerca": "Prosecco vineyards Valdobbiadene",
+      "immagine": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Tra_le_vigne_di_Valdobbiadene_-_wikiraduno_Alle_colline_del_prosecco_abc6.jpg/960px-Tra_le_vigne_di_Valdobbiadene_-_wikiraduno_Alle_colline_del_prosecco_abc6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "immagine_fonte": "wikimedia"
     },
     {
       "id": "orto-giardino-pordenone-2027",
@@ -285,7 +318,10 @@
       "perche": null,
       "orario": null,
       "prezzo": null,
-      "gratis": null
+      "gratis": null,
+      "immagine_cerca": "flower show garden",
+      "immagine": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/National_Garden_Scheme_Garden_-_Chelsea_Flower_Show_2024_-_DSC01943.jpg/960px-National_Garden_Scheme_Garden_-_Chelsea_Flower_Show_2024_-_DSC01943.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "immagine_fonte": "wikimedia"
     },
     {
       "id": "note-natale-farra-13dic26",
@@ -307,7 +343,10 @@
       "link": "https://coneglianovaldobbiadenecittadelvino.it/programma",
       "da_verificare": false,
       "esplora": true,
-      "perche": "Un concerto di Natale nelle colline del Prosecco."
+      "perche": "Un concerto di Natale nelle colline del Prosecco.",
+      "immagine_cerca": "Christmas concert choir church",
+      "immagine": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/St._Catherine%27s_Cathedral%2C_Alexandria_07_musicians_and_supporters_after_a_Christmas_concert_2021-12-16.jpg/960px-St._Catherine%27s_Cathedral%2C_Alexandria_07_musicians_and_supporters_after_a_Christmas_concert_2021-12-16.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "immagine_fonte": "wikimedia"
     },
     {
       "id": "mercatini-valdobbiadene-dic26",
@@ -329,7 +368,10 @@
       "link": "https://coneglianovaldobbiadenecittadelvino.it/programma",
       "da_verificare": false,
       "esplora": false,
-      "perche": null
+      "perche": null,
+      "immagine_cerca": "Christmas market Italy",
+      "immagine": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Out_%26_About-_Christmas_markets_in_Italy_%284932497%29.jpg/960px-Out_%26_About-_Christmas_markets_in_Italy_%284932497%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "immagine_fonte": "wikimedia"
     },
     {
       "id": "presepi-mura-cison-2026",
@@ -351,7 +393,10 @@
       "link": "https://coneglianovaldobbiadenecittadelvino.it/programma",
       "da_verificare": false,
       "esplora": true,
-      "perche": "Una passeggiata tra più di cento presepi in un borgo di collina."
+      "perche": "Una passeggiata tra più di cento presepi in un borgo di collina.",
+      "immagine_cerca": "nativity scene",
+      "immagine": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/D%C3%BClmen%2C_St.-Viktor-Kirche%2C_Innenansicht%2C_Krippe_--_2018_--_0614.jpg/960px-D%C3%BClmen%2C_St.-Viktor-Kirche%2C_Innenansicht%2C_Krippe_--_2018_--_0614.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "immagine_fonte": "wikimedia"
     },
     {
       "id": "magie-inverno-san-vendemiano-2026",
@@ -373,7 +418,10 @@
       "link": "https://coneglianovaldobbiadenecittadelvino.it/programma",
       "da_verificare": false,
       "esplora": true,
-      "perche": "Una pista di ghiaccio vicino a casa: da provare o da guardare in famiglia."
+      "perche": "Una pista di ghiaccio vicino a casa: da provare o da guardare in famiglia.",
+      "immagine_cerca": "outdoor ice skating rink",
+      "immagine": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Outdoor_skating_rink_-_geograph.org.uk_-_3774993.jpg/960px-Outdoor_skating_rink_-_geograph.org.uk_-_3774993.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "immagine_fonte": "wikimedia"
     },
     {
       "id": "capodanno-conegliano-2026",
@@ -395,7 +443,10 @@
       "link": "https://coneglianovaldobbiadenecittadelvino.it/programma",
       "da_verificare": false,
       "esplora": false,
-      "perche": null
+      "perche": null,
+      "immagine_cerca": "New Year fireworks",
+      "immagine": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Bratislava_New_Year_Fireworks.jpg/960px-Bratislava_New_Year_Fireworks.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "immagine_fonte": "wikimedia"
     },
     {
       "id": "panevin-pieve-soligo-2027",
@@ -417,7 +468,10 @@
       "link": "https://coneglianovaldobbiadenecittadelvino.it/programma",
       "da_verificare": false,
       "esplora": true,
-      "perche": "Una tradizione veneta di inizio anno: i grandi falò dell'Epifania."
+      "perche": "Una tradizione veneta di inizio anno: i grandi falò dell'Epifania.",
+      "immagine_cerca": "Panevin",
+      "immagine": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Casera.JPG/960px-Casera.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "immagine_fonte": "wikimedia"
     },
     {
       "id": "stelle-natale-cison-2026",
@@ -439,7 +493,10 @@
       "link": "https://coneglianovaldobbiadenecittadelvino.it/programma",
       "da_verificare": false,
       "esplora": false,
-      "perche": null
+      "perche": null,
+      "immagine_cerca": "Cison di Valmarino",
+      "immagine": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/CisonDiValmarino.jpg/960px-CisonDiValmarino.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "immagine_fonte": "wikimedia"
     }
   ],
   "profilo": "gabriella"

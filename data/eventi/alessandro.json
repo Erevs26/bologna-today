@@ -22,7 +22,9 @@
       "perche": null,
       "orario": "9-18",
       "prezzo": null,
-      "gratis": null
+      "gratis": null,
+      "immagine": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Mercato_Antiquario_Citt%C3%A0_Bologna_-_Piazza_Santo_Stefano_-_2024-09-26_16-52-31_001.jpeg/960px-Mercato_Antiquario_Citt%C3%A0_Bologna_-_Piazza_Santo_Stefano_-_2024-09-26_16-52-31_001.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "immagine_fonte": "wikimedia"
     },
     {
       "id": "voltone-podesta-dic26",
@@ -44,7 +46,9 @@
       "perche": null,
       "orario": "9-19",
       "prezzo": null,
-      "gratis": null
+      "gratis": null,
+      "immagine": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Il_cuore_di_Santo_Stefano_tra_storia_e_mercati.jpg/960px-Il_cuore_di_Santo_Stefano_tra_storia_e_mercati.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "immagine_fonte": "wikimedia"
     },
     {
       "id": "piazzola-dic26",
@@ -66,7 +70,10 @@
       "perche": null,
       "orario": null,
       "prezzo": null,
-      "gratis": null
+      "gratis": null,
+      "immagine_cerca": "Flohmarkt",
+      "immagine": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Naschmarkt_Flohmarkt_1.jpg/960px-Naschmarkt_Flohmarkt_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "immagine_fonte": "wikimedia"
     },
     {
       "id": "riuso-castenaso-dic26",
@@ -88,7 +95,9 @@
       "perche": null,
       "orario": "tutto il giorno",
       "prezzo": null,
-      "gratis": null
+      "gratis": null,
+      "immagine": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Comune_di_Castenaso_Alessandro_Sgarzi_Ph_%283%29.jpg/960px-Comune_di_Castenaso_Alessandro_Sgarzi_Ph_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "immagine_fonte": "wikimedia"
     },
     {
       "id": "budrio-incanti-mercanti-dic26",
@@ -110,7 +119,10 @@
       "perche": null,
       "orario": null,
       "prezzo": null,
-      "gratis": null
+      "gratis": null,
+      "immagine_cerca": "vintage flea market",
+      "immagine": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/020261017_122410_Flea_market_with_vintage_glassware_in_Bielsko-Biala.jpg/960px-020261017_122410_Flea_market_with_vintage_glassware_in_Bielsko-Biala.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "immagine_fonte": "wikimedia"
     },
     {
       "id": "antico-piazza-grande-modena-dic26",
@@ -132,7 +144,9 @@
       "perche": null,
       "orario": null,
       "prezzo": null,
-      "gratis": null
+      "gratis": null,
+      "immagine": "https://www.visitmodena.it/it/eventi/mercati/l-antico-in-piazza-roma/@@images/975991b1-f8a3-46e0-ad6d-405acd40b496.jpeg",
+      "immagine_fonte": "sito"
     },
     {
       "id": "nerd-show-2027",
@@ -154,7 +168,9 @@
       "perche": null,
       "orario": "10-19",
       "prezzo": null,
-      "gratis": null
+      "gratis": null,
+      "immagine": "https://www.nerdshow.it/wp-content/uploads/2026/01/darienzo-1.jpg",
+      "immagine_fonte": "sito"
     },
     {
       "id": "arte-fiera-2027",
@@ -176,7 +192,9 @@
       "perche": null,
       "orario": null,
       "prezzo": null,
-      "gratis": null
+      "gratis": null,
+      "immagine": "https://gallierae20.it/wp-content/uploads/2026/09/Progetto-senza-titolo-2.jpg",
+      "immagine_fonte": "sito"
     },
     {
       "id": "nadel-cuntaden-dic26",
@@ -198,7 +216,9 @@
       "perche": null,
       "orario": null,
       "prezzo": "Ingresso libero",
-      "gratis": true
+      "gratis": true,
+      "immagine": "https://ascom.bo.it/wp-content/uploads/2026/10/mercatini-di-Natale-a-BO.jpg",
+      "immagine_fonte": "sito"
     },
     {
       "id": "mambo-laboratori-dic26",
@@ -220,7 +240,9 @@
       "perche": null,
       "orario": null,
       "prezzo": null,
-      "gratis": null
+      "gratis": null,
+      "immagine": "https://www.bolognaweekend.it/wp-content/uploads/sites/4/2018/02/julian-hanslmaier-77279-unsplash-iloveimg-resized-iloveimg-compressed.jpg",
+      "immagine_fonte": "sito"
     },
     {
       "id": "mirandola-antiquariato-dic26",
@@ -242,7 +264,9 @@
       "link": "https://www.cosedicasa.com/mercatini/mirandola-piazza-costituente",
       "da_verificare": true,
       "esplora": false,
-      "perche": null
+      "perche": null,
+      "immagine": "https://cdn.cosedicasa.com/wp-content/uploads/2015/07/Mirandola-Mercatino-Antiquariato.jpeg",
+      "immagine_fonte": "sito"
     },
     {
       "id": "pieve-di-cento-dic26",
@@ -264,7 +288,10 @@
       "link": "https://www.cosedicasa.com/mercatini/pieve-di-cento-centro-storico",
       "da_verificare": true,
       "esplora": false,
-      "perche": null
+      "perche": null,
+      "immagine_cerca": "flea market antiques",
+      "immagine": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/March%C3%A9_aux_puces_de_la_porte_de_Vanves_Paris.jpg/960px-March%C3%A9_aux_puces_de_la_porte_de_Vanves_Paris.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "immagine_fonte": "wikimedia"
     },
     {
       "id": "imola-cosantiche-dic26",
@@ -286,7 +313,10 @@
       "link": "https://www.cosedicasa.com/mercatini/imola-galleria-del-centro",
       "da_verificare": true,
       "esplora": false,
-      "perche": null
+      "perche": null,
+      "immagine_cerca": "brocante",
+      "immagine": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Paris_-_Vintage_travel_gear_seller_at_the_marche_Dauphine_-_5212.jpg/960px-Paris_-_Vintage_travel_gear_seller_at_the_marche_Dauphine_-_5212.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "immagine_fonte": "wikimedia"
     },
     {
       "id": "vergato-dic26",
@@ -308,7 +338,10 @@
       "link": "https://www.cosedicasa.com/mercatini/vergato-centro-storico",
       "da_verificare": true,
       "esplora": false,
-      "perche": null
+      "perche": null,
+      "immagine_cerca": "antique shop stall",
+      "immagine": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Stall_in_the_Mitchell_Road_Antique_%26_Design_Centre_July_2022.jpg/960px-Stall_in_the_Mitchell_Road_Antique_%26_Design_Centre_July_2022.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "immagine_fonte": "wikimedia"
     },
     {
       "id": "savigno-dic26",
@@ -330,7 +363,9 @@
       "link": "https://www.cosedicasa.com/mercatini/savigno-centro-storico",
       "da_verificare": true,
       "esplora": false,
-      "perche": null
+      "perche": null,
+      "immagine": "https://cdn.cosedicasa.com/wp-content/uploads/2025/08/Savigno-Mercato-Antichita-foto-5.jpeg",
+      "immagine_fonte": "sito"
     },
     {
       "id": "moto-bolognesi-anni60",
@@ -352,7 +387,10 @@
       "link": "https://www.museibologna.it/patrimonioindustriale/schede/scopri-le-moto-anni-60-6206/",
       "da_verificare": true,
       "esplora": false,
-      "perche": null
+      "perche": null,
+      "immagine_cerca": "vintage Ducati motorcycle",
+      "immagine": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/1986_Ducati_750_F1_Montjuich.jpg/960px-1986_Ducati_750_F1_Montjuich.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "immagine_fonte": "wikimedia"
     },
     {
       "id": "pazienza-videomapping-dic26",
@@ -374,7 +412,10 @@
       "link": "https://www.bolognawelcome.com/it/eventi/mostre-esposizioni/amati-riflessi-andrea-pazienza-bologna-videomapping",
       "da_verificare": true,
       "esplora": true,
-      "perche": "Ti piacciono fumetto e arte: qui i fumetti diventano uno spettacolo di luci all'aperto."
+      "perche": "Ti piacciono fumetto e arte: qui i fumetti diventano uno spettacolo di luci all'aperto.",
+      "immagine_cerca": "video mapping projection",
+      "immagine": "https://upload.wikimedia.org/wikipedia/commons/6/69/SincereLies_-_Artwork_by_Hanna_Haaslahti.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "immagine_fonte": "wikimedia"
     },
     {
       "id": "babbo-natale-palazzo-zani-dic26",
@@ -396,7 +437,10 @@
       "link": "https://www.bolognawelcome.com/it/eventi/varie/babbo-natale-fa-tappa-a-bologna",
       "da_verificare": true,
       "esplora": true,
-      "perche": "Una proposta nuova: una festa di Natale con musica di zampogne e caldarroste, vicino al mercato di Santo Stefano."
+      "perche": "Una proposta nuova: una festa di Natale con musica di zampogne e caldarroste, vicino al mercato di Santo Stefano.",
+      "immagine_cerca": "Santa Claus children",
+      "immagine": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/A_Counterfeit_Santa_Claus%2C_with_children.jpg/960px-A_Counterfeit_Santa_Claus%2C_with_children.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "immagine_fonte": "wikimedia"
     },
     {
       "id": "festivamente-avallone-13dic26",
@@ -418,7 +462,10 @@
       "link": "https://www.bolognawelcome.com/it/eventi/cartellone-festival/festivamente-cartellone-di-iniziative-culturali",
       "da_verificare": true,
       "esplora": true,
-      "perche": "Una serata diversa: libri e musica dal vivo nello stesso incontro."
+      "perche": "Una serata diversa: libri e musica dal vivo nello stesso incontro.",
+      "immagine_cerca": "book presentation",
+      "immagine": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Presentaci%C3%B3_del_Diccionari_de_sensellarisme_a_l%27Ateneu_Barcelon%C3%A8s_%2845904%29.jpg/960px-Presentaci%C3%B3_del_Diccionari_de_sensellarisme_a_l%27Ateneu_Barcelon%C3%A8s_%2845904%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "immagine_fonte": "wikimedia"
     }
   ]
 }

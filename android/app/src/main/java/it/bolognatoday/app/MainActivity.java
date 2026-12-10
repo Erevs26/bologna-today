@@ -10,7 +10,11 @@ import android.provider.CalendarContract;
 import android.net.Uri;
 import android.os.Bundle;
 import android.webkit.JavascriptInterface;
+import android.content.res.Configuration;
+import android.graphics.Color;
+import android.view.View;
 import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -36,6 +40,8 @@ public class MainActivity extends Activity {
         super.onCreate(savedInstanceState);
 
         webView = new WebView(this);
+        webView.setBackgroundColor(Color.parseColor("#7A2E1F"));   // stesso colore della schermata di avvio
+        new Thread(() -> Foto.pulisci(this)).start();
         setContentView(webView);
 
         WebSettings s = webView.getSettings();
@@ -45,6 +51,13 @@ public class MainActivity extends Activity {
 
         webView.addJavascriptInterface(new Bridge(), "AndroidBridge");
         webView.setWebViewClient(new WebViewClient() {
+            @Override
+            public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
+                Uri u = request.getUrl();
+                if (u.toString().startsWith(BASE_URL + "foto?")) return Foto.servi(MainActivity.this, u);
+                return null;
+            }
+
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 String url = request.getUrl().toString();
@@ -86,7 +99,40 @@ public class MainActivity extends Activity {
         return c.getTimeInMillis();
     }
 
+    private boolean scuro() {
+        return (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
+    }
+
+    @Override
+    public void onConfigurationChanged(Configuration c) {
+        super.onConfigurationChanged(c);
+        if (webView != null) webView.evaluateJavascript("window.temaTelefono && temaTelefono(" + scuro() + ")", null);
+    }
+
     private class Bridge {
+        /** Il telefono è in modalità scura? */
+        @JavascriptInterface
+        public boolean isDark() {
+            return scuro();
+        }
+
+        /** Colore della barra in alto e di quella in basso, per seguire il tema chiaro o scuro. */
+        @JavascriptInterface
+        public void colori(final String sopra, final String sotto, final boolean sottoChiaro) {
+            runOnUiThread(() -> {
+                try {
+                    getWindow().setStatusBarColor(Color.parseColor(sopra));
+                    getWindow().setNavigationBarColor(Color.parseColor(sotto));
+                    if (Build.VERSION.SDK_INT >= 26) {
+                        View d = getWindow().getDecorView();
+                        int f = d.getSystemUiVisibility();
+                        d.setSystemUiVisibility(sottoChiaro ? f | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR : f & ~View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
+                    }
+                } catch (Exception ignored) {
+                }
+            });
+        }
+
         @JavascriptInterface
         public void addToCalendar(final String titolo, final String inizio, final String fine,
                                   final String luogo, final String note) {

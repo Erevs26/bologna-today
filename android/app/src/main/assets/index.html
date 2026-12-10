@@ -7,14 +7,29 @@
 <style>
   :root {
     --bg: #FBF7F2; --card: #FFFFFF; --ink: #2B2320; --muted: #7D7068; --line: #ECE3D9;
-    --accent: #7A2E1F; --accent-soft: #F6E7E1; --gold: #9A6A1F; --gold-soft: #FBF1DF;
-    --green: #2F6B55; --green-soft: #E2F0E9;
+    --accent: #7A2E1F; --accent-soft: #F6E7E1; --accent-line: #E9C9BE; --fill: #7A2E1F;
+    --gold: #9A6A1F; --gold-soft: #FBF1DF; --gold-line: #EBD6B0;
+    --green: #2F6B55; --green-soft: #E2F0E9; --green-line: #C9E2D6; --green-fill: #2F6B55;
+    --grey-soft: #EEE8E3; --grey-line: #DDD3CA;
+    --head: linear-gradient(135deg, #8E3824 0%, #7A2E1F 55%, #66251A 100%);
+    --shadow: 0 1px 2px rgba(60,30,20,.05), 0 4px 14px rgba(60,30,20,.06);
   }
+  html.dark {
+    --bg: #15110F; --card: #211A17; --ink: #F2EBE5; --muted: #B0A399; --line: #352B26;
+    --accent: #EE9378; --accent-soft: #3A231C; --accent-line: #5A3328; --fill: #B4472F;
+    --gold: #E2B26A; --gold-soft: #2C2216; --gold-line: #4A3920;
+    --green: #7CCBA6; --green-soft: #18291F; --green-line: #2C4A3B; --green-fill: #2E7A5C;
+    --grey-soft: #2B2420; --grey-line: #3E3530;
+    --head: linear-gradient(135deg, #3A1C14 0%, #2B1611 100%);
+    --shadow: 0 1px 2px rgba(0,0,0,.3);
+  }
+  html { color-scheme: light; } html.dark { color-scheme: dark; }
+  html.dark img.foto { filter: brightness(.88); }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; background: var(--bg); color: var(--ink);
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 17px; line-height: 1.4; }
   button { font: inherit; cursor: pointer; }
-  header { background: var(--accent); color: #fff; padding: 18px 18px 14px; position: sticky; top: 0; z-index: 5; }
+  header { background: var(--head); color: #fff; padding: 18px 18px 14px; position: sticky; top: 0; z-index: 5; }
   header .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   header h1 { margin: 0; font-size: 22px; font-weight: 700; }
   header .sub { font-size: 14px; opacity: .9; margin-top: 2px; }
@@ -22,9 +37,9 @@
   main { padding: 14px 14px 100px; }
   h2 { font-size: 14px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin: 22px 4px 6px; font-weight: 700; }
   .help { font-size: 15px; color: var(--muted); margin: 0 4px 10px; }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px; margin-bottom: 12px; }
-  .card.explore { background: var(--gold-soft); border-color: #EBD6B0; }
-  .card.notice { background: var(--green-soft); border-color: #C9E2D6; font-size: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px; margin-bottom: 14px; box-shadow: var(--shadow); }
+  .card.explore { background: var(--gold-soft); border-color: var(--gold-line); }
+  .card.notice { background: var(--green-soft); border-color: var(--green-line); box-shadow: none; font-size: 16px; }
   .meta-top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; font-size: 13.5px; color: var(--muted); margin-bottom: 6px; }
   .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: 0 0 auto; }
   .card h3 { margin: 0 0 6px; font-size: 19px; line-height: 1.25; }
@@ -34,26 +49,83 @@
   .why { font-size: 16px; margin: 8px 0 2px; font-style: italic; }
   .price { font-size: 15.5px; margin-top: 4px; }
   .price.free { color: var(--green); font-weight: 700; }
-  .card.update { background: var(--accent); color: #fff; border-color: var(--accent); }
-  .card.update .btn { background: #fff; color: var(--accent); border-color: #fff; }
-  .mini { display: flex; gap: 6px; margin-top: 12px; }
-  .mini button { flex: 1; min-width: 0; border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 12px;
-    padding: 7px 2px 6px; font-size: 12px; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 1px; line-height: 1.15; }
-  .mini button span { font-size: 19px; line-height: 1.1; }
-  .mini button.go { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .mini button.on { background: var(--accent-soft); border-color: #E9C9BE; color: var(--accent); }
+  .card.update { background: var(--fill); color: #fff; border-color: var(--fill); }
+  .card.update .btn { background: #fff; color: #7A2E1F; border-color: #fff; }
+  /* pulsanti dell'evento: icona e scritta ben distanziate, stesse proporzioni per tutti */
+  .mini { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 5px; margin-top: 14px; }
+  .mini button { min-width: 0; white-space: nowrap; overflow: hidden; border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 14px;
+    padding: 10px 2px 9px; font-size: 11px; font-weight: 600; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 6px; line-height: 1; letter-spacing: .1px;
+    transition: transform .12s ease, background-color .2s, border-color .2s; }
+  .mini button span { font-size: 19px; line-height: 1; display: block; height: 19px; }
+  .mini button:active, .btn:active, .big-choice:active, .tag:active { transform: scale(.95); }
+
+  /* foto dell'evento */
+  .card.ev { padding: 0; overflow: hidden; }
+  .card.ev .cb { padding: 14px 16px 16px; }
+  .ph { position: relative; height: 160px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .ph .emo { font-size: 54px; opacity: .9; filter: drop-shadow(0 3px 6px rgba(0,0,0,.18)); }
+  .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s ease; }
+  .ph img.ok { opacity: 1; }
+  .ph .tag-cat { position: absolute; left: 12px; bottom: 10px; background: rgba(20,12,10,.62); color: #fff; font-size: 12.5px;
+    font-weight: 700; padding: 5px 10px; border-radius: 999px; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+  .card.explore .ph { height: 140px; }
+
+  /* animazioni */
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes pop { 0% { transform: scale(1); } 35% { transform: scale(1.45) rotate(-8deg); } 70% { transform: scale(.92); } 100% { transform: scale(1); } }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  .rise { animation: rise .45s cubic-bezier(.2,.8,.3,1) both; }
+  .pop span { animation: pop .5s ease; }
+  .card.out { transition: opacity .3s ease, transform .3s ease; opacity: 0; transform: translateX(40px) scale(.97); }
+  #wiz-body.go > * { animation: rise .4s cubic-bezier(.2,.8,.3,1) both; }
+  #wiz-body.go > *:nth-child(2) { animation-delay: .05s; } #wiz-body.go > *:nth-child(3) { animation-delay: .1s; }
+  #wiz-body.go > *:nth-child(n+4) { animation-delay: .15s; }
+
+  /* schermata di avvio */
+  #splash { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; overflow: hidden; color: #FFF4E6;
+    background: linear-gradient(180deg, #7A2E1F 0%, #B4472F 42%, #E9874F 72%, #F6B26B 100%); transition: opacity .55s ease, transform .55s ease; }
+  #splash.bye { opacity: 0; transform: scale(1.04); pointer-events: none; }
+  #splash .txt { padding: 0 28px; margin: auto 0; position: relative; z-index: 2; }
+  #splash .flags-top { position: absolute; top: env(safe-area-inset-top); left: 0; width: 100%; height: 64px; }
+  #splash .hi { font-size: 17px; font-weight: 600; opacity: .85; margin-bottom: 14px; animation: rise .6s .15s both; }
+  #splash h1 { margin: 0; font-size: 33px; line-height: 1.12; font-weight: 800; letter-spacing: -.5px; animation: rise .7s .3s both;
+    text-shadow: 0 2px 12px rgba(60,15,5,.25); }
+  #splash h1 em { font-style: normal; color: #FFD58A; display: block; margin-top: 6px; animation: rise .7s .6s both; }
+  #splash .scene { width: 100%; display: block; flex: 0 0 auto; }
+  #splash .brand { margin-top: 22px; font-size: 13px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+    color: rgba(255,240,225,.7); animation: fade 1s .9s both; }
+  #splash .sun { animation: sunrise 1.6s cubic-bezier(.2,.8,.3,1) both; transform-box: fill-box; transform-origin: center; }
+  @keyframes sunrise { from { transform: translateY(60px); opacity: .3; } to { transform: none; opacity: 1; } }
+  #splash .wheel { animation: spin 18s linear infinite; transform-box: fill-box; transform-origin: center; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  #splash .flags { animation: sway 3.2s ease-in-out infinite alternate; transform-origin: 200px 0; transform-box: view-box; }
+  @keyframes sway { from { transform: rotate(-1.5deg); } to { transform: rotate(1.5deg); } }
+  #splash .lux { animation: blink 1.6s ease-in-out infinite alternate; }
+  #splash .lux:nth-child(2n) { animation-delay: .8s; }
+  @keyframes blink { from { opacity: .35; } to { opacity: 1; } }
+  @keyframes cloud { from { transform: translateX(-30px); } to { transform: translateX(30px); } }
+  #splash .cloud { animation: cloud 9s ease-in-out infinite alternate; }
+
+  .seg { display: flex; gap: 8px; margin-top: 12px; }
+  .seg .btn { min-width: 0; padding: 12px 6px; font-size: 15px; }
+  .seg .btn.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  .mini button.go { background: var(--fill); border-color: var(--fill); color: #fff; }
+  .mini button.on { background: var(--accent-soft); border-color: var(--accent-line); color: var(--accent); }
   .city { display: flex; align-items: baseline; gap: 8px; margin: 18px 4px 8px; }
   .city b { font-size: 19px; color: var(--ink); }
   .city small { font-size: 14px; color: var(--muted); }
-  .card.been { background: var(--green-soft); border-color: #C9E2D6; }
+  .card.been { background: var(--green-soft); border-color: var(--green-line); }
   .verify { font-size: 13.5px; color: var(--gold); margin-top: 6px; }
   .actions { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
   .btn { flex: 1; min-width: 120px; border: 1px solid var(--line); background: var(--bg); color: var(--ink);
     border-radius: 14px; padding: 14px 10px; font-size: 16px; font-weight: 700; }
-  .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
-  .btn.green { background: var(--green); color: #fff; border-color: var(--green); }
+  .btn.primary { background: var(--fill); color: #fff; border-color: var(--fill); }
+  .btn.green { background: var(--green-fill); color: #fff; border-color: var(--green-fill); }
   .btn.liked { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-soft); }
-  .btn.disliked { background: #EEE8E3; color: var(--ink); border-color: #DDD3CA; }
+  .btn.disliked { background: var(--grey-soft); color: var(--ink); border-color: var(--grey-line); }
   .btn.small { flex: 0 0 auto; min-width: 0; padding: 10px 16px; font-size: 15px; }
   .empty { color: var(--muted); font-size: 16px; padding: 6px 4px 14px; }
   nav { position: fixed; bottom: 0; left: 0; right: 0; display: flex; background: var(--card);
@@ -70,12 +142,12 @@
   .pref:last-child { border-bottom: 0; }
   .pref small { color: var(--muted); display: block; font-size: 14px; }
   .x { border: 0; background: none; color: var(--muted); font-size: 24px; padding: 4px 10px; }
-  .toast { position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%); background: var(--ink); color: #fff;
-    padding: 12px 18px; border-radius: 14px; font-size: 16px; opacity: 0; transition: opacity .25s; pointer-events: none; z-index: 40; max-width: 90%; text-align: center; }
-  .toast.show { opacity: 1; }
+  .toast { position: fixed; left: 50%; bottom: 90px; transform: translate(-50%, 14px); background: #2B2320; color: #fff; box-shadow: 0 6px 20px rgba(0,0,0,.25);
+    padding: 12px 18px; border-radius: 14px; font-size: 16px; opacity: 0; transition: opacity .25s, transform .3s cubic-bezier(.2,.9,.3,1.2); pointer-events: none; z-index: 40; max-width: 90%; text-align: center; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
   .hidden { display: none !important; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-  .chip { background: var(--green-soft); border: 1px solid #C9E2D6; border-radius: 999px; padding: 8px 6px 8px 14px; font-size: 15.5px; display: inline-flex; align-items: center; }
+  .chip { background: var(--green-soft); border: 1px solid var(--green-line); border-radius: 999px; padding: 8px 6px 8px 14px; font-size: 15.5px; display: inline-flex; align-items: center; }
   .chip .x { font-size: 20px; padding: 0 8px; }
   .add-row { display: flex; gap: 8px; margin-top: 8px; }
   .add-row input { flex: 1; }
@@ -84,7 +156,7 @@
   .wizard { position: fixed; inset: 0; background: var(--bg); z-index: 20; overflow-y: auto; padding: 20px 18px 120px; }
   .steps { display: flex; gap: 6px; margin: 4px 0 18px; }
   .steps span { flex: 1; height: 6px; border-radius: 3px; background: var(--line); }
-  .steps span.on { background: var(--accent); }
+  .steps span { transition: background .35s; } .steps span.on { background: var(--fill); }
   .step-n { font-size: 14px; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
   .wizard h1 { font-size: 27px; line-height: 1.2; margin: 0 0 10px; color: var(--accent); }
   .wizard .lead { font-size: 18px; margin: 0 0 18px; }
@@ -94,7 +166,7 @@
   .big-choice.on { border-color: var(--accent); background: var(--accent-soft); }
   .big-choice .tick { margin-left: auto; width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--line);
     display: flex; align-items: center; justify-content: center; font-size: 18px; color: #fff; flex: 0 0 auto; }
-  .big-choice.on .tick { background: var(--accent); border-color: var(--accent); }
+  .big-choice.on .tick { background: var(--fill); border-color: var(--fill); }
   .theme { background: var(--card); border: 2px solid var(--line); border-radius: 18px; margin-bottom: 12px; overflow: hidden; }
   .theme.has { border-color: var(--green); }
   .theme-head { display: flex; align-items: center; gap: 12px; width: 100%; background: none; border: 0; padding: 16px; text-align: left; color: var(--ink); }
@@ -103,9 +175,9 @@
   .theme-head .count { margin-left: auto; font-size: 14px; color: var(--green); font-weight: 700; white-space: nowrap; }
   .theme-body { padding: 0 14px 16px; display: flex; flex-wrap: wrap; gap: 10px; }
   .tag { border: 2px solid var(--line); background: var(--bg); color: var(--ink); padding: 11px 15px; border-radius: 999px; font-size: 16px; }
-  .tag.yes { background: var(--green); border-color: var(--green); color: #fff; }
+  .tag.yes { background: var(--green-fill); border-color: var(--green-fill); color: #fff; }
   .tag.yes::before { content: "✓ "; }
-  .warn { background: var(--gold-soft); border: 1px solid #EBD6B0; border-radius: 16px; padding: 14px 16px; font-size: 16px; margin: 14px 0; }
+  .warn { background: var(--gold-soft); border: 1px solid var(--gold-line); border-radius: 16px; padding: 14px 16px; font-size: 16px; margin: 14px 0; }
   .summary div { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 17px; }
   .summary div:last-child { border-bottom: 0; }
   .summary span { color: var(--muted); font-size: 15px; display: block; }
@@ -118,6 +190,13 @@
 </style>
 </head>
 <body>
+<div id="splash">
+  <svg class="flags-top" viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true"><g class="flags"><path d="M-10,6 Q200,66 410,6" fill="none" stroke="#FFF4E6" stroke-width="1.4" opacity=".7"/><path d="M11,11.7 L29.9,16.3 L20.5,31.1Z" fill="#FFD58A"/><path d="M42.5,19.1 L61.4,22.9 L51.9,38.1Z" fill="#2F6B55"/><path d="M74,25.2 L92.9,28.2 L83.5,43.8Z" fill="#FFF4E6"/><path d="M105.5,29.9 L124.4,32.1 L115,48.1Z" fill="#4B5D8C"/><path d="M137,33.3 L155.9,34.7 L146.5,51Z" fill="#E9874F"/><path d="M168.5,35.3 L187.4,35.9 L178,52.7Z" fill="#8C4B7A"/><path d="M200,36 L218.9,35.8 L209.5,52.9Z" fill="#FFD58A"/><path d="M231.5,35.3 L250.4,34.3 L241,51.9Z" fill="#2F6B55"/><path d="M263,33.3 L281.9,31.4 L272.5,49.4Z" fill="#FFF4E6"/><path d="M294.5,29.9 L313.4,27.3 L304,45.6Z" fill="#4B5D8C"/><path d="M326,25.2 L344.9,21.7 L335.4,40.5Z" fill="#E9874F"/><path d="M357.5,19.1 L376.4,14.8 L367,34Z" fill="#8C4B7A"/><path d="M389,11.7 L407.9,6.6 L398.5,26.2Z" fill="#FFD58A"/></g></svg>
+  <div class="txt"><div class="hi" id="splash-hi">Ciao!</div>
+    <h1>Fatti un giro questo weekend,<em>non restare a casa!</em></h1>
+    <div class="brand">Bologna Today</div></div>
+  <svg class="scene" viewBox="0 20 400 310" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g class="cloud" fill="#FFF4E6" opacity=".22"><ellipse cx="80" cy="40" rx="46" ry="11"/><ellipse cx="105" cy="32" rx="26" ry="10"/><ellipse cx="300" cy="70" rx="40" ry="9"/><ellipse cx="320" cy="63" rx="20" ry="8"/></g><g class="sun"><circle cx="232" cy="196" r="84" fill="#FFD58A" opacity=".18"/><circle cx="232" cy="196" r="56" fill="#FFE2A6"/></g><path d="M120,330 C190,238 250,222 318,240 C352,249 380,244 400,236 V330Z" fill="#A8432C"/><g fill="none" stroke="#8E3824" stroke-width="2" stroke-linecap="round" opacity=".8"><path d="M215,262 C265,246 330,252 400,246"/><path d="M223,274 C271,257 330,262 400,256"/><path d="M231,286 C277,268 330,272 400,266"/><path d="M239,298 C283,279 330,282 400,276"/><path d="M247,310 C289,290 330,292 400,286"/></g><path d="M-10,330 C40,262 110,250 170,272 C200,283 230,290 260,330Z" fill="#93381F"/><g stroke="#4A1C12" stroke-width="3.5" stroke-linecap="round"><line x1="330" y1="214" x2="306" y2="292"/><line x1="330" y1="214" x2="354" y2="292"/></g><g class="wheel"><circle cx="330" cy="214" r="42" fill="none" stroke="#4A1C12" stroke-width="3"/><circle cx="330" cy="214" r="33" fill="none" stroke="#4A1C12" stroke-width="1.2" opacity=".7"/><line x1="330" y1="214" x2="372" y2="214" stroke="#4A1C12" stroke-width="1.4"/><circle cx="372" cy="214" r="4.6" fill="#FFD58A" stroke="#4A1C12" stroke-width="1.2"/><line x1="330" y1="214" x2="364" y2="238.7" stroke="#4A1C12" stroke-width="1.4"/><circle cx="364" cy="238.7" r="4.6" fill="#2F6B55" stroke="#4A1C12" stroke-width="1.2"/><line x1="330" y1="214" x2="343" y2="253.9" stroke="#4A1C12" stroke-width="1.4"/><circle cx="343" cy="253.9" r="4.6" fill="#FFF4E6" stroke="#4A1C12" stroke-width="1.2"/><line x1="330" y1="214" x2="317" y2="253.9" stroke="#4A1C12" stroke-width="1.4"/><circle cx="317" cy="253.9" r="4.6" fill="#4B5D8C" stroke="#4A1C12" stroke-width="1.2"/><line x1="330" y1="214" x2="296" y2="238.7" stroke="#4A1C12" stroke-width="1.4"/><circle cx="296" cy="238.7" r="4.6" fill="#E9874F" stroke="#4A1C12" stroke-width="1.2"/><line x1="330" y1="214" x2="288" y2="214" stroke="#4A1C12" stroke-width="1.4"/><circle cx="288" cy="214" r="4.6" fill="#8C4B7A" stroke="#4A1C12" stroke-width="1.2"/><line x1="330" y1="214" x2="296" y2="189.3" stroke="#4A1C12" stroke-width="1.4"/><circle cx="296" cy="189.3" r="4.6" fill="#FFD58A" stroke="#4A1C12" stroke-width="1.2"/><line x1="330" y1="214" x2="317" y2="174.1" stroke="#4A1C12" stroke-width="1.4"/><circle cx="317" cy="174.1" r="4.6" fill="#2F6B55" stroke="#4A1C12" stroke-width="1.2"/><line x1="330" y1="214" x2="343" y2="174.1" stroke="#4A1C12" stroke-width="1.4"/><circle cx="343" cy="174.1" r="4.6" fill="#FFF4E6" stroke="#4A1C12" stroke-width="1.2"/><line x1="330" y1="214" x2="364" y2="189.3" stroke="#4A1C12" stroke-width="1.4"/><circle cx="364" cy="189.3" r="4.6" fill="#4B5D8C" stroke="#4A1C12" stroke-width="1.2"/><circle cx="330" cy="214" r="5" fill="#4A1C12"/></g><g fill="#4A1C12"><rect x="70" y="58" width="26" height="272"/><rect x="66" y="52" width="34" height="9" rx="1"/><rect x="75" y="38" width="16" height="15"/><rect x="79" y="30" width="8" height="9"/><g transform="rotate(4 116 330)"><rect x="104" y="168" width="24" height="162"/><rect x="101" y="162" width="30" height="8" rx="1"/></g></g><g fill="#F6C177" opacity=".7"><rect class="lux" x="81" y="96" width="4" height="9" rx="2"/><rect class="lux" x="81" y="150" width="4" height="9" rx="2"/><rect class="lux" x="81" y="204" width="4" height="9" rx="2"/></g><path d="M0,330 V276 H26 V264 H58 V282 H140 V268 H176 V258 H214 V272 H252 V280 H300 V266 H338 V274 H372 V260 H400 V330Z" fill="#3B150D"/><g fill="#FFC978"><path class="lux" d="M4,330 V308 a10,10 0 0 1 20,0 V330Z" opacity=".85"/><path class="lux" d="M35,330 V308 a10,10 0 0 1 20,0 V330Z" opacity=".85"/><path class="lux" d="M66,330 V308 a10,10 0 0 1 20,0 V330Z" opacity=".85"/><path class="lux" d="M97,330 V308 a10,10 0 0 1 20,0 V330Z" opacity=".85"/><path class="lux" d="M128,330 V308 a10,10 0 0 1 20,0 V330Z" opacity=".85"/><path class="lux" d="M159,330 V308 a10,10 0 0 1 20,0 V330Z" opacity=".85"/><path class="lux" d="M190,330 V308 a10,10 0 0 1 20,0 V330Z" opacity=".85"/><path class="lux" d="M221,330 V308 a10,10 0 0 1 20,0 V330Z" opacity=".85"/><path class="lux" d="M252,330 V308 a10,10 0 0 1 20,0 V330Z" opacity=".85"/><path class="lux" d="M283,330 V308 a10,10 0 0 1 20,0 V330Z" opacity=".85"/><path class="lux" d="M314,330 V308 a10,10 0 0 1 20,0 V330Z" opacity=".85"/><path class="lux" d="M345,330 V308 a10,10 0 0 1 20,0 V330Z" opacity=".85"/><path class="lux" d="M376,330 V308 a10,10 0 0 1 20,0 V330Z" opacity=".85"/><rect class="lux" x="10" y="284" width="7" height="9" rx="1.5"/><rect class="lux" x="36" y="274" width="7" height="9" rx="1.5"/><rect class="lux" x="150" y="288" width="7" height="9" rx="1.5"/><rect class="lux" x="186" y="268" width="7" height="9" rx="1.5"/><rect class="lux" x="196" y="282" width="7" height="9" rx="1.5"/><rect class="lux" x="224" y="280" width="7" height="9" rx="1.5"/><rect class="lux" x="262" y="288" width="7" height="9" rx="1.5"/><rect class="lux" x="310" y="276" width="7" height="9" rx="1.5"/><rect class="lux" x="346" y="282" width="7" height="9" rx="1.5"/><rect class="lux" x="380" y="270" width="7" height="9" rx="1.5"/></g></svg>
+</div>
 <header>
   <div class="row">
     <div>
@@ -166,6 +245,10 @@
     <div class="card"><div class="setting"><div><div class="val" id="s-notify"></div>
       <div class="exp">Ti avvisiamo quando arrivano gli eventi nuovi e il giorno prima degli eventi dove hai messo 👍.</div></div>
       <button class="btn small" id="notify-btn"></button></div></div>
+
+    <h2>Aspetto</h2>
+    <div class="card"><div class="exp">Colori chiari di giorno, scuri la sera. Con «Automatico» segue il telefono.</div>
+      <div class="seg"><button class="btn" data-tema="auto">Automatico</button><button class="btn" data-tema="chiaro">☀️ Chiaro</button><button class="btn" data-tema="scuro">🌙 Scuro</button></div></div>
 
     <h2>Eventi che ti sono piaciuti</h2>
     <p class="help">Quelli dove hai toccato 👍. Ne cercheremo di simili.</p>
@@ -311,36 +394,48 @@
   // ---------- schermata eventi ----------
   function meta(e, badge) {
     var m = macroOf(e.categoria), k = distKm(e);
-    return '<div class="meta-top"><span class="dot" style="background:' + ((m && m.colore) || "#999") + '"></span>' +
-      esc(subName(e.sottocategoria) || e.tipo) + (k != null ? " · " + (k < 3 ? "vicino a te" : k + " km") : "") + (badge || "") + "</div>";
+    var txt = k != null ? (k < 3 ? "📍 vicino a te" : "📍 a " + k + " km") : "";
+    return txt || badge ? '<div class="meta-top">' + txt + (badge || "") + "</div>" : "";
   }
   function priceLine(e) {
     if (e.gratis) return '<div class="price free">Ingresso libero' + (e.prezzo && !/libero|gratu/i.test(e.prezzo) ? " · " + esc(e.prezzo) : "") + "</div>";
     return e.prezzo ? '<div class="price">💶 ' + esc(e.prezzo) + "</div>" : "";
   }
   function whenLine(e) { return '<div class="when">' + esc(e.quando) + (e.orario ? " · " + esc(e.orario) : "") + "</div>"; }
+  var EMO = { antiquariato: "🏺", usato: "🧺", fiere: "🎪", collezionismo: "🪙", laboratori: "🎨", musica: "🎶", arte: "🖼️",
+    spettacoli: "🎭", cibo: "🍷", tradizioni: "🎉", natura: "🌳", sport: "🚴", altro: "✨" };
+  window.BTok = {}; window.BTko = {};   // foto già caricate (niente dissolvenza a ogni tocco) e foto che non si aprono
+  var FOTO ="https://app.bolognatoday.local/foto?u=";
+  function photo(e) {
+    var m = macroOf(e.categoria), c = (m && m.colore) || "#7A2E1F";
+    var src = e.immagine ? (window.AndroidBridge ? FOTO + encodeURIComponent(e.immagine) + "&f=" + encodeURIComponent(endOf(e) || "") : e.immagine) : "";
+    return '<div class="ph" style="background:linear-gradient(135deg,' + c + "," + c + 'B3)"><span class="emo">' + (EMO[e.categoria] || "✨") + "</span>" +
+      (src && !BTko[e.immagine] ? '<img class="foto' + (BTok[e.immagine] ? " ok" : "") + '" loading="lazy" alt="" data-k="' + esc(e.immagine) + '" src="' + esc(src) +
+        '" onload="this.classList.add(\'ok\');BTok[this.dataset.k]=1" onerror="BTko[this.dataset.k]=1;this.remove()">' : "") +
+      '<span class="tag-cat">' + esc(subName(e.sottocategoria) || e.tipo || "") + "</span></div>";
+  }
   function card(e) {
     var liked = isLiked(e);
-    return '<div class="card">' + meta(e) + "<h3>" + esc(e.titolo) + "</h3>" + whenLine(e) +
+    return '<div class="card ev" data-card="' + esc(e.id) + '">' + photo(e) + '<div class="cb">' + meta(e) + "<h3>" + esc(e.titolo) + "</h3>" + whenLine(e) +
       '<div class="where">' + esc(e.luogo) + (e.zona ? " · " + esc(e.zona) : "") + "</div>" +
       priceLine(e) +
       (e.descrizione ? '<p class="desc">' + esc(e.descrizione) + "</p>" : "") +
       (e.da_verificare ? '<div class="verify">Prima di andare controlla data e orari sul sito.</div>' : "") +
       '<div class="mini">' +
       (e.link ? '<button class="go" data-open="' + esc(e.link) + '"><span>🌐</span>Sito</button>' : "") +
-      (e.inizio ? '<button data-cal="' + esc(e.id) + '"><span>📅</span>Calendario</button>' : "") +
+      (e.inizio ? '<button data-cal="' + esc(e.id) + '"><span>📅</span>Agenda</button>' : "") +
       '<button class="' + (liked ? "on" : "") + '" data-like="' + esc(e.id) + '"><span>👍</span>Mi piace</button>' +
-      '<button data-dislike="' + esc(e.id) + '"><span>👎</span>Non per me</button>' +
-      '<button data-share="' + esc(e.id) + '"><span>📤</span>Manda</button></div></div>';
+      '<button data-dislike="' + esc(e.id) + '"><span>👎</span>No grazie</button>' +
+      '<button data-share="' + esc(e.id) + '"><span>📤</span>Manda</button></div></div></div>';
   }
   function exploreCard(e) {
     var why = e.perche || "Un evento diverso dal solito. Ti interessa?";
-    return '<div class="card explore">' + meta(e) + "<h3>" + esc(e.titolo) + "</h3>" + whenLine(e) +
+    return '<div class="card explore ev">' + photo(e) + '<div class="cb">' + meta(e) + "<h3>" + esc(e.titolo) + "</h3>" + whenLine(e) +
       '<div class="where">' + esc(e.luogo) + (e.zona ? " · " + esc(e.zona) : "") + "</div>" +
       priceLine(e) + '<p class="why">' + esc(why) + "</p>" +
       '<div class="actions"><button class="btn green" data-xyes="' + esc(e.id) + '">Sì, mi interessa</button>' +
       '<button class="btn" data-xno="' + esc(e.id) + '">No, grazie</button></div>' +
-      (e.link ? '<div class="actions"><button class="btn small" data-open="' + esc(e.link) + '">Vedi il sito</button></div>' : "") + "</div>";
+      (e.link ? '<div class="actions"><button class="btn small" data-open="' + esc(e.link) + '">Vedi il sito</button></div>' : "") + "</div></div>";
   }
 
   function renderAll() {
@@ -381,6 +476,17 @@
     if (!e.inizio || st.seguiti.some(function (x) { return x.id === e.id; })) return;
     st.seguiti.push({ id: e.id, titolo: e.titolo, sub: e.sottocategoria, fine: endOf(e), quando: e.quando, zona: e.zona });
   }
+  var animNext = true, popId = null, current = "events";
+  function animateIn(root) {
+    var els = root.querySelectorAll("#update > *, #notice > *, #explore > *, #list > *, #list-next > *, #view-prefs > *");
+    for (var i = 0; i < els.length; i++) { els[i].classList.remove("rise"); }
+    void root.offsetWidth;
+    var n = 0;
+    for (var j = 0; j < els.length; j++) {
+      var r = els[j].getBoundingClientRect(); if (r.top > window.innerHeight + 40) continue;   // solo quelli che si vedono
+      els[j].style.animationDelay = Math.min(n++ * 45, 450) + "ms"; els[j].classList.add("rise");
+    }
+  }
   function renderEvents() {
     $("notice").innerHTML = st.pending
       ? '<div class="card notice">Hai fatto nuove scelte. Arriveranno <b>lunedì o giovedì sera</b>, con i nuovi eventi.' +
@@ -403,9 +509,11 @@
       next = '<p class="help" style="margin-top:4px">Gli eventi delle prossime settimane e mesi, divisi per città (la più vicina prima) e in ordine di data.</p>';
       next += later.length ? byCity(later) : '<div class="empty">Per ora niente di nuovo più avanti.</div>';
       if (tba.length) next += "<h2>Date ancora da decidere</h2>" + byCity(tba);
-      html += '<p class="help" style="margin-top:16px">🌐 apre il sito dell\'evento · 📅 lo mette nel calendario · 👍 e 👎 ci insegnano i tuoi gusti · 📤 lo manda a qualcuno su WhatsApp.</p>';
+      html += '<p class="help" style="margin-top:16px">🌐 apre il sito dell\'evento · 📅 lo mette nell\'agenda del telefono · 👍 e 👎 ci insegnano i tuoi gusti · 📤 lo manda a qualcuno su WhatsApp.</p>';
     }
     $("list").innerHTML = beenCards() + html; $("list-next").innerHTML = next;
+    if (animNext) { animNext = false; animateIn($("view-" + current)); }
+    if (popId) { var pb = document.querySelector('[data-like="' + popId + '"]'); if (pb) pb.classList.add("pop"); popId = null; }
   }
 
   function renderPrefs() {
@@ -515,7 +623,10 @@
     }
     // torna in cima solo quando si cambia passo, non quando si apre un argomento
     var key = W.mode + W.i, wz = $("wizard"), top = wz.scrollTop;
-    $("wiz-body").innerHTML = h; wz.scrollTop = W.shown === key ? top : 0; W.shown = key;
+    var nuovo = W.shown !== key;
+    $("wiz-body").innerHTML = h; wz.scrollTop = nuovo ? 0 : top; W.shown = key;
+    if (nuovo) { $("wiz-body").classList.remove("go"); void $("wiz-body").offsetWidth; $("wiz-body").classList.add("go"); }
+    else $("wiz-body").classList.remove("go");
     var last = W.i === W.list.length - 1;
     $("wiz-back").textContent = W.mode === "edit" ? "Annulla" : "Indietro";
     $("wiz-back").classList.toggle("hidden", W.mode === "start" && W.i === 0);
@@ -547,6 +658,7 @@
       if (!st.onboarded) { openWizard("start"); W.i = 2; renderStep(); return; }
       closeWizard(); show("events"); loadEvents(false); return; }
     if (W.i < W.list.length - 1) { W.i++; renderStep(); return; }
+    animNext = true;
     // salva
     var ch = st.citta !== W.d.citta || st.km !== W.d.km || JSON.stringify(st.piace) !== JSON.stringify(W.d.piace) || JSON.stringify(st.altri) !== JSON.stringify(W.d.altri) || W.mode === "start";
     st.citta = W.d.citta; st.lat = W.d.lat; st.lon = W.d.lon; st.km = W.d.km; st.piace = W.d.piace; st.altri = W.d.altri;
@@ -659,12 +771,17 @@
     save(true); renderAll(); autoSend();
   }
 
+  function slideOut(btn, then) {
+    var c = btn.closest(".card"); if (!c) { then(); return; }
+    c.style.height = c.offsetHeight + "px"; c.classList.add("out");
+    setTimeout(then, 280);
+  }
   document.addEventListener("click", function (ev) {
     var t = ev.target.closest("button"); if (!t) return;
     var d = t.dataset;
     if (d.open) openUrl(d.open);
-    else if (d.like) toggleLike(d.like);
-    else if (d.dislike) dislike(d.dislike);
+    else if (d.like) { if (!isLiked(eventById(d.like) || {})) popId = d.like; toggleLike(d.like); }
+    else if (d.dislike) slideOut(t, function () { dislike(d.dislike); });
     else if (d.cal) addCal(d.cal);
     else if (d.share) shareEvent(d.share);
     else if (d.been) { var x = st.seguiti.filter(function (y) { return y.id === d.been; })[0];
@@ -675,8 +792,9 @@
     else if (d.undislike) { st.dislikes.splice(+d.undislike, 1); save(true); renderAll(); autoSend(); }
     else if (d.unaltro) { W.d.altri.splice(+d.unaltro, 1); renderStep(); }
     else if (d.wavvisi) { W.d.avvisi = d.wavvisi === "1"; renderStep(); }
-    else if (d.xyes) answerExplore(d.xyes, true);
-    else if (d.xno) answerExplore(d.xno, false);
+    else if (d.xyes) slideOut(t, function () { answerExplore(d.xyes, true); });
+    else if (d.xno) slideOut(t, function () { answerExplore(d.xno, false); });
+    else if (d.tema) { store.set("tema", d.tema); applyTheme(); }
     else if (d.unlike) { st.likes.splice(+d.unlike, 1); save(true); renderAll(); }
     else if (d.unreport) { st.reports.splice(+d.unreport, 1); save(true); renderAll(); }
     else if (d.edit) openWizard("edit", d.edit);
@@ -708,9 +826,11 @@
     $("f-name").value = $("f-link").value = ""; renderAll(); toast("Salvato!"); autoSend();
   };
   function show(view) {
+    var changed = current !== view; current = view;
     ["events", "next", "prefs"].forEach(function (v) {
       $("view-" + v).classList.toggle("hidden", view !== v); $("tab-" + v).classList.toggle("on", view === v); });
     window.scrollTo(0, 0);
+    if (changed) animateIn($("view-" + view));
   }
   $("tab-events").onclick = function () { show("events"); };
   $("tab-prefs").onclick = function () { show("prefs"); };
@@ -728,6 +848,34 @@
         '<div class="actions"><button class="btn" data-open="' + APK + '">Scarica la nuova versione</button></div></div>';
     }).catch(function () {});
   }
+
+  // ---------- aspetto: chiaro o scuro ----------
+  function sysDark() {
+    if (window.AndroidBridge && AndroidBridge.isDark) return AndroidBridge.isDark();
+    return !!(window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);
+  }
+  function applyTheme() {
+    var t = store.get("tema", "auto"), dark = t === "scuro" || (t === "auto" && sysDark());
+    document.documentElement.classList.toggle("dark", dark);
+    [].forEach.call(document.querySelectorAll("[data-tema]"), function (b) { b.classList.toggle("on", b.dataset.tema === t); });
+    if (window.AndroidBridge && AndroidBridge.colori) AndroidBridge.colori(dark ? "#2B1611" : "#7A2E1F", dark ? "#211A17" : "#FFFFFF", !dark);
+  }
+  window.temaTelefono = applyTheme;
+  if (window.matchMedia) { var mq = matchMedia("(prefers-color-scheme: dark)"); if (mq.addEventListener) mq.addEventListener("change", applyTheme); }
+  applyTheme();
+
+  // ---------- schermata di avvio ----------
+  (function () {
+    var sp = $("splash"), id = store.get("profile", null), p = id && profileById(id);
+    if (p) $("splash-hi").textContent = "Ciao " + p.nome + "!";
+    var gone = false;
+    function bye() { if (gone) return; gone = true; sp.classList.add("bye");
+      if (!$("wizard").classList.contains("hidden")) { $("wiz-body").classList.remove("go"); void $("wiz-body").offsetWidth; $("wiz-body").classList.add("go"); }
+      else animateIn($("view-" + current));
+      setTimeout(function () { sp.remove(); }, 600); }
+    sp.addEventListener("click", bye);
+    setTimeout(bye, 2800);
+  })();
 
   // ---------- avvio ----------
   function start() {

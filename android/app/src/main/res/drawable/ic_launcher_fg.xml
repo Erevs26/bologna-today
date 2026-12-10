@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"  android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- rimpicciolito: i telefoni ritagliano l'icona a cerchio o a goccia -->
+    <group android:scaleX="0.8" android:scaleY="0.8" android:pivotX="54" android:pivotY="54">
+    <path android:fillColor="#A8432C" android:pathData="M0,84 C24,74 50,70 74,74 C88,76 98,80 108,82 V108 H0 Z"/>
+    <path android:fillColor="#FFE2A6" android:pathData="M62,40 a17,17 0 1,0 0.01,0 Z"/>
+    <path android:fillColor="#3B140C" android:pathData="M41,30 h10 v56 h-10 Z M39.5,27 h13 v4 h-13 Z M43.5,20 h5 v7.5 h-5 Z"/>
+    <path android:fillColor="#3B140C" android:pathData="M58.33,47.75 L67.29,48.54 L63.98,86.39 L55.02,85.61 Z M57.35,45.16 L68.71,46.15 L68.4,49.64 L57.05,48.64 Z"/>
+    <path android:fillColor="#3B140C" android:pathData="M0,86 H108 V108 H0 Z"/>
+    <path android:fillColor="#FFC978" android:pathData="M25,98 v-4 a3,3 0 0,1 6,0 v4 Z M35.5,98 v-4 a3,3 0 0,1 6,0 v4 Z M46,98 v-4 a3,3 0 0,1 6,0 v4 Z M56.5,98 v-4 a3,3 0 0,1 6,0 v4 Z M67,98 v-4 a3,3 0 0,1 6,0 v4 Z M77.5,98 v-4 a3,3 0 0,1 6,0 v4 Z"/>
+    </group>
+</vector>

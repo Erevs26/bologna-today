@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- stesso colore della schermata di avvio, così non si vede un lampo bianco -->
+    <color name="avvio">#7A2E1F</color>
+</resources>

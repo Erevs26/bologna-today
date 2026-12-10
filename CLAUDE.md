@@ -39,6 +39,10 @@ Versione 4 (9 dicembre 2026): pollice su/giù sugli eventi, "📅 Calendario", a
 promemoria il giorno prima degli eventi con 👍, `AvvisiJob`), "Altro che ti piace" scritto liberamente.
 Versione 7 (10 dicembre 2026): eventi divisi per città (campo `zona`), pulsanti compatti, «Ci sei andato?» (`ci_sono_stato`).
 La ricerca nel cloud usa Opus.
+Versione 8 (10 dicembre 2026): foto degli eventi (solo indirizzi nei dati, `scripts/trova-immagini.js`; il telefono le
+rimpicciolisce e le tiene in `files/foto` fino alla fine dell'evento, `Foto.java`), schermata di avvio «Fatti un giro
+questo weekend, non restare a casa!», nuovo logo (tramonto e due torri), modalità scura (automatica, chiara o scura),
+animazioni. L'utente tiene molto alle proporzioni: controlla spazi e allineamenti in anteprima prima di pubblicare.
 Versione 5 (9 dicembre 2026): orario e prezzo (campi `orario`, `prezzo`, `gratis`), «Manda a qualcuno», scheda
 «Prossimamente» separata, avviso di nuova versione (`data/versione.json`: alzarlo insieme a versionCode).
 L'attività cloud può pubblicare solo se la Claude GitHub App è installata sul repository.

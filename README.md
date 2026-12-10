@@ -22,5 +22,7 @@ Le nuove versioni si installano sopra la precedente.
 - `data/profili.json`: profili (nome, città, coordinate, km) e città proposte nel benvenuto.
 - `data/categorie.json`: 13 temi e 114 sottocategorie.
 - `data/eventi/<id>.json`: eventi di ogni persona. Campi: `id, titolo, categoria, sottocategoria, tipo, inizio, fine,
-  quando, luogo, zona, lat, lon, descrizione, link, da_verificare, esplora, perche`.
+  quando, orario, prezzo, gratis, luogo, zona, lat, lon, descrizione, link, da_verificare, esplora, perche,
+  immagine, immagine_fonte, immagine_cerca`. Le foto sono solo indirizzi (`node scripts/trova-immagini.js`): il telefono
+  le scarica, le rimpicciolisce e le tiene finché l'evento non è finito.
 - `data/profili/<id>.md`: gusti di ogni persona, usati da Claude quando cerca gli eventi.
