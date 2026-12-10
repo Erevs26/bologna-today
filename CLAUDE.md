@@ -13,6 +13,8 @@ spiegazione per ogni cosa.
 Ognuno ha città, distanza e gusti propri, scelti nell'app (`data/profili.json`, `data/profili/<id>.md`).
 L'8 dicembre 2026 Alessandro ha chiesto di azzerare i suoi gusti: tutti e tre partono senza gusti noti.
 Non dare per scontato cosa piace a qualcuno: usa solo quello che c'è nei file dei profili.
+Il 10 dicembre 2026 Alessandro ha chiesto di non cercare eventi per chi non ha ancora scelto i suoi gusti (Ezio,
+Gabriella, Alessia): i loro file eventi restano vuoti finché non mandano le scelte dall'app.
 L'utente vuole che l'app non resti chiusa sulle categorie note: ogni aggiornamento include anche proposte
 nuove (`esplora: true` con `perche`).
 

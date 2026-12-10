@@ -1,4 +1,10 @@
-Aggiorna gli eventi dell'app Bologna Today per tutti i profili. Rispondi in italiano.
+Aggiorna gli eventi dell'app Bologna Today per i profili che hanno scelto i loro gusti. Rispondi in italiano.
+
+**Prima regola: niente gusti, niente ricerca.** Si cercano eventi solo per chi si è registrato, cioè chi ha mandato
+dall'app almeno un gusto: almeno una voce in `piace` o `altri_gusti`, oppure un 👍, una proposta accettata,
+una segnalazione o un «ci sono stato». Un messaggio con tutti gli elenchi vuoti non conta.
+Per chi non si è registrato (oggi, 10 dicembre 2026: Ezio, Gabriella e Alessia) lascia `data/eventi/<id>.json` con
+`"eventi": []` e non fare nessuna ricerca per lui: l'app gli dice di scegliere cosa gli piace. Non sprecare ricerche.
 
 Ogni persona ha il suo profilo e il suo elenco di eventi:
 - `data/profili.json`: per ogni profilo `id`, `nome`, `citta`, `lat`, `lon`, `km`;
@@ -49,7 +55,7 @@ Obiettivi minimi, da rispettare prima di pubblicare:
    - **~30% proposte nuove**, fuori dai gusti noti ma plausibili, per scoprire cose nuove: `"esplora": true` e in
      `"perche"` una frase breve e semplice rivolta alla persona (es. "Ti piacciono le sagre: qui c'è anche musica popolare").
      Non riproporre sottocategorie in "Non piace".
-   - Se il profilo non ha ancora gusti, proponi eventi **vari**, di molti generi diversi, senza indirizzarlo.
+   - Se il profilo non ha ancora gusti non cercare niente (vedi la prima regola in alto).
    Due persone nella stessa città possono avere eventi in comune: cerca una volta sola e scegli per ciascuno.
 
    **Come cercare bene:**
