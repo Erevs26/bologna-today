@@ -47,8 +47,8 @@
       "orario": "9-19",
       "prezzo": null,
       "gratis": null,
-      "immagine": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Il_cuore_di_Santo_Stefano_tra_storia_e_mercati.jpg/960px-Il_cuore_di_Santo_Stefano_tra_storia_e_mercati.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "immagine_fonte": "wikimedia"
+      "immagine": "https://static.bolognawelcome.com/immagini/7e/e5/c6/49/20231026124756_landscape_16_9_mobile.jpg",
+      "immagine_fonte": "sito"
     },
     {
       "id": "piazzola-dic26",
@@ -96,8 +96,8 @@
       "orario": "tutto il giorno",
       "prezzo": null,
       "gratis": null,
-      "immagine": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Comune_di_Castenaso_Alessandro_Sgarzi_Ph_%283%29.jpg/960px-Comune_di_Castenaso_Alessandro_Sgarzi_Ph_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "immagine_fonte": "wikimedia"
+      "immagine": "https://www.ojeventi.it/wp-content/uploads/2026/11/mercatino-del-riuso.jpg",
+      "immagine_fonte": "locandina"
     },
     {
       "id": "budrio-incanti-mercanti-dic26",
@@ -169,7 +169,7 @@
       "orario": "10-19",
       "prezzo": null,
       "gratis": null,
-      "immagine": "https://www.nerdshow.it/wp-content/uploads/2026/01/darienzo-1.jpg",
+      "immagine": "https://www.nerdshow.it/wp-content/uploads/2026/11/NERD-SHOW-27-slideBG-1.jpg",
       "immagine_fonte": "sito"
     },
     {
@@ -266,7 +266,7 @@
       "esplora": false,
       "perche": null,
       "immagine": "https://cdn.cosedicasa.com/wp-content/uploads/2015/07/Mirandola-Mercatino-Antiquariato.jpeg",
-      "immagine_fonte": "sito"
+      "immagine_fonte": "locandina"
     },
     {
       "id": "pieve-di-cento-dic26",
@@ -414,8 +414,8 @@
       "esplora": true,
       "perche": "Ti piacciono fumetto e arte: qui i fumetti diventano uno spettacolo di luci all'aperto.",
       "immagine_cerca": "video mapping projection",
-      "immagine": "https://upload.wikimedia.org/wikipedia/commons/6/69/SincereLies_-_Artwork_by_Hanna_Haaslahti.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-      "immagine_fonte": "wikimedia"
+      "immagine": "https://static.bolognawelcome.com/immagini/4e/f6/85/84/20261203020257_landscape_16_9_mobile.jpg",
+      "immagine_fonte": "sito"
     },
     {
       "id": "babbo-natale-palazzo-zani-dic26",
@@ -439,8 +439,8 @@
       "esplora": true,
       "perche": "Una proposta nuova: una festa di Natale con musica di zampogne e caldarroste, vicino al mercato di Santo Stefano.",
       "immagine_cerca": "Santa Claus children",
-      "immagine": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/A_Counterfeit_Santa_Claus%2C_with_children.jpg/960px-A_Counterfeit_Santa_Claus%2C_with_children.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "immagine_fonte": "wikimedia"
+      "immagine": "https://static.bolognawelcome.com/immagini/5b/99/e7/c1/20261203165012_landscape_16_9_mobile.png",
+      "immagine_fonte": "sito"
     },
     {
       "id": "festivamente-avallone-13dic26",
@@ -464,8 +464,8 @@
       "esplora": true,
       "perche": "Una serata diversa: libri e musica dal vivo nello stesso incontro.",
       "immagine_cerca": "book presentation",
-      "immagine": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Presentaci%C3%B3_del_Diccionari_de_sensellarisme_a_l%27Ateneu_Barcelon%C3%A8s_%2845904%29.jpg/960px-Presentaci%C3%B3_del_Diccionari_de_sensellarisme_a_l%27Ateneu_Barcelon%C3%A8s_%2845904%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "immagine_fonte": "wikimedia"
+      "immagine": "https://static.bolognawelcome.com/immagini/2c/3d/10/8f/20261116170648.png",
+      "immagine_fonte": "sito"
     }
   ]
 }

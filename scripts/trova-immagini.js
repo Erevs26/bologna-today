@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // Aggiunge il campo "immagine" (solo l'indirizzo, nessun file nel repository) agli eventi che non ce l'hanno.
-// 1. la foto del sito dell'evento (og:image), se quella pagina è proprio dell'evento;
+// 1. dalla pagina dell'evento: prima la locandina (immagini verticali o con "locandina", "poster", "flyer"… nel nome),
+//    poi le immagini che nominano l'evento, poi la foto di anteprima del sito (og:image). Su una pagina con tanti
+//    eventi (calendario, programma) vale solo un'immagine che nomina proprio questo evento;
 // 2. altrimenti una foto libera da Wikimedia Commons (l'archivio di Wikipedia): prima le parole di "immagine_cerca"
 //    (scritte da chi aggiorna gli eventi, meglio in inglese), poi titolo, tipo di evento e città;
 // 3. altrimenti niente: l'app mostra un disegno al posto della foto.
@@ -30,41 +32,96 @@ async function get(url, opts = {}) {
   }
 }
 
-// L'immagine risponde davvero ed è una foto (non un'iconcina)?
-async function immagineValida(url) {
-  try {
-    let r = await get(url, { method: "HEAD" });
-    if (!r.ok || !r.headers.get("content-type")) r = await get(url, { headers: { Range: "bytes=0-2047" } });
-    const tipo = r.headers.get("content-type") || "";
-    const len = +(r.headers.get("content-length") || 0);
-    const range = r.headers.get("content-range");
-    const tot = range ? +range.split("/")[1] : len;
-    if (!/^image\/(jpeg|jpg|png|webp)/i.test(tipo)) return false;
-    return !tot || tot > 12000;   // sotto i 12 KB di solito è un logo
-  } catch (e) {
-    return false;
-  }
+// Le immagini nella pagina dell'evento, con un punteggio: prima le locandine, poi le foto che parlano dell'evento.
+const PAROLE_LOCANDINA = /locandin|poster|manifest|flyer|volantin|copertin|cover|programm|brochure/i;
+const PAROLE_GRANDI = /slide|hero|banner|header|testata|evidenza|featured|copertina/i;
+const NO = /logo|icon|favicon|sprite|avatar|social|facebook|instagram|tiktok|twitter|whatsapp|youtube|placeholder|loading|pixel|badge|sponsor|partner|cookie|emoji|gravatar|qr/i;
+const VUOTE = new Set("della delle degli dello nella nelle alla alle dalla con per tra fra the and una uno del dei mostra festa evento eventi mercato mercatino fiera natale bologna".split(" "));
+function paroleTitolo(e) {
+  return [...new Set(String(e.titolo || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
+    .split(/[^a-z0-9]+/).filter((w) => w.length >= 4 && !VUOTE.has(w)))];
 }
-
-async function ogImage(link) {
+async function immaginiPagina(link, e, generica) {
+  const out = [];
   try {
     const r = await get(link, { headers: { Accept: "text/html" } });
-    if (!r.ok) return null;
-    const html = (await r.text()).slice(0, 400000);
-    const pats = [
-      /<meta[^>]+property=["']og:image(?::secure_url)?["'][^>]*content=["']([^"']+)/i,
-      /<meta[^>]+content=["']([^"']+)["'][^>]*property=["']og:image/i,
-      /<meta[^>]+name=["']twitter:image["'][^>]*content=["']([^"']+)/i,
+    if (!r.ok) return out;
+    const html = (await r.text()).slice(0, 800000);
+    const parole = paroleTitolo(e);
+    const visti = new Set();
+    const add = (src, testo, base) => {
+      if (!src || /^data:/.test(src)) return;
+      let u; try { u = new URL(src.replace(/&amp;/g, "&").trim(), r.url).href; } catch (x) { return; }
+      if (!/^https?:/.test(u) || visti.has(u) || NO.test(u) || /\.(svg|gif)(\?|$)/i.test(u)) return;
+      visti.add(u);
+      const t = (decodeURIComponent(u.split("/").pop()) + " " + testo).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+      if (NO.test(testo)) return;
+      const titolo = parole.filter((w) => t.includes(w)).length;
+      let punti = base + titolo * 3;
+      if (PAROLE_LOCANDINA.test(t)) punti += 6;
+      if (PAROLE_GRANDI.test(t)) punti += 2;
+      const w = +((testo.match(/width=["']?(\d+)/i) || [])[1] || 0);
+      if (w && w < 300) punti -= 6;
+      // su una pagina con tanti eventi (calendario, programma) vale solo un'immagine che nomina proprio questo evento
+      if (generica && titolo < Math.min(2, parole.length)) return;
+      out.push({ u, punti });
+    };
+    const meta = [
+      /<meta[^>]+property=["']og:image(?::secure_url)?["'][^>]*content=["']([^"']+)/gi,
+      /<meta[^>]+content=["']([^"']+)["'][^>]*property=["']og:image/gi,
+      /<meta[^>]+name=["']twitter:image["'][^>]*content=["']([^"']+)/gi,
     ];
-    for (const p of pats) {
-      const m = html.match(p);
-      if (m) {
-        const u = new URL(m[1].replace(/&amp;/g, "&"), r.url).href;
-        if (/logo|favicon|placeholder|default/i.test(u)) return null;
-        return u;
-      }
+    if (!generica) for (const p of meta) for (const m of html.matchAll(p)) add(m[1], "", 2);
+    for (const m of html.matchAll(/"image"\s*:\s*(?:\[\s*)?(?:\{[^}]*?"url"\s*:\s*)?"([^"]+\.(?:jpe?g|png|webp)[^"]*)"/gi)) add(m[1].split("\\/").join("/"), "", generica ? 0 : 3);
+    for (const m of html.matchAll(/<img\b[^>]*>/gi)) {
+      const tag = m[0];
+      const src = (tag.match(/\b(?:data-src|data-lazy-src|data-original|src)=["']([^"']+)["']/i) || [])[1];
+      add(src, tag.replace(/\bsrc=["'][^"']*["']/gi, ""), 0);
     }
-  } catch (e) {}
+    for (const m of html.matchAll(/<a\b[^>]+href=["']([^"']+\.(?:jpe?g|png|webp))["'][^>]*>/gi)) add(m[1], m[0], 1);   // locandina "ingrandisci"
+  } catch (x) { if (process.env.DEBUG) console.error(x); }
+  return out.sort((a, b) => b.punti - a.punti);
+}
+
+// Larghezza e altezza leggendo solo l'inizio del file
+async function misure(url) {
+  try {
+    const r = await get(url, { headers: { Range: "bytes=0-131071" } });
+    if (!r.ok) return null;
+    const tipo = r.headers.get("content-type") || "";
+    if (!/^image\/(jpeg|jpg|png|webp)/i.test(tipo)) return null;
+    const reader = r.body.getReader();
+    const parti = []; let n = 0;
+    while (n < 131072) { const { done, value } = await reader.read(); if (done) break; parti.push(value); n += value.length; }
+    reader.cancel().catch(() => {});
+    const b = Buffer.concat(parti);
+    if (b[0] === 0x89 && b[1] === 0x50) return { w: b.readUInt32BE(16), h: b.readUInt32BE(20), png: true };
+    if (b.slice(0, 4).toString() === "RIFF") {
+      const k = b.slice(12, 16).toString();
+      if (k === "VP8X") return { w: 1 + b.readUIntLE(24, 3), h: 1 + b.readUIntLE(27, 3) };
+      if (k === "VP8 ") return { w: b.readUInt16LE(26) & 0x3fff, h: b.readUInt16LE(28) & 0x3fff };
+      if (k === "VP8L") { const v = b.readUInt32LE(21); return { w: (v & 0x3fff) + 1, h: ((v >> 14) & 0x3fff) + 1 }; }
+    }
+    let i = 2;
+    while (i < b.length - 9) {
+      if (b[i] !== 0xff) { i++; continue; }
+      const mk = b[i + 1];
+      if (mk >= 0xc0 && mk <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(mk)) return { w: b.readUInt16BE(i + 7), h: b.readUInt16BE(i + 5) };
+      i += 2 + b.readUInt16BE(i + 2);
+    }
+  } catch (x) {}
+  return null;
+}
+
+async function dalSito(e, generica) {
+  const cand = (await immaginiPagina(e.link, e, generica)).filter((c) => c.punti >= (generica ? 6 : 0)).slice(0, 6);
+  for (const c of cand) {
+    if (usate.has(c.u)) continue;
+    const m = await misure(c.u);
+    if (!m || m.w < 400 || m.h < 250) continue;            // iconcine e scritte piccole
+    if (m.w > m.h * 3.2) continue;                         // strisce sottili
+    return { u: c.u, locandina: m.h > m.w * 1.15 || PAROLE_LOCANDINA.test(c.u) };
+  }
   return null;
 }
 
@@ -126,9 +183,13 @@ async function main() {
         trovate++;
         continue;
       }
-      if (e.link && usi[e.link] === 1) {
-        const og = await ogImage(e.link);
-        if (og && (await immagineValida(og))) { img = og; fonte = "sito"; }
+      if (e.locandina) {   // indirizzo della locandina trovato da chi ha cercato l'evento
+        const m = await misure(e.locandina);
+        if (m && m.w >= 300) { img = e.locandina; fonte = "locandina"; }
+      }
+      if (!img && e.link) {
+        const s = await dalSito(e, usi[e.link] > 1);
+        if (s) { img = s.u; fonte = s.locandina ? "locandina" : "sito"; }
       }
       if (!img) {
         const tipo = subNome[e.sottocategoria] || e.tipo || "";

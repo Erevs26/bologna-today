@@ -52,9 +52,9 @@
   .card.update { background: var(--fill); color: #fff; border-color: var(--fill); }
   .card.update .btn { background: #fff; color: #7A2E1F; border-color: #fff; }
   /* pulsanti dell'evento: icona e scritta ben distanziate, stesse proporzioni per tutti */
-  .mini { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 5px; margin-top: 14px; }
+  .mini { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; margin-top: 16px; }
   .mini button { min-width: 0; white-space: nowrap; overflow: hidden; border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 14px;
-    padding: 10px 2px 9px; font-size: 11px; font-weight: 600; display: flex; flex-direction: column; align-items: center;
+    box-shadow: 0 1px 2px rgba(60,30,20,.10), 0 2px 6px rgba(60,30,20,.06); padding: 11px 2px 10px; font-size: 11px; font-weight: 600; display: flex; flex-direction: column; align-items: center;
     justify-content: center; gap: 6px; line-height: 1; letter-spacing: .1px;
     transition: transform .12s ease, background-color .2s, border-color .2s; }
   .mini button span { font-size: 19px; line-height: 1; display: block; height: 19px; }
@@ -70,6 +70,28 @@
   .ph .tag-cat { position: absolute; left: 12px; bottom: 10px; background: rgba(20,12,10,.62); color: #fff; font-size: 12.5px;
     font-weight: 700; padding: 5px 10px; border-radius: 999px; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
   .card.explore .ph { height: 140px; }
+  /* locandine: intere, su uno sfondo sfocato della locandina stessa */
+  .ph.poster, .card.explore .ph.poster { height: 250px; }
+  .ph.poster::before { content: ""; position: absolute; inset: -24px; background: var(--bgimg) center / cover; filter: blur(20px) brightness(.75); }
+  .ph.poster img { object-fit: contain; padding: 12px 0; filter: drop-shadow(0 4px 10px rgba(0,0,0,.35)); }
+  /* sulla locandina niente etichetta sopra (coprirebbe le scritte): il tipo di evento va accanto alla distanza */
+  .ph.poster .tag-cat { display: none; }
+  .msub { display: none; font-weight: 700; color: var(--ink); margin-left: -4px; }
+  .card:has(.ph.poster) .msub { display: inline; }
+  .meta-top.solo { display: none; }
+  .card:has(.ph.poster) .meta-top.solo { display: flex; }
+  .ph .tag-long { position: absolute; right: 12px; top: 10px; background: rgba(255,248,240,.92); color: #5A2418; font-size: 12.5px;
+    font-weight: 700; padding: 5px 10px; border-radius: 999px; }
+  /* scelta tra tutti, eventi di pochi giorni ed eventi che durano a lungo */
+  .filtro { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 4px 0 6px; }
+  .filtro button { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 14px; padding: 10px 4px 9px;
+    display: flex; flex-direction: column; align-items: center; gap: 4px; line-height: 1.15; box-shadow: var(--shadow);
+    transition: transform .12s ease, background-color .2s, border-color .2s; }
+  .filtro button b { font-size: 14px; white-space: nowrap; }
+  .filtro button small { font-size: 12px; color: var(--muted); }
+  .filtro button.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+  .filtro button.on small { color: var(--accent); }
+  .filtro button:active { transform: scale(.95); }
 
   /* animazioni */
   @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
@@ -325,6 +347,10 @@
   function fmtDate(s) { var p = s.split("-"); return p[2] + "/" + p[1] + "/" + p[0]; }
   function endOf(e) { return e.fine || e.inizio; }
   function isPast(e) { return e.inizio && endOf(e) < TODAY; }
+  function giorni(a, b) { return Math.round((new Date(b + "T12:00:00") - new Date(a + "T12:00:00")) / 864e5); }
+  function lungo(e) { return !!(e.inizio && e.fine && giorni(e.inizio, e.fine) >= 21); }   // mostre, piste di ghiaccio, Natale in città…
+  var MESI = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"];
+  function fino(e) { var p = e.fine.split("-"); return "fino al " + (+p[2]) + " " + MESI[+p[1] - 1]; }
   function inWeekend(e) { return e.inizio && e.inizio <= SUN && endOf(e) >= SAT && endOf(e) >= TODAY; }
 
   // ---------- dati ----------
@@ -394,8 +420,9 @@
   // ---------- schermata eventi ----------
   function meta(e, badge) {
     var m = macroOf(e.categoria), k = distKm(e);
-    var txt = k != null ? (k < 3 ? "📍 vicino a te" : "📍 a " + k + " km") : "";
-    return txt || badge ? '<div class="meta-top">' + txt + (badge || "") + "</div>" : "";
+    var txt = k != null ? (k < 3 ? "📍 vicino a te" : "📍 a " + k + " km") : "", sub = subName(e.sottocategoria) || e.tipo || "";
+    if (!txt && !badge && !sub) return "";
+    return '<div class="meta-top' + (txt || badge ? "" : " solo") + '">' + txt + (sub ? '<span class="msub">' + (txt ? "· " : "") + esc(sub) + "</span>" : "") + (badge || "") + "</div>";
   }
   function priceLine(e) {
     if (e.gratis) return '<div class="price free">Ingresso libero' + (e.prezzo && !/libero|gratu/i.test(e.prezzo) ? " · " + esc(e.prezzo) : "") + "</div>";
@@ -405,14 +432,23 @@
   var EMO = { antiquariato: "🏺", usato: "🧺", fiere: "🎪", collezionismo: "🪙", laboratori: "🎨", musica: "🎶", arte: "🖼️",
     spettacoli: "🎭", cibo: "🍷", tradizioni: "🎉", natura: "🌳", sport: "🚴", altro: "✨" };
   window.BTok = {}; window.BTko = {};   // foto già caricate (niente dissolvenza a ogni tocco) e foto che non si aprono
+  // una foto verticale è quasi sempre una locandina: la mostriamo intera
+  window.fotoOk = function (img) {
+    var p = img.naturalHeight > img.naturalWidth * 1.1, ph = img.parentNode;
+    if (p && !ph.classList.contains("poster")) { ph.classList.add("poster"); ph.style.setProperty("--bgimg", 'url("' + img.src + '")'); }
+    img.classList.add("ok"); BTok[img.dataset.k] = p ? "p" : 1;
+  };
   var FOTO ="https://app.bolognatoday.local/foto?u=";
   function photo(e) {
     var m = macroOf(e.categoria), c = (m && m.colore) || "#7A2E1F";
     var src = e.immagine ? (window.AndroidBridge ? FOTO + encodeURIComponent(e.immagine) + "&f=" + encodeURIComponent(endOf(e) || "") : e.immagine) : "";
-    return '<div class="ph" style="background:linear-gradient(135deg,' + c + "," + c + 'B3)"><span class="emo">' + (EMO[e.categoria] || "✨") + "</span>" +
-      (src && !BTko[e.immagine] ? '<img class="foto' + (BTok[e.immagine] ? " ok" : "") + '" loading="lazy" alt="" data-k="' + esc(e.immagine) + '" src="' + esc(src) +
-        '" onload="this.classList.add(\'ok\');BTok[this.dataset.k]=1" onerror="BTko[this.dataset.k]=1;this.remove()">' : "") +
-      '<span class="tag-cat">' + esc(subName(e.sottocategoria) || e.tipo || "") + "</span></div>";
+    var ok = src && !BTko[e.immagine], poster = ok && (BTok[e.immagine] === "p" || e.immagine_fonte === "locandina");
+    return '<div class="ph' + (poster ? " poster" : "") + '" style="background:linear-gradient(135deg,' + c + "," + c + 'B3)' +
+      (poster ? ";--bgimg:url(&quot;" + esc(src) + "&quot;)" : "") + '"><span class="emo">' + (EMO[e.categoria] || "✨") + "</span>" +
+      (ok ? '<img class="foto' + (BTok[e.immagine] ? " ok" : "") + '" loading="lazy" alt="" data-k="' + esc(e.immagine) + '" src="' + esc(src) +
+        '" onload="fotoOk(this)" onerror="BTko[this.dataset.k]=1;this.remove()">' : "") +
+      '<span class="tag-cat">' + esc(subName(e.sottocategoria) || e.tipo || "") + "</span>" +
+      (lungo(e) ? '<span class="tag-long">🏛️ ' + esc(fino(e)) + "</span>" : "") + "</div>";
   }
   function card(e) {
     var liked = isLiked(e);
@@ -476,7 +512,7 @@
     if (!e.inizio || st.seguiti.some(function (x) { return x.id === e.id; })) return;
     st.seguiti.push({ id: e.id, titolo: e.titolo, sub: e.sottocategoria, fine: endOf(e), quando: e.quando, zona: e.zona });
   }
-  var animNext = true, popId = null, current = "events";
+  var animNext = true, popId = null, current = "events", filtro = store.get("filtro", "tutti");
   function animateIn(root) {
     var els = root.querySelectorAll("#update > *, #notice > *, #explore > *, #list > *, #list-next > *, #view-prefs > *");
     for (var i = 0; i < els.length; i++) { els[i].classList.remove("rise"); }
@@ -498,16 +534,29 @@
     var dated = ev.filter(function (e) { return e.inizio; }).sort(function (a, b) {
       var sa = a.inizio < TODAY ? TODAY : a.inizio, sb = b.inizio < TODAY ? TODAY : b.inizio; return sa < sb ? -1 : sa > sb ? 1 : 0; });
     var wk = dated.filter(inWeekend), later = dated.filter(function (e) { return !inWeekend(e); }), tba = ev.filter(function (e) { return !e.inizio; });
+    // pulsanti sopra la lista: tutti, solo eventi di pochi giorni, solo quelli che durano a lungo (contati per questa scheda)
+    function filtra(list) {
+      var n = list.filter(lungo).length;
+      if (!n || n === list.length) return { bar: "", list: list };
+      var f = filtro, bar = '<div class="filtro">' +
+        [["tutti", "Tutti", list.length], ["brevi", "📆 Pochi giorni", list.length - n], ["lunghi", "🏛️ Durano a lungo", n]].map(function (b) {
+          return '<button data-filtro="' + b[0] + '" class="' + (f === b[0] ? "on" : "") + '"><b>' + b[1] + "</b><small>" + b[2] + (b[2] === 1 ? " evento" : " eventi") + "</small></button>"; }).join("") +
+        "</div>" + (f === "lunghi" ? '<p class="help">Mostre, piste di ghiaccio e feste aperte per settimane: ci puoi andare quando vuoi.</p>' :
+          f === "brevi" ? '<p class="help">Eventi di uno o pochi giorni: se ti piacciono, segnati la data.</p>' : "");
+      return { bar: bar, list: f === "lunghi" ? list.filter(lungo) : f === "brevi" ? list.filter(function (e) { return !lungo(e); }) : list };
+    }
     var html = "", next = "";
     if (!events) html = next = '<div class="card">Sto scaricando gli eventi… La prima volta serve internet.</div>';
     else if (!all.length) html = '<div class="card"><h3>I tuoi eventi stanno arrivando</h3><p class="desc">Ogni <b>lunedì e giovedì sera</b> Claude cerca gli eventi vicino a te in base a quello che ti piace. ' +
       'Nel frattempo puoi scegliere i tuoi gusti in «Le mie scelte».</p></div>'; if (events && !all.length) next = html;
     else {
-      html += "<h2>Questo weekend · " + fmtDate(SAT).slice(0, 5) + "–" + fmtDate(SUN).slice(0, 5) + "</h2>";
-      html += wk.length ? byCity(wk) : '<div class="empty">Niente in programma per questo weekend.</div>';
+      var W1 = filtra(wk);
+      html += "<h2>Questo weekend · " + fmtDate(SAT).slice(0, 5) + "–" + fmtDate(SUN).slice(0, 5) + "</h2>" + W1.bar;
+      html += W1.list.length ? byCity(W1.list) : '<div class="empty">Niente in programma per questo weekend.</div>';
       html += '<div class="card notice">Altri <b>' + (later.length + tba.length) + ' eventi</b> nelle prossime settimane: tocca <b>Prossimamente</b> qui sotto.</div>';
-      next = '<p class="help" style="margin-top:4px">Gli eventi delle prossime settimane e mesi, divisi per città (la più vicina prima) e in ordine di data.</p>';
-      next += later.length ? byCity(later) : '<div class="empty">Per ora niente di nuovo più avanti.</div>';
+      var N1 = filtra(later);
+      next = '<p class="help" style="margin-top:4px">Gli eventi delle prossime settimane e mesi, divisi per città (la più vicina prima) e in ordine di data.</p>' + N1.bar;
+      next += N1.list.length ? byCity(N1.list) : '<div class="empty">Per ora niente di nuovo più avanti.</div>';
       if (tba.length) next += "<h2>Date ancora da decidere</h2>" + byCity(tba);
       html += '<p class="help" style="margin-top:16px">🌐 apre il sito dell\'evento · 📅 lo mette nell\'agenda del telefono · 👍 e 👎 ci insegnano i tuoi gusti · 📤 lo manda a qualcuno su WhatsApp.</p>';
     }
@@ -794,6 +843,7 @@
     else if (d.wavvisi) { W.d.avvisi = d.wavvisi === "1"; renderStep(); }
     else if (d.xyes) slideOut(t, function () { answerExplore(d.xyes, true); });
     else if (d.xno) slideOut(t, function () { answerExplore(d.xno, false); });
+    else if (d.filtro) { filtro = d.filtro; store.set("filtro", filtro); animNext = true; renderEvents(); }
     else if (d.tema) { store.set("tema", d.tema); applyTheme(); }
     else if (d.unlike) { st.likes.splice(+d.unlike, 1); save(true); renderAll(); }
     else if (d.unreport) { st.reports.splice(+d.unreport, 1); save(true); renderAll(); }

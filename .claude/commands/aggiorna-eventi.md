@@ -75,19 +75,24 @@ Obiettivi minimi, da rispettare prima di pubblicare:
    - testi brevi e semplici: chi legge non è pratico di tecnologia;
    - usa solo link reali trovati nella ricerca, mai inventati;
    - `inizio`/`fine` a `null` solo se la data non è davvero annunciata; `aggiornato` con la data di oggi.
-   - **Foto** (campi `immagine`, `immagine_fonte`, `immagine_cerca`): per ogni evento nuovo scrivi `immagine_cerca`,
-     2-4 parole **in inglese** che descrivono una bella foto adatta (es. "Christmas market Italy", "Nutcracker ballet",
-     "antique market square", "Prosecco vineyards Valdobbiadene"). Non cercare le foto a mano: lo fa lo script al punto 6.
-     Per gli eventi che restano, tieni `immagine` e `immagine_fonte` così come sono. Nel repository vanno solo gli
-     indirizzi delle foto, mai i file.
+   - **Foto** (campi `locandina`, `immagine`, `immagine_fonte`, `immagine_cerca`): l'utente vuole **prima di tutto la
+     locandina** dell'evento (o la sua immagine di copertina ufficiale), non una foto qualsiasi.
+     - Come `link` metti, quando c'è, la pagina **dell'evento stesso** (sito ufficiale o pagina dedicata), non un
+       calendario o un elenco con tanti eventi: lo script cerca la locandina proprio in quella pagina.
+     - Se mentre cerchi l'evento vedi l'indirizzo diretto della locandina (un file .jpg/.png/.webp), scrivilo in
+       `locandina`. Non fare ricerche apposta solo per la foto.
+     - Scrivi sempre anche `immagine_cerca`: 2-4 parole **in inglese** per una foto libera di riserva (es. "Christmas
+       market Italy", "Nutcracker ballet", "antique market square", "Prosecco vineyards Valdobbiadene").
+     - Non scegliere tu `immagine`: lo fa lo script al punto 6. Per gli eventi che restano, tieni `immagine` e
+       `immagine_fonte` così come sono. Nel repository vanno solo gli indirizzi delle foto, mai i file.
 
 5. **Controllo finale, evento per evento.** Per ogni evento apri il link con WebFetch e verifica che la pagina
    esista e che data, luogo, orario e prezzo coincidano. Se il link non funziona cercane un altro; se l'evento
    risulta annullato o la data è diversa, correggi o togli l'evento.
    `da_verificare: false` solo se la data è confermata dal sito ufficiale; altrimenti `true`.
 
-6. Esegui `node scripts/trova-immagini.js` (aggiunge da solo la foto agli eventi che non ce l'hanno: prima quella del
-   sito dell'evento, poi una foto libera da Wikimedia Commons; ci mette qualche minuto e non costa token).
+6. Esegui `node scripts/trova-immagini.js` (aggiunge da solo la foto agli eventi che non ce l'hanno: prima la locandina
+   dalla pagina dell'evento, poi un'altra immagine del sito, poi una foto libera da Wikimedia Commons; ci mette qualche minuto e non costa token).
    Poi esegui `node scripts/controlla-eventi.js`: correggi tutti gli ERRORI; per gli avvisi (orario, prezzo, km)
    correggi quello che puoi. Poi commit e push su `main`. Non serve ricompilare l'APK: l'app scarica i dati da sola.
 

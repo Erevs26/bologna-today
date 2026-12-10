@@ -43,6 +43,9 @@ Versione 8 (10 dicembre 2026): foto degli eventi (solo indirizzi nei dati, `scri
 rimpicciolisce e le tiene in `files/foto` fino alla fine dell'evento, `Foto.java`), schermata di avvio «Fatti un giro
 questo weekend, non restare a casa!», nuovo logo (tramonto e due torri), modalità scura (automatica, chiara o scura),
 animazioni. L'utente tiene molto alle proporzioni: controlla spazi e allineamenti in anteprima prima di pubblicare.
+Versione 9 (10 dicembre 2026): prima le locandine (`trova-immagini.js` cerca nella pagina dell'evento; campo `locandina`
+scritto dalla ricerca), mostrate intere su sfondo sfocato; pulsanti «Tutti / Pochi giorni / Durano a lungo» (dura a lungo = 21 giorni o più);
+pulsanti dell'evento staccati.
 Versione 5 (9 dicembre 2026): orario e prezzo (campi `orario`, `prezzo`, `gratis`), «Manda a qualcuno», scheda
 «Prossimamente» separata, avviso di nuova versione (`data/versione.json`: alzarlo insieme a versionCode).
 L'attività cloud può pubblicare solo se la Claude GitHub App è installata sul repository.

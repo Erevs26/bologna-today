@@ -172,7 +172,7 @@
       "orario": null,
       "prezzo": null,
       "gratis": null,
-      "immagine": "https://sagramap.com/og/evento/villaggio-di-natale-di-vittorio-veneto?v=182rif7",
+      "immagine": "https://sagramap.com/_next/image?url=%2Fevents%2Fvillaggio-di-natale-di-vittorio-veneto.jpg&w=1920&q=75",
       "immagine_fonte": "sito"
     },
     {
@@ -221,8 +221,8 @@
       "orario": null,
       "prezzo": null,
       "gratis": null,
-      "immagine": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Castello_di_Roncade_3.jpg/960px-Castello_di_Roncade_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "immagine_fonte": "wikimedia"
+      "immagine": "https://www.trevisoeventi.com/mercati-mercatini-antiquariato/2026-roncade-mostra-mercato-antiquariato-dicembre.jpg",
+      "immagine_fonte": "locandina"
     },
     {
       "id": "mostra-disco-pordenone-2027",
@@ -270,7 +270,7 @@
       "orario": null,
       "prezzo": null,
       "gratis": null,
-      "immagine": "https://cdn.itinerarinelgusto.it/pics/carnevali-di-marca.jpg",
+      "immagine": "https://cdn.itinerarinelgusto.it/pics/carnevali-di-marca.webp",
       "immagine_fonte": "sito"
     },
     {
