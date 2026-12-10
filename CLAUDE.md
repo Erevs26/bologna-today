@@ -4,8 +4,8 @@ Questo progetto nasce da una chat su claude.ai (7 dicembre 2026) e prosegue qui 
 Rispondi sempre in italiano.
 
 ## Obiettivo
-Aiutare l'utente (Alessandro) e i suoi genitori (Ezio e Gabriella) a trovare eventi vicino a casa che
-gli piacciono, imparando dalle loro risposte, in un'app Android semplice (APK). L'app è solo per loro tre.
+Aiutare l'utente (Alessandro), i suoi genitori (Ezio e Gabriella) e Alessia (aggiunta il 10 dicembre 2026) a trovare eventi vicino a casa che
+gli piacciono, imparando dalle loro risposte, in un'app Android semplice (APK). L'app è solo per loro quattro.
 I genitori non sono pratici di tecnologia: interfaccia e testi devono restare molto semplici, con una breve
 spiegazione per ogni cosa.
 

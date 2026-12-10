@@ -1,7 +1,7 @@
 # Bologna Today
 
 App Android semplice con gli eventi vicino a casa, scelti in base ai gusti di ognuno.
-È pensata per tre persone: Alessandro, Ezio e Gabriella.
+È pensata per quattro persone: Alessandro, Ezio, Gabriella e Alessia.
 
 ## Installare l'app
 Apri dal telefono https://github.com/Erevs26/bologna-today/releases/download/latest/BolognaToday.apk e installa il file.

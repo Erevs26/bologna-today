@@ -2,7 +2,8 @@
   "profili": [
     { "id": "alessandro", "nome": "Alessandro", "citta": "Bologna", "lat": 44.4949, "lon": 11.3426, "km": 50, "proprietario": true },
     { "id": "ezio", "nome": "Ezio", "citta": "Mareno di Piave", "lat": 45.8406, "lon": 12.3517, "km": 50 },
-    { "id": "gabriella", "nome": "Gabriella", "citta": "Mareno di Piave", "lat": 45.8406, "lon": 12.3517, "km": 50 }
+    { "id": "gabriella", "nome": "Gabriella", "citta": "Mareno di Piave", "lat": 45.8406, "lon": 12.3517, "km": 50 },
+    { "id": "alessia", "nome": "Alessia", "citta": "Bologna", "lat": 44.4949, "lon": 11.3426, "km": 50 }
   ],
   "citta_suggerite": [
     { "nome": "Bologna", "lat": 44.4949, "lon": 11.3426 },
