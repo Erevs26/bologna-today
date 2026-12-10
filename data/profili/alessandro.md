@@ -82,3 +82,4 @@ Gusti molto ampi: ama soprattutto antiquariato, usato, collezionismo e fiere. Le
 - 9/12/2026 (issue #14, la più recente; #3-#13 erano versioni precedenti): 60 sottocategorie; non piace: Classica e opera.
   👍 eventi: Incanti & Mercanti a Budrio, Nerd Show. 👎 eventi: Antica Fiera di Santa Lucia, Bologna Sposi, Slow Wine Fair, SANA Food (tolti dall'elenco).
   Risposte "Ti potrebbe piacere?": sì a Nadèl dal Cuntadèn, Laboratori al MAMbo, Arte Fiera; no a Santa Lucia e ai due concerti di musica classica.
+- 10/12/2026 (in chat): ha chiesto il mercatino di Natale nel chiostro della Basilica di San Francesco a Bologna. Mercatini di Natale e di beneficenza in città: proporli.
