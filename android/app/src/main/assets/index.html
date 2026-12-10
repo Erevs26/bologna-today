@@ -33,7 +33,6 @@
   header .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   header h1 { margin: 0; font-size: 22px; font-weight: 700; }
   header .sub { font-size: 14px; opacity: .9; margin-top: 2px; }
-  .icon-btn { background: rgba(255,255,255,.18); border: 0; color: #fff; border-radius: 12px; padding: 10px 14px; font-size: 15px; }
   main { padding: 14px 14px 32px; }
   h2 { font-size: 14px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin: 22px 4px 6px; font-weight: 700; }
   .help { font-size: 15px; color: var(--muted); margin: 0 4px 10px; }
@@ -150,22 +149,49 @@
   .btn.disliked { background: var(--grey-soft); color: var(--ink); border-color: var(--grey-line); }
   .btn.small { flex: 0 0 auto; min-width: 0; padding: 10px 16px; font-size: 15px; }
   .empty { color: var(--muted); font-size: 16px; padding: 6px 4px 14px; }
-  header .who { display: flex; align-items: center; gap: 10px; }
-  .avatar { flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%; border: 2px solid rgba(255,255,255,.75); background: rgba(255,255,255,.18);
-    display: flex; align-items: center; justify-content: center; padding: 0; transition: transform .12s ease, background-color .2s; }
-  .avatar svg { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; }
-  .avatar svg circle { fill: #fff; stroke: none; }
-  .avatar.on { background: #fff; } .avatar.on svg { stroke: #7A2E1F; } .avatar.on svg circle { fill: #7A2E1F; }
-  .avatar:active { transform: scale(.92); }
+  /* menu: le tre righe in alto a destra */
+  .menu-btn { flex: 0 0 auto; width: 44px; height: 44px; border: 0; border-radius: 12px; background: rgba(255,255,255,.18); padding: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4.5px; transition: transform .12s ease, background-color .2s; }
+  .menu-btn span { display: block; width: 20px; height: 2.5px; border-radius: 2px; background: #fff; }
+  .menu-btn:active { transform: scale(.92); }
+  .menu-btn.on { background: rgba(255,255,255,.34); }
+  .menu { position: fixed; inset: 0; z-index: 30; }
+  .menu-bg { position: absolute; inset: 0; background: rgba(20,10,6,.32); animation: fade .2s ease both; }
+  .menu-box { position: absolute; right: 10px; width: min(310px, calc(100% - 20px)); background: var(--card); border: 1px solid var(--line);
+    border-radius: 18px; padding: 6px; box-shadow: 0 12px 36px rgba(30,10,5,.28); transform-origin: top right; animation: menuin .22s cubic-bezier(.2,.8,.3,1) both; }
+  @keyframes menuin { from { opacity: 0; transform: scale(.92) translateY(-6px); } to { opacity: 1; transform: none; } }
+  .menu-box button { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; border: 0; background: none; color: var(--ink);
+    padding: 11px 10px; border-radius: 12px; }
+  .menu-box button + button { border-top: 1px solid var(--line); border-radius: 0 0 12px 12px; }
+  .menu-box button:active { background: var(--accent-soft); }
+  .menu-box i { font-style: normal; font-size: 21px; width: 32px; text-align: center; flex: 0 0 auto; }
+  .menu-box span { flex: 1; min-width: 0; }
+  .menu-box b { display: block; font-size: 16.5px; }
+  .menu-box small { display: block; font-size: 13.5px; color: var(--muted); margin-top: 1px; }
+  .sw { flex: 0 0 auto; width: 44px; height: 26px; border-radius: 13px; background: var(--grey-line); position: relative; transition: background .2s; }
+  .sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff;
+    box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform .2s ease; }
+  .sw.on { background: var(--green-fill); } .sw.on::after { transform: translateX(18px); }
+  /* tirare giù per aggiornare */
+  .pull { height: 0; overflow: hidden; display: flex; align-items: flex-end; justify-content: center; font-size: 14.5px; font-weight: 600; color: var(--muted); }
+  .pull span { padding-bottom: 10px; white-space: nowrap; }
+  .pull.back { transition: height .25s ease; }
+  /* weekend diviso per giorno, col meteo */
+  .day { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--accent-soft); border: 1px solid var(--accent-line);
+    border-radius: 14px; padding: 10px 14px; margin: 20px 0 4px; }
+  .day b { font-size: 17px; color: var(--accent); }
+  .day .mt { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+  .rain { font-size: 14.5px; color: var(--muted); margin: 8px 4px 0; }
+  .chiuso { color: var(--green); font-weight: 700; }
+  /* oggi e domani sulla foto */
+  .ph .tag-day { position: absolute; left: 12px; top: 10px; background: var(--fill); color: #fff; font-size: 12.5px; font-weight: 800;
+    padding: 5px 10px; border-radius: 999px; box-shadow: 0 2px 6px rgba(0,0,0,.25); letter-spacing: .2px; }
+  .ph .tag-day.dom { background: #FFF8F0; color: #5A2418; }
   .filtro.vista { grid-template-columns: repeat(2, 1fr); margin: 0 0 14px; }
   .filtro.vista button { padding: 12px 4px 11px; }
   .filtro.vista button b { font-size: 15.5px; }
   .prefs-top { margin: 0 0 4px; }
   h2.prefs-title { font-size: 22px; text-transform: none; letter-spacing: 0; color: var(--ink); margin: 14px 4px 12px; }
-  nav { position: fixed; bottom: 0; left: 0; right: 0; display: flex; background: var(--card);
-    border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); z-index: 5; }
-  nav button { flex: 1; border: 0; background: none; padding: 16px 0 18px; font-size: 16px; color: var(--muted); font-weight: 700; }
-  nav button.on { color: var(--accent); box-shadow: inset 0 3px 0 var(--accent); }
   input, textarea { width: 100%; border: 1px solid var(--line); border-radius: 12px; padding: 14px; font: inherit; background: var(--bg); color: var(--ink); }
   textarea { min-height: 80px; resize: vertical; }
   label { display: block; font-size: 15px; color: var(--muted); margin: 12px 0 6px; }
@@ -234,13 +260,26 @@
 <header>
   <div class="row">
     <div>
-      <div class="who"><h1 id="hello">Bologna Today</h1>
-        <button class="avatar" id="tab-prefs" aria-label="Le mie scelte"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.2" r="4.2"/><path d="M3.8 20.4c.9-4.1 4.2-6.6 8.2-6.6s7.3 2.5 8.2 6.6"/></svg></button></div>
+      <h1 id="hello">Bologna Today</h1>
       <div class="sub" id="updated"></div>
     </div>
-    <button class="icon-btn" id="refresh">Aggiorna</button>
+    <button class="menu-btn" id="menu-btn" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
 </header>
+<div class="pull" id="pull"><span id="pull-t">↓ Tira giù per aggiornare</span></div>
+
+<div class="menu hidden" id="menu">
+  <div class="menu-bg" data-menu="chiudi"></div>
+  <div class="menu-box" id="menu-box">
+    <button data-menu="prefs"><i>👤</i><span><b>Le mie scelte</b><small>Gusti, città e distanza</small></span></button>
+    <button data-menu="likes"><i>👍</i><span><b>I miei Mi piace</b><small>Gli eventi che hai segnato</small></span></button>
+    <button data-menu="testo"><i>🔠</i><span><b>Testo più grande</b><small>Per leggere meglio</small></span><em class="sw" id="sw-testo"></em></button>
+    <button data-menu="aspetto"><i>🌙</i><span><b>Aspetto</b><small>Colori chiari o scuri</small></span></button>
+    <button data-menu="persona"><i>👥</i><span><b>Cambia persona</b><small>Se il telefono lo usa qualcun altro</small></span></button>
+    <button data-menu="versione"><i>⬇️</i><span><b>Cerca nuova versione</b><small>Se c'è un aggiornamento dell'app</small></span></button>
+    <button data-menu="help"><i>❓</i><span><b>Come funziona</b><small>Una breve spiegazione</small></span></button>
+  </div>
+</div>
 
 <main>
   <div class="filtro vista" id="tabs">
@@ -259,7 +298,7 @@
   </section>
 
   <section id="view-prefs" class="hidden">
-    <div class="prefs-top"><button class="btn small" id="prefs-back">← Torna agli eventi</button></div>
+    <div class="prefs-top"><button class="btn small" data-back="1">← Torna agli eventi</button></div>
     <h2 class="prefs-title">Le mie scelte</h2>
     <div class="card notice">Le modifiche si vedranno <b>al prossimo aggiornamento</b> (lunedì o giovedì sera), quando arrivano i nuovi eventi scelti per te.</div>
 
@@ -287,9 +326,11 @@
       <div class="exp">Ti avvisiamo quando arrivano gli eventi nuovi e il giorno prima degli eventi dove hai messo 👍.</div></div>
       <button class="btn small" id="notify-btn"></button></div></div>
 
-    <h2>Aspetto</h2>
+    <h2 id="aspetto">Aspetto</h2>
     <div class="card"><div class="exp">Colori chiari di giorno, scuri la sera. Con «Automatico» segue il telefono.</div>
-      <div class="seg"><button class="btn" data-tema="auto">Automatico</button><button class="btn" data-tema="chiaro">☀️ Chiaro</button><button class="btn" data-tema="scuro">🌙 Scuro</button></div></div>
+      <div class="seg"><button class="btn" data-tema="auto">Automatico</button><button class="btn" data-tema="chiaro">☀️ Chiaro</button><button class="btn" data-tema="scuro">🌙 Scuro</button></div>
+      <div class="exp" style="margin-top:14px">Grandezza del testo.</div>
+      <div class="seg"><button class="btn" data-testo="0">Normale</button><button class="btn" data-testo="1">🔠 Più grande</button></div></div>
 
     <h2>Eventi che ti sono piaciuti</h2>
     <p class="help">Quelli dove hai toccato 👍. Ne cercheremo di simili.</p>
@@ -314,6 +355,24 @@
       <div class="exp" id="send-note" style="font-size:16px"></div>
       <div class="actions"><button class="btn green" id="send">Manda le mie scelte</button></div>
     </div>
+  </section>
+
+  <section id="view-likes" class="hidden">
+    <div class="prefs-top"><button class="btn small" data-back="1">← Torna agli eventi</button></div>
+    <h2 class="prefs-title">I miei Mi piace</h2>
+    <p class="help">Gli eventi dove hai toccato 👍, in ordine di data. Il giorno prima ti arriva un avviso, se li hai accesi.</p>
+    <div id="list-likes"></div>
+  </section>
+
+  <section id="view-help" class="hidden">
+    <div class="prefs-top"><button class="btn small" data-back="1">← Torna agli eventi</button></div>
+    <h2 class="prefs-title">Come funziona</h2>
+    <div class="card"><b>🎉 Weekend e 🗓️ Prossimamente</b><p class="desc">In alto scegli se vedere gli eventi di questo sabato e domenica o quelli delle prossime settimane.</p></div>
+    <div class="card"><b>📆 Brevi e 🏛️ Lunghi</b><p class="desc">Brevi durano uno o pochi giorni. Lunghi sono mostre e feste aperte per settimane: ci vai quando vuoi.</p></div>
+    <div class="card"><b>I pulsanti sotto ogni evento</b><p class="desc">🌐 apre il sito · 📅 lo mette nell'agenda · 👍 e 👎 ci insegnano i tuoi gusti · 📤 lo manda a qualcuno.</p></div>
+    <div class="card"><b>Quando arrivano gli eventi</b><p class="desc">Ogni <b>lunedì e giovedì sera</b> Claude cerca gli eventi nuovi per te. L'app si aggiorna da sola quando la apri. Puoi anche tirare giù la pagina col dito.</p></div>
+    <div class="card"><b>Il meteo</b><p class="desc">Accanto a sabato e domenica vedi che tempo farà. Se può piovere, gli eventi al chiuso vengono messi per primi.</p></div>
+    <div class="card"><b>☰ Il menu</b><p class="desc">Le tre righe in alto a destra: lì trovi le tue scelte, i tuoi Mi piace, il testo più grande e l'aspetto.</p></div>
   </section>
 </main>
 
@@ -353,11 +412,18 @@
   // ---------- date ----------
   function iso(d) { var m = d.getMonth() + 1, g = d.getDate();
     return d.getFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (g < 10 ? "0" : "") + g; }
-  var today = new Date(); today.setHours(0, 0, 0, 0);
-  var TODAY = iso(today), dow = today.getDay();
-  var sat = new Date(today); sat.setDate(today.getDate() + (dow === 0 ? -1 : 6 - dow));
-  var sun = new Date(sat); sun.setDate(sat.getDate() + 1);
-  var SAT = iso(sat), SUN = iso(sun);
+  var TODAY, TOMORROW, SAT, SUN;
+  function setDates() {   // ricalcolate anche quando si torna nell'app il giorno dopo
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var dow = today.getDay(), tom = new Date(today); tom.setDate(today.getDate() + 1);
+    var sat = new Date(today); sat.setDate(today.getDate() + (dow === 0 ? -1 : 6 - dow));
+    var sun = new Date(sat); sun.setDate(sat.getDate() + 1);
+    TODAY = iso(today); TOMORROW = iso(tom); SAT = iso(sat); SUN = iso(sun);
+  }
+  setDates();
+  var GIORNI = ["Domenica", "Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato"];
+  var MESI_L = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
+  function giornoLungo(d) { var x = new Date(d + "T12:00:00"); return GIORNI[x.getDay()] + " " + x.getDate() + " " + MESI_L[x.getMonth()]; }
   function fmtDate(s) { var p = s.split("-"); return p[2] + "/" + p[1] + "/" + p[0]; }
   function endOf(e) { return e.fine || e.inizio; }
   function isPast(e) { return e.inizio && endOf(e) < TODAY; }
@@ -396,13 +462,60 @@
   function loadEvents(force) {
     var id = profile.id;
     events = store.get("ev_" + id, null) || (FALLBACK && FALLBACK.eventi && FALLBACK.eventi[id]) || null;
-    renderAll();
-    if (!HAS_REPO) return;
-    fetchJson("eventi/" + id + ".json").then(function (j) {
+    renderAll(); caricaMeteo(force);
+    if (!HAS_REPO) return Promise.resolve();
+    return fetchJson("eventi/" + id + ".json").then(function (j) {
       if (!profile || profile.id !== id) return;
-      events = j; store.set("ev_" + id, j); renderAll(); if (force) toast("Eventi aggiornati");
+      events = j; store.set("ev_" + id, j); store.set("agg_" + id, Date.now()); renderAll(); if (force) toast("Eventi aggiornati");
     }).catch(function () { if (force) toast("Niente internet: ti mostro gli ultimi eventi salvati"); });
   }
+  // si aggiorna da solo all'apertura, quando si torna nell'app e quando si tira giù la pagina
+  var ultimoGiro = 0;
+  function aggiorna(manuale) {
+    ultimoGiro = Date.now(); checkVersion(false);
+    return loadConfig().then(function () { if (!profile || !st || !st.onboarded) return; profile = profileById(profile.id) || profile; return loadEvents(manuale); });
+  }
+  window.alRitorno = function () {
+    var prima = TODAY; setDates();
+    if (!profile || !st || !st.onboarded) return;
+    if (Date.now() - ultimoGiro > 60000) aggiorna(false); else if (prima !== TODAY) renderAll();
+  };
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) window.alRitorno(); });
+
+  // ---------- meteo (Open-Meteo, gratuito e senza registrazione) ----------
+  var meteo = null;
+  function caricaMeteo(forza) {
+    if (!st || !profile) return;
+    var lat = st.lat != null ? st.lat : profile.lat, lon = st.lon != null ? st.lon : profile.lon;
+    if (lat == null || lon == null) return;
+    lat = Math.round(lat * 100) / 100; lon = Math.round(lon * 100) / 100;
+    var m = store.get("meteo", null);
+    if (m && m.lat === lat && m.lon === lon) { meteo = m; if (!forza && Date.now() - m.t < 3 * 3600e3) return; } else meteo = null;
+    fetch("https://api.open-meteo.com/v1/forecast?latitude=" + lat + "&longitude=" + lon +
+      "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FRome&forecast_days=8")
+      .then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+        if (!j || !j.daily || !j.daily.time) return;
+        var g = {}, d = j.daily;
+        d.time.forEach(function (t, i) { g[t] = { c: d.weather_code[i], max: Math.round(d.temperature_2m_max[i]), min: Math.round(d.temperature_2m_min[i]), p: d.precipitation_probability_max[i] || 0 }; });
+        meteo = { lat: lat, lon: lon, t: Date.now(), giorni: g }; store.set("meteo", meteo);
+        if (profile) renderEvents();
+      }).catch(function () {});
+  }
+  function tempo(c) {
+    if (c === 0) return ["☀️", "Sereno"]; if (c <= 2) return ["🌤️", "Poco nuvoloso"]; if (c === 3) return ["☁️", "Nuvoloso"];
+    if (c === 45 || c === 48) return ["🌫️", "Nebbia"]; if (c >= 51 && c <= 57) return ["🌦️", "Pioggerella"];
+    if ((c >= 61 && c <= 67) || (c >= 80 && c <= 82)) return ["🌧️", "Pioggia"]; if ((c >= 71 && c <= 77) || c === 85 || c === 86) return ["❄️", "Neve"];
+    if (c >= 95) return ["⛈️", "Temporale"]; return ["🌤️", ""];
+  }
+  function gradi(n) { return (n < 0 ? "−" + (-n) : n) + "°"; }
+  function meteoDi(d) { return meteo && meteo.giorni && d >= TODAY ? meteo.giorni[d] : null; }
+  function piove(d) { var m = meteoDi(d); return !!m && (m.p >= 60 || (m.c >= 51 && m.c !== 45 && m.c !== 48 && m.p >= 40)); }
+  function meteoUno(d) { var m = meteoDi(d); if (!m) return ""; var t = tempo(m.c); return t[0] + " " + (t[1] ? t[1] + " · " : "") + gradi(m.min) + " / " + gradi(m.max); }
+  function meteoDue() { var a = meteoDi(SAT), b = meteoDi(SUN);
+    return [a && "Sab " + tempo(a.c)[0] + " " + gradi(a.max), b && "Dom " + tempo(b.c)[0] + " " + gradi(b.max)].filter(Boolean).join(" · "); }
+  // al chiuso: lo scrive la ricerca (al_chiuso); se manca lo indoviniamo dal tipo di evento
+  function alChiuso(e) { return e.al_chiuso != null ? !!e.al_chiuso : /^(arte|spettacoli|laboratori|fiere|musica)$/.test(e.categoria); }
+  var chiusoOra = false;
 
   // ---------- distanza ----------
   function distKm(e) {
@@ -435,6 +548,7 @@
   function meta(e, badge) {
     var m = macroOf(e.categoria), k = distKm(e);
     var txt = k != null ? (k < 3 ? "📍 vicino a te" : "📍 a " + k + " km") : "", sub = subName(e.sottocategoria) || e.tipo || "";
+    if (chiusoOra && alChiuso(e)) badge = (badge || "") + '<span class="chiuso">☂️ al chiuso</span>';
     if (!txt && !badge && !sub) return "";
     return '<div class="meta-top' + (txt || badge ? "" : " solo") + '">' + txt + (sub ? '<span class="msub">' + (txt ? "· " : "") + esc(sub) + "</span>" : "") + (badge || "") + "</div>";
   }
@@ -462,7 +576,9 @@
       (ok ? '<img class="foto' + (BTok[e.immagine] ? " ok" : "") + '" loading="lazy" alt="" data-k="' + esc(e.immagine) + '" src="' + esc(src) +
         '" onload="fotoOk(this)" onerror="BTko[this.dataset.k]=1;this.remove()">' : "") +
       '<span class="tag-cat">' + esc(subName(e.sottocategoria) || e.tipo || "") + "</span>" +
-      (lungo(e) ? '<span class="tag-long">🏛️ ' + esc(fino(e)) + "</span>" : "") + "</div>";
+      (lungo(e) ? '<span class="tag-long">🏛️ ' + esc(fino(e)) + "</span>" :
+        e.inizio && e.inizio <= TODAY && endOf(e) >= TODAY ? '<span class="tag-day">Oggi!</span>' :
+        e.inizio === TOMORROW ? '<span class="tag-day dom">Domani</span>' : "") + "</div>";
   }
   function card(e) {
     var liked = isLiked(e);
@@ -491,8 +607,12 @@
   function renderAll() {
     if (!profile) return;
     $("hello").textContent = "Ciao " + profile.nome + "!";
-    $("updated").textContent = st.citta + " · entro " + st.km + " km" + (events && events.aggiornato ? " · eventi del " + fmtDate(events.aggiornato) : "");
-    renderEvents(); renderPrefs(); syncAvvisi();
+    var agg = store.get("agg_" + profile.id, null), at = "";
+    if (agg) { var dt = new Date(agg), hh = dt.getHours(), mm = dt.getMinutes();
+      at = iso(dt) === TODAY ? " · aggiornato alle " + hh + ":" + (mm < 10 ? "0" : "") + mm : " · aggiornato il " + fmtDate(iso(dt)).slice(0, 5); }
+    else if (events && events.aggiornato) at = " · eventi del " + fmtDate(events.aggiornato).slice(0, 5);
+    $("updated").textContent = st.citta + " · " + st.km + " km" + at;
+    renderEvents(); renderPrefs(); renderLikes(); syncAvvisi();
     if (events && events.aggiornato && window.AndroidBridge && AndroidBridge.seen) AndroidBridge.seen(events.aggiornato);
   }
   var HAS_AVVISI = !!(window.AndroidBridge && window.AndroidBridge.setAvvisi);
@@ -528,7 +648,7 @@
   }
   var animNext = true, popId = null, current = "events", filtro = store.get("filtro", "tutti");
   function animateIn(root) {
-    var els = root.querySelectorAll("#update > *, #notice > *, #explore > *, #list > *, #list-next > *, #view-prefs > *");
+    var els = root.querySelectorAll("#update > *, #notice > *, #explore > *, #list > *, #list-next > *, #view-prefs > *, #view-likes > *, #list-likes > *, #view-help > *");
     for (var i = 0; i < els.length; i++) { els[i].classList.remove("rise"); }
     void root.offsetWidth;
     var n = 0;
@@ -540,7 +660,7 @@
   function renderEvents() {
     $("notice").innerHTML = st.pending
       ? '<div class="card notice">Hai fatto nuove scelte. Arriveranno <b>lunedì o giovedì sera</b>, con i nuovi eventi.' +
-        (HAS_TOKEN ? "" : ' Ricordati di <b>mandare le tue scelte</b>: tocca l’omino accanto al tuo nome.') + "</div>" : "";
+        (HAS_TOKEN ? "" : ' Ricordati di <b>mandare le tue scelte</b>: tocca ☰ in alto a destra, poi <b>Le mie scelte</b>.') + "</div>" : "";
     var all = visible(), picks = explorePicks(all), ids = picks.map(function (e) { return e.id; });
     $("explore").innerHTML = picks.length ? "<h2>Ti potrebbe piacere?</h2>" +
       '<p class="help">Due eventi diversi dal solito. Rispondi Sì o No: così impariamo cosa ti piace.</p>' + picks.map(exploreCard).join("") : "";
@@ -562,11 +682,24 @@
     var html = "", next = "";
     if (!events) html = next = '<div class="card">Sto scaricando gli eventi… La prima volta serve internet.</div>';
     else if (!all.length) html = '<div class="card"><h3>I tuoi eventi stanno arrivando</h3><p class="desc">Ogni <b>lunedì e giovedì sera</b> Claude cerca gli eventi vicino a te in base a quello che ti piace. ' +
-      'Nel frattempo puoi scegliere i tuoi gusti: tocca l’omino accanto al tuo nome.</p></div>'; if (events && !all.length) next = html;
+      'Nel frattempo puoi scegliere i tuoi gusti: tocca ☰ in alto a destra, poi <b>Le mie scelte</b>.</p></div>'; if (events && !all.length) next = html;
     else {
       var W1 = filtra(wk);
       html += "<h2>Questo weekend · " + fmtDate(SAT).slice(0, 5) + "–" + fmtDate(SUN).slice(0, 5) + "</h2>" + W1.bar;
-      html += W1.list.length ? byCity(W1.list) : '<div class="empty">Niente in programma per questo weekend.</div>';
+      if (!W1.list.length) html += '<div class="empty">Niente in programma per questo weekend.</div>';
+      else {
+        var sab = W1.list.filter(function (e) { return endOf(e) < SUN; }), dom = W1.list.filter(function (e) { return e.inizio >= SUN; });
+        var due = W1.list.filter(function (e) { return endOf(e) >= SUN && e.inizio < SUN; });
+        [[sab, giornoLungo(SAT), meteoUno(SAT), piove(SAT)], [dom, giornoLungo(SUN), meteoUno(SUN), piove(SUN)],
+         [due, SAT < TODAY ? "Oggi, domenica" : "Sabato e domenica", SAT < TODAY ? meteoUno(SUN) : meteoDue(), piove(SUN) || (SAT >= TODAY && piove(SAT))]].forEach(function (p) {
+          if (!p[0].length) return;
+          var l = p[0], nc = l.filter(alChiuso).length;
+          if (p[3]) l = l.filter(alChiuso).concat(l.filter(function (e) { return !alChiuso(e); }));
+          html += '<div class="day"><b>' + esc(p[1]) + '</b><span class="mt">' + esc(p[2]) + "</span></div>" +
+            (p[3] ? '<p class="rain">' + (nc ? "Può piovere: prima gli eventi al chiuso." : "Può piovere: porta l’ombrello ☂️") + "</p>" : "");
+          chiusoOra = p[3]; html += byCity(l); chiusoOra = false;
+        });
+      }
       html += '<div class="card notice">Altri <b>' + (later.length + tba.length) + ' eventi</b> nelle prossime settimane: tocca <b>Prossimamente</b> in alto.</div>';
       var N1 = filtra(later);
       next = '<p class="help" style="margin-top:4px">Gli eventi delle prossime settimane e mesi, divisi per città (la più vicina prima) e in ordine di data.</p>' + N1.bar;
@@ -581,6 +714,13 @@
     if (popId) { var pb = document.querySelector('[data-like="' + popId + '"]'); if (pb) pb.classList.add("pop"); popId = null; }
   }
 
+  function renderLikes() {
+    var ids = st.likes.map(function (l) { return l.id; });
+    var list = ((events && events.eventi) || []).filter(function (e) { return ids.indexOf(e.id) >= 0 && !isPast(e); }).sort(function (a, b) {
+      var sa = !a.inizio ? "9" : a.inizio < TODAY ? TODAY : a.inizio, sb = !b.inizio ? "9" : b.inizio < TODAY ? TODAY : b.inizio; return sa < sb ? -1 : sa > sb ? 1 : 0; });
+    $("list-likes").innerHTML = list.length ? list.map(card).join("")
+      : '<div class="card"><p class="desc" style="margin:0">Ancora nessuno. Tocca <b>👍 Mi piace</b> su un evento e lo ritrovi qui.</p></div>';
+  }
   function renderPrefs() {
     $("s-name").textContent = profile.nome;
     $("s-city").textContent = st.citta;
@@ -842,9 +982,13 @@
     setTimeout(then, 280);
   }
   document.addEventListener("click", function (ev) {
+    if (ev.target.closest(".menu-bg")) { chiudiMenu(); return; }
     var t = ev.target.closest("button"); if (!t) return;
     var d = t.dataset;
-    if (d.open) openUrl(d.open);
+    if (d.menu) azioneMenu(d.menu);
+    else if (d.back) show("events");
+    else if (d.testo) { store.set("testo", d.testo === "1"); applyTesto(); }
+    else if (d.open) openUrl(d.open);
     else if (d.like) { if (!isLiked(eventById(d.like) || {})) popId = d.like; toggleLike(d.like); }
     else if (d.dislike) slideOut(t, function () { dislike(d.dislike); });
     else if (d.cal) addCal(d.cal);
@@ -880,7 +1024,6 @@
 
   $("wiz-next").onclick = wizNext;
   $("wiz-back").onclick = wizBack;
-  $("refresh").onclick = function () { checkVersion(); loadConfig().then(function () { if (profile) { profile = profileById(profile.id) || profile; loadEvents(true); } }); };
   $("send").onclick = function () { sendChoices(false); };
   $("notify-btn").onclick = function () {
     if (!HAS_AVVISI) { toast("Gli avvisi funzionano solo sul telefono"); return; }
@@ -892,29 +1035,74 @@
     $("f-name").value = $("f-link").value = ""; renderAll(); toast("Salvato!"); autoSend();
   };
   function show(view) {
-    var changed = current !== view; current = view;
-    ["events", "next", "prefs"].forEach(function (v) {
-      $("view-" + v).classList.toggle("hidden", view !== v); $("tab-" + v).classList.toggle("on", view === v); });
-    $("tabs").classList.toggle("hidden", view === "prefs");
+    var changed = current !== view; current = view; chiudiMenu();
+    ["events", "next", "prefs", "likes", "help"].forEach(function (v) {
+      $("view-" + v).classList.toggle("hidden", view !== v); var b = $("tab-" + v); if (b) b.classList.toggle("on", view === v); });
+    $("tabs").classList.toggle("hidden", view !== "events" && view !== "next");
     window.scrollTo(0, 0);
     if (changed) animateIn($("view-" + view));
   }
   $("tab-events").onclick = function () { show("events"); };
-  $("tab-prefs").onclick = function () { show(current === "prefs" ? "events" : "prefs"); };
-  $("prefs-back").onclick = function () { show("events"); };
+
+  // ---------- menu ----------
+  function apriMenu() {
+    $("menu-box").style.top = (document.querySelector("header").getBoundingClientRect().bottom + 6) + "px";
+    $("sw-testo").classList.toggle("on", !!store.get("testo", false));
+    $("menu").classList.remove("hidden"); $("menu-btn").classList.add("on");
+  }
+  function chiudiMenu() { $("menu").classList.add("hidden"); $("menu-btn").classList.remove("on"); }
+  $("menu-btn").onclick = function () { if ($("menu").classList.contains("hidden")) apriMenu(); else chiudiMenu(); };
+  function azioneMenu(a) {
+    if (a === "testo") { store.set("testo", !store.get("testo", false)); applyTesto(); toast(store.get("testo", false) ? "Testo più grande" : "Testo normale"); return; }
+    chiudiMenu();
+    if (a === "prefs" || a === "likes" || a === "help") show(a);
+    else if (a === "aspetto") { show("prefs"); var y = $("aspetto").getBoundingClientRect().top + window.scrollY - document.querySelector("header").offsetHeight - 8; window.scrollTo(0, y); }
+    else if (a === "persona") openWizard("edit", "who");
+    else if (a === "versione") checkVersion(true);
+  }
+  // testo più grande: sul telefono ingrandisce le scritte (setTextZoom), nel browser tutta la pagina
+  function applyTesto() {
+    var big = !!store.get("testo", false);
+    if (window.AndroidBridge && AndroidBridge.testo) AndroidBridge.testo(big ? 118 : 100); else document.body.style.zoom = big ? "1.15" : "";
+    $("sw-testo").classList.toggle("on", big);
+    [].forEach.call(document.querySelectorAll("[data-testo]"), function (b) { b.classList.toggle("on", (b.dataset.testo === "1") === big); });
+  }
+  applyTesto();
+
+  // ---------- tirare giù per aggiornare ----------
+  (function () {
+    var y0 = null, dy = 0, busy = false, pull = $("pull"), txt = $("pull-t");
+    function ok() { return !busy && window.scrollY <= 0 && (current === "events" || current === "next") && !$("splash") &&
+      $("wizard").classList.contains("hidden") && $("menu").classList.contains("hidden") && profile && st && st.onboarded; }
+    document.addEventListener("touchstart", function (e) { y0 = ok() ? e.touches[0].clientY : null; dy = 0; }, { passive: true });
+    document.addEventListener("touchmove", function (e) {
+      if (y0 == null) return; dy = e.touches[0].clientY - y0;
+      pull.classList.remove("back");
+      if (dy <= 0 || window.scrollY > 0) { pull.style.height = "0px"; return; }
+      pull.style.height = Math.min(dy * 0.45, 64) + "px";
+      txt.textContent = dy > 130 ? "↻ Lascia per aggiornare" : "↓ Tira giù per aggiornare";
+    }, { passive: true });
+    document.addEventListener("touchend", function () {
+      if (y0 == null) return; y0 = null; pull.classList.add("back");
+      function fine() { busy = false; pull.style.height = "0px"; }
+      if (dy > 130) { busy = true; pull.style.height = "44px"; txt.textContent = "Aggiorno…"; aggiorna(true).then(fine, fine); }
+      else pull.style.height = "0px";
+    }, { passive: true });
+  })();
   $("tab-next").onclick = function () { show("next"); };
 
   // ---------- nuova versione dell'app ----------
   var APK = "https://github.com/" + REPO + "/releases/download/latest/BolognaToday.apk";
-  function checkVersion() {
-    if (!HAS_REPO || !window.AndroidBridge || !AndroidBridge.appVersion) return;
+  function checkVersion(chiesto) {
+    if (!HAS_REPO || !window.AndroidBridge || !AndroidBridge.appVersion) { if (chiesto) toast("Si controlla solo sul telefono"); return; }
     var mine = AndroidBridge.appVersion();
     fetchJson("versione.json").then(function (v) {
-      if (!v || !(v.versionCode > mine)) { $("update").innerHTML = ""; return; }
+      if (!v || !(v.versionCode > mine)) { $("update").innerHTML = ""; if (chiesto) toast("Hai già l'ultima versione dell'app"); return; }
+      if (chiesto) { show("events"); window.scrollTo(0, 0); }
       $("update").innerHTML = '<div class="card update"><b>È uscita una nuova versione dell\'app</b>' +
         '<p class="desc">' + esc(v.novita || "") + '</p><p class="desc">Tocca il pulsante: si scarica il file. Poi aprilo e premi <b>Installa</b> (o <b>Aggiorna</b>). Le tue scelte restano.</p>' +
         '<div class="actions"><button class="btn" data-open="' + APK + '">Scarica la nuova versione</button></div></div>';
-    }).catch(function () {});
+    }).catch(function () { if (chiesto) toast("Niente internet: riprova più tardi"); });
   }
 
   // ---------- aspetto: chiaro o scuro ----------
@@ -948,10 +1136,10 @@
   // ---------- avvio ----------
   function start() {
     var id = store.get("profile", null), p = id && profileById(id);
-    if (p) { applyWho(id); if (st.onboarded) { loadEvents(false); autoSend(); return; } }
+    if (p) { applyWho(id); if (st.onboarded) { ultimoGiro = Date.now(); loadEvents(false); autoSend(); return; } }
     openWizard("start");
   }
-  checkVersion();
+  checkVersion(false);
   if (cfg) { start(); loadConfig().then(function () { if (profile) profile = profileById(profile.id) || profile;
     if (!$("wizard").classList.contains("hidden")) renderStep(); else renderAll(); }); }
   else loadConfig().then(start);

@@ -109,7 +109,20 @@ public class MainActivity extends Activity {
         if (webView != null) webView.evaluateJavascript("window.temaTelefono && temaTelefono(" + scuro() + ")", null);
     }
 
+    /** Quando si torna nell'app (anche dopo ore in sottofondo) la pagina scarica gli eventi nuovi. */
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (webView != null) webView.evaluateJavascript("window.alRitorno && alRitorno()", null);
+    }
+
     private class Bridge {
+        /** Grandezza del testo: 100 normale, di più per leggere meglio. */
+        @JavascriptInterface
+        public void testo(int percento) {
+            runOnUiThread(() -> webView.getSettings().setTextZoom(percento));
+        }
+
         /** Il telefono è in modalità scura? */
         @JavascriptInterface
         public boolean isDark() {

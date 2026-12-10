@@ -64,7 +64,9 @@ Obiettivi minimi, da rispettare prima di pubblicare:
 
 4. Riscrivi ogni `data/eventi/<id>.json` (`aggiornato`, `profilo`, `eventi`). Campi di ogni evento:
    `id, titolo, categoria (id tema), sottocategoria (id), tipo, inizio, fine, quando, orario, prezzo, gratis,
-   luogo, zona, lat, lon, descrizione, link, da_verificare, esplora, perche`.
+   luogo, zona, lat, lon, descrizione, link, da_verificare, esplora, perche, al_chiuso`.
+   - `al_chiuso`: `true` se l'evento è al coperto (museo, teatro, padiglione di fiera, chiesa), `false` se è all'aperto
+     (piazza, strada, parco); se piove nel weekend l'app mostra prima gli eventi al chiuso;
    - `quando`: i giorni in parole semplici ("Sabato 12 e domenica 13 dicembre"), **senza** l'orario;
    - `orario`: es. "9-18", "ore 21", "sabato 10-19, domenica 10-18"; `null` se non si trova;
    - `prezzo`: es. "Intero 12 €, ridotto 8 €", "Da 25 €"; `gratis: true` se l'ingresso è libero; `null` se non si trova;

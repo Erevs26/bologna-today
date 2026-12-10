@@ -19,7 +19,7 @@ nuove (`esplora: true` con `perche`).
 ## Com'è fatto il progetto
 - `android/`: app Android in Java senza dipendenze esterne. È una WebView che mostra
   `android/app/src/main/assets/index.html`: benvenuto a passi (chi sei → città → distanza → cosa ti piace →
-  riepilogo), eventi con "Ti potrebbe piacere?", "Le mie scelte" (icona del profilo accanto al nome). Le scelte restano sul telefono e vengono
+  riepilogo), eventi con "Ti potrebbe piacere?", menu ☰ in alto a destra (Le mie scelte, I miei Mi piace, testo più grande, aspetto, cambia persona, nuova versione, come funziona). Le scelte restano sul telefono e vengono
   mandate a Claude; i cambiamenti si vedono dal giovedì sera successivo.
 - `data/`: profili, categorie, un file di eventi per persona. L'app li scarica da raw.githubusercontent.com,
   quindi **il repository deve restare pubblico**. Formato nel README.
@@ -48,6 +48,10 @@ scritto dalla ricerca), mostrate intere su sfondo sfocato; pulsanti «Tutti / Po
 pulsanti dell'evento staccati.
 Versione 10 (10 dicembre 2026): pulsanti «Brevi / Lunghi»; Weekend e Prossimamente come pulsanti in alto (niente barra in
 basso); «Le mie scelte» si apre dall'icona del profilo accanto al nome.
+Versione 11 (10 dicembre 2026): menu ☰ al posto dell'icona del profilo; si aggiorna da sola all'apertura e quando si torna
+nell'app (`alRitorno`, `onResume`) o tirando giù la pagina; meteo del weekend (Open-Meteo, senza chiave); weekend diviso in
+sabato / domenica / tutti e due; se piove prima gli eventi al chiuso (campo `al_chiuso`, altrimenti indovinato dal tema);
+«Oggi!» e «Domani» sulle foto; testo più grande (`setTextZoom`); vista «I miei Mi piace»; «Come funziona».
 Versione 5 (9 dicembre 2026): orario e prezzo (campi `orario`, `prezzo`, `gratis`), «Manda a qualcuno», scheda
 «Prossimamente» separata, avviso di nuova versione (`data/versione.json`: alzarlo insieme a versionCode).
 L'attività cloud può pubblicare solo se la Claude GitHub App è installata sul repository.
