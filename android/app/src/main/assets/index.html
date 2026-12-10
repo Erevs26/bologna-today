@@ -176,11 +176,7 @@
   .pull { height: 0; overflow: hidden; display: flex; align-items: flex-end; justify-content: center; font-size: 14.5px; font-weight: 600; color: var(--muted); }
   .pull span { padding-bottom: 10px; white-space: nowrap; }
   .pull.back { transition: height .25s ease; }
-  /* weekend diviso per giorno, col meteo */
-  .day { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--accent-soft); border: 1px solid var(--accent-line);
-    border-radius: 14px; padding: 10px 14px; margin: 20px 0 4px; }
-  .day b { font-size: 17px; color: var(--accent); }
-  .day .mt { font-size: 14px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+  /* pioggia nel weekend */
   .rain { font-size: 14.5px; color: var(--muted); margin: 8px 4px 0; }
   .chiuso { color: var(--green); font-weight: 700; }
   /* oggi e domani sulla foto */
@@ -371,7 +367,7 @@
     <div class="card"><b>📆 Brevi e 🏛️ Lunghi</b><p class="desc">Brevi durano uno o pochi giorni. Lunghi sono mostre e feste aperte per settimane: ci vai quando vuoi.</p></div>
     <div class="card"><b>I pulsanti sotto ogni evento</b><p class="desc">🌐 apre il sito · 📅 lo mette nell'agenda · 👍 e 👎 ci insegnano i tuoi gusti · 📤 lo manda a qualcuno.</p></div>
     <div class="card"><b>Quando arrivano gli eventi</b><p class="desc">Ogni <b>lunedì e giovedì sera</b> Claude cerca gli eventi nuovi per te. L'app si aggiorna da sola quando la apri. Puoi anche tirare giù la pagina col dito.</p></div>
-    <div class="card"><b>Il meteo</b><p class="desc">Accanto a sabato e domenica vedi che tempo farà. Se può piovere, gli eventi al chiuso vengono messi per primi.</p></div>
+    <div class="card"><b>Il meteo</b><p class="desc">Sul pulsante Weekend vedi che tempo farà, in media tra sabato e domenica. Se può piovere, gli eventi al chiuso vengono messi per primi.</p></div>
     <div class="card"><b>☰ Il menu</b><p class="desc">Le tre righe in alto a destra: lì trovi le tue scelte, i tuoi Mi piace, il testo più grande e l'aspetto.</p></div>
   </section>
 </main>
@@ -421,9 +417,6 @@
     TODAY = iso(today); TOMORROW = iso(tom); SAT = iso(sat); SUN = iso(sun);
   }
   setDates();
-  var GIORNI = ["Domenica", "Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato"];
-  var MESI_L = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
-  function giornoLungo(d) { var x = new Date(d + "T12:00:00"); return GIORNI[x.getDay()] + " " + x.getDate() + " " + MESI_L[x.getMonth()]; }
   function fmtDate(s) { var p = s.split("-"); return p[2] + "/" + p[1] + "/" + p[0]; }
   function endOf(e) { return e.fine || e.inizio; }
   function isPast(e) { return e.inizio && endOf(e) < TODAY; }
@@ -510,9 +503,13 @@
   function gradi(n) { return (n < 0 ? "−" + (-n) : n) + "°"; }
   function meteoDi(d) { return meteo && meteo.giorni && d >= TODAY ? meteo.giorni[d] : null; }
   function piove(d) { var m = meteoDi(d); return !!m && (m.p >= 60 || (m.c >= 51 && m.c !== 45 && m.c !== 48 && m.p >= 40)); }
-  function meteoUno(d) { var m = meteoDi(d); if (!m) return ""; var t = tempo(m.c); return t[0] + " " + (t[1] ? t[1] + " · " : "") + gradi(m.min) + " / " + gradi(m.max); }
-  function meteoDue() { var a = meteoDi(SAT), b = meteoDi(SUN);
-    return [a && "Sab " + tempo(a.c)[0] + " " + gradi(a.max), b && "Dom " + tempo(b.c)[0] + " " + gradi(b.max)].filter(Boolean).join(" · "); }
+  // meteo del weekend: media delle massime di sabato e domenica; come cielo, il peggiore dei due
+  function meteoWeekend() {
+    var g = [meteoDi(SAT), meteoDi(SUN)].filter(Boolean); if (!g.length) return "";
+    var c = g.reduce(function (x, m) { return Math.max(x, m.c === 45 || m.c === 48 ? 3 : m.c); }, 0);
+    var t = Math.round(g.reduce(function (x, m) { return x + m.max; }, 0) / g.length);
+    return " · " + tempo(c)[0] + " " + gradi(t);
+  }
   // al chiuso: lo scrive la ricerca (al_chiuso); se manca lo indoviniamo dal tipo di evento
   function alChiuso(e) { return e.al_chiuso != null ? !!e.al_chiuso : /^(arte|spettacoli|laboratori|fiere|musica)$/.test(e.categoria); }
   var chiusoOra = false;
@@ -687,18 +684,11 @@
       var W1 = filtra(wk);
       html += "<h2>Questo weekend · " + fmtDate(SAT).slice(0, 5) + "–" + fmtDate(SUN).slice(0, 5) + "</h2>" + W1.bar;
       if (!W1.list.length) html += '<div class="empty">Niente in programma per questo weekend.</div>';
-      else {
-        var sab = W1.list.filter(function (e) { return endOf(e) < SUN; }), dom = W1.list.filter(function (e) { return e.inizio >= SUN; });
-        var due = W1.list.filter(function (e) { return endOf(e) >= SUN && e.inizio < SUN; });
-        [[sab, giornoLungo(SAT), meteoUno(SAT), piove(SAT)], [dom, giornoLungo(SUN), meteoUno(SUN), piove(SUN)],
-         [due, SAT < TODAY ? "Oggi, domenica" : "Sabato e domenica", SAT < TODAY ? meteoUno(SUN) : meteoDue(), piove(SUN) || (SAT >= TODAY && piove(SAT))]].forEach(function (p) {
-          if (!p[0].length) return;
-          var l = p[0], nc = l.filter(alChiuso).length;
-          if (p[3]) l = l.filter(alChiuso).concat(l.filter(function (e) { return !alChiuso(e); }));
-          html += '<div class="day"><b>' + esc(p[1]) + '</b><span class="mt">' + esc(p[2]) + "</span></div>" +
-            (p[3] ? '<p class="rain">' + (nc ? "Può piovere: prima gli eventi al chiuso." : "Può piovere: porta l’ombrello ☂️") + "</p>" : "");
-          chiusoOra = p[3]; html += byCity(l); chiusoOra = false;
-        });
+      else {   // se può piovere, in ogni città prima gli eventi al chiuso
+        var pioggia = piove(SUN) || (SAT >= TODAY && piove(SAT)), l = W1.list;
+        if (pioggia) { l = l.filter(alChiuso).concat(l.filter(function (e) { return !alChiuso(e); }));
+          html += '<p class="rain">' + (l.some(alChiuso) ? "🌧️ Può piovere: in ogni città prima gli eventi al chiuso." : "🌧️ Può piovere: porta l’ombrello.") + "</p>"; }
+        chiusoOra = pioggia; html += byCity(l); chiusoOra = false;
       }
       html += '<div class="card notice">Altri <b>' + (later.length + tba.length) + ' eventi</b> nelle prossime settimane: tocca <b>Prossimamente</b> in alto.</div>';
       var N1 = filtra(later);
@@ -708,7 +698,7 @@
       html += '<p class="help" style="margin-top:16px">🌐 apre il sito dell\'evento · 📅 lo mette nell\'agenda del telefono · 👍 e 👎 ci insegnano i tuoi gusti · 📤 lo manda a qualcuno su WhatsApp.</p>';
     }
     $("list").innerHTML = beenCards() + html; $("list-next").innerHTML = next;
-    $("tab-events-n").textContent = fmtDate(SAT).slice(0, 5) + " – " + fmtDate(SUN).slice(0, 5);
+    $("tab-events-n").textContent = fmtDate(SAT).slice(0, 5) + " – " + fmtDate(SUN).slice(0, 5) + meteoWeekend();
     var nn = events ? later.length + tba.length : 0; $("tab-next-n").textContent = nn + (nn === 1 ? " evento" : " eventi");
     if (animNext) { animNext = false; animateIn($("view-" + current)); }
     if (popId) { var pb = document.querySelector('[data-like="' + popId + '"]'); if (pb) pb.classList.add("pop"); popId = null; }

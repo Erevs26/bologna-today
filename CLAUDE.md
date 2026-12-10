@@ -49,9 +49,10 @@ pulsanti dell'evento staccati.
 Versione 10 (10 dicembre 2026): pulsanti «Brevi / Lunghi»; Weekend e Prossimamente come pulsanti in alto (niente barra in
 basso); «Le mie scelte» si apre dall'icona del profilo accanto al nome.
 Versione 11 (10 dicembre 2026): menu ☰ al posto dell'icona del profilo; si aggiorna da sola all'apertura e quando si torna
-nell'app (`alRitorno`, `onResume`) o tirando giù la pagina; meteo del weekend (Open-Meteo, senza chiave); weekend diviso in
-sabato / domenica / tutti e due; se piove prima gli eventi al chiuso (campo `al_chiuso`, altrimenti indovinato dal tema);
+nell'app (`alRitorno`, `onResume`) o tirando giù la pagina; meteo del weekend (Open-Meteo, senza chiave); se piove prima gli eventi al chiuso (campo `al_chiuso`, altrimenti indovinato dal tema);
 «Oggi!» e «Domani» sulle foto; testo più grande (`setTextZoom`); vista «I miei Mi piace»; «Come funziona».
+Versione 12 (10 dicembre 2026): tolta la divisione per giorni (all'utente non piaceva), resta quella per città; il meteo è
+sul pulsante Weekend (media delle massime di sabato e domenica, cielo del giorno peggiore).
 Versione 5 (9 dicembre 2026): orario e prezzo (campi `orario`, `prezzo`, `gratis`), «Manda a qualcuno», scheda
 «Prossimamente» separata, avviso di nuova versione (`data/versione.json`: alzarlo insieme a versionCode).
 L'attività cloud può pubblicare solo se la Claude GitHub App è installata sul repository.
