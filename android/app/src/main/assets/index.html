@@ -34,7 +34,7 @@
   header h1 { margin: 0; font-size: 22px; font-weight: 700; }
   header .sub { font-size: 14px; opacity: .9; margin-top: 2px; }
   .icon-btn { background: rgba(255,255,255,.18); border: 0; color: #fff; border-radius: 12px; padding: 10px 14px; font-size: 15px; }
-  main { padding: 14px 14px 100px; }
+  main { padding: 14px 14px 32px; }
   h2 { font-size: 14px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin: 22px 4px 6px; font-weight: 700; }
   .help { font-size: 15px; color: var(--muted); margin: 0 4px 10px; }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px; margin-bottom: 14px; box-shadow: var(--shadow); }
@@ -150,6 +150,18 @@
   .btn.disliked { background: var(--grey-soft); color: var(--ink); border-color: var(--grey-line); }
   .btn.small { flex: 0 0 auto; min-width: 0; padding: 10px 16px; font-size: 15px; }
   .empty { color: var(--muted); font-size: 16px; padding: 6px 4px 14px; }
+  header .who { display: flex; align-items: center; gap: 10px; }
+  .avatar { flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%; border: 2px solid rgba(255,255,255,.75); background: rgba(255,255,255,.18);
+    display: flex; align-items: center; justify-content: center; padding: 0; transition: transform .12s ease, background-color .2s; }
+  .avatar svg { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; }
+  .avatar svg circle { fill: #fff; stroke: none; }
+  .avatar.on { background: #fff; } .avatar.on svg { stroke: #7A2E1F; } .avatar.on svg circle { fill: #7A2E1F; }
+  .avatar:active { transform: scale(.92); }
+  .filtro.vista { grid-template-columns: repeat(2, 1fr); margin: 0 0 14px; }
+  .filtro.vista button { padding: 12px 4px 11px; }
+  .filtro.vista button b { font-size: 15.5px; }
+  .prefs-top { margin: 0 0 4px; }
+  h2.prefs-title { font-size: 22px; text-transform: none; letter-spacing: 0; color: var(--ink); margin: 14px 4px 12px; }
   nav { position: fixed; bottom: 0; left: 0; right: 0; display: flex; background: var(--card);
     border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); z-index: 5; }
   nav button { flex: 1; border: 0; background: none; padding: 16px 0 18px; font-size: 16px; color: var(--muted); font-weight: 700; }
@@ -222,7 +234,8 @@
 <header>
   <div class="row">
     <div>
-      <h1 id="hello">Bologna Today</h1>
+      <div class="who"><h1 id="hello">Bologna Today</h1>
+        <button class="avatar" id="tab-prefs" aria-label="Le mie scelte"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.2" r="4.2"/><path d="M3.8 20.4c.9-4.1 4.2-6.6 8.2-6.6s7.3 2.5 8.2 6.6"/></svg></button></div>
       <div class="sub" id="updated"></div>
     </div>
     <button class="icon-btn" id="refresh">Aggiorna</button>
@@ -230,6 +243,10 @@
 </header>
 
 <main>
+  <div class="filtro vista" id="tabs">
+    <button id="tab-events" class="on"><b>🎉 Weekend</b><small id="tab-events-n"></small></button>
+    <button id="tab-next"><b>🗓️ Prossimamente</b><small id="tab-next-n"></small></button>
+  </div>
   <section id="view-events">
     <div id="update"></div>
     <div id="notice"></div>
@@ -242,6 +259,8 @@
   </section>
 
   <section id="view-prefs" class="hidden">
+    <div class="prefs-top"><button class="btn small" id="prefs-back">← Torna agli eventi</button></div>
+    <h2 class="prefs-title">Le mie scelte</h2>
     <div class="card notice">Le modifiche si vedranno <b>al prossimo aggiornamento</b> (lunedì o giovedì sera), quando arrivano i nuovi eventi scelti per te.</div>
 
     <h2>Chi sei</h2>
@@ -298,11 +317,6 @@
   </section>
 </main>
 
-<nav>
-  <button id="tab-events" class="on">Weekend</button>
-  <button id="tab-next">Prossimamente</button>
-  <button id="tab-prefs">Le mie scelte</button>
-</nav>
 
 <div class="wizard hidden" id="wizard">
   <div id="wiz-body"></div>
@@ -526,7 +540,7 @@
   function renderEvents() {
     $("notice").innerHTML = st.pending
       ? '<div class="card notice">Hai fatto nuove scelte. Arriveranno <b>lunedì o giovedì sera</b>, con i nuovi eventi.' +
-        (HAS_TOKEN ? "" : ' Ricordati di <b>mandare le tue scelte</b> da «Le mie scelte».') + "</div>" : "";
+        (HAS_TOKEN ? "" : ' Ricordati di <b>mandare le tue scelte</b>: tocca l’omino accanto al tuo nome.') + "</div>" : "";
     var all = visible(), picks = explorePicks(all), ids = picks.map(function (e) { return e.id; });
     $("explore").innerHTML = picks.length ? "<h2>Ti potrebbe piacere?</h2>" +
       '<p class="help">Due eventi diversi dal solito. Rispondi Sì o No: così impariamo cosa ti piace.</p>' + picks.map(exploreCard).join("") : "";
@@ -539,21 +553,21 @@
       var n = list.filter(lungo).length;
       if (!n || n === list.length) return { bar: "", list: list };
       var f = filtro, bar = '<div class="filtro">' +
-        [["tutti", "Tutti", list.length], ["brevi", "📆 Pochi giorni", list.length - n], ["lunghi", "🏛️ Durano a lungo", n]].map(function (b) {
+        [["tutti", "Tutti", list.length], ["brevi", "📆 Brevi", list.length - n], ["lunghi", "🏛️ Lunghi", n]].map(function (b) {
           return '<button data-filtro="' + b[0] + '" class="' + (f === b[0] ? "on" : "") + '"><b>' + b[1] + "</b><small>" + b[2] + (b[2] === 1 ? " evento" : " eventi") + "</small></button>"; }).join("") +
-        "</div>" + (f === "lunghi" ? '<p class="help">Mostre, piste di ghiaccio e feste aperte per settimane: ci puoi andare quando vuoi.</p>' :
-          f === "brevi" ? '<p class="help">Eventi di uno o pochi giorni: se ti piacciono, segnati la data.</p>' : "");
+        "</div>" + (f === "lunghi" ? '<p class="help">Eventi lunghi: mostre, piste di ghiaccio e feste aperte per settimane. Ci puoi andare quando vuoi.</p>' :
+          f === "brevi" ? '<p class="help">Eventi brevi: durano uno o pochi giorni. Se ti piacciono, segnati la data.</p>' : "");
       return { bar: bar, list: f === "lunghi" ? list.filter(lungo) : f === "brevi" ? list.filter(function (e) { return !lungo(e); }) : list };
     }
     var html = "", next = "";
     if (!events) html = next = '<div class="card">Sto scaricando gli eventi… La prima volta serve internet.</div>';
     else if (!all.length) html = '<div class="card"><h3>I tuoi eventi stanno arrivando</h3><p class="desc">Ogni <b>lunedì e giovedì sera</b> Claude cerca gli eventi vicino a te in base a quello che ti piace. ' +
-      'Nel frattempo puoi scegliere i tuoi gusti in «Le mie scelte».</p></div>'; if (events && !all.length) next = html;
+      'Nel frattempo puoi scegliere i tuoi gusti: tocca l’omino accanto al tuo nome.</p></div>'; if (events && !all.length) next = html;
     else {
       var W1 = filtra(wk);
       html += "<h2>Questo weekend · " + fmtDate(SAT).slice(0, 5) + "–" + fmtDate(SUN).slice(0, 5) + "</h2>" + W1.bar;
       html += W1.list.length ? byCity(W1.list) : '<div class="empty">Niente in programma per questo weekend.</div>';
-      html += '<div class="card notice">Altri <b>' + (later.length + tba.length) + ' eventi</b> nelle prossime settimane: tocca <b>Prossimamente</b> qui sotto.</div>';
+      html += '<div class="card notice">Altri <b>' + (later.length + tba.length) + ' eventi</b> nelle prossime settimane: tocca <b>Prossimamente</b> in alto.</div>';
       var N1 = filtra(later);
       next = '<p class="help" style="margin-top:4px">Gli eventi delle prossime settimane e mesi, divisi per città (la più vicina prima) e in ordine di data.</p>' + N1.bar;
       next += N1.list.length ? byCity(N1.list) : '<div class="empty">Per ora niente di nuovo più avanti.</div>';
@@ -561,6 +575,8 @@
       html += '<p class="help" style="margin-top:16px">🌐 apre il sito dell\'evento · 📅 lo mette nell\'agenda del telefono · 👍 e 👎 ci insegnano i tuoi gusti · 📤 lo manda a qualcuno su WhatsApp.</p>';
     }
     $("list").innerHTML = beenCards() + html; $("list-next").innerHTML = next;
+    $("tab-events-n").textContent = fmtDate(SAT).slice(0, 5) + " – " + fmtDate(SUN).slice(0, 5);
+    var nn = events ? later.length + tba.length : 0; $("tab-next-n").textContent = nn + (nn === 1 ? " evento" : " eventi");
     if (animNext) { animNext = false; animateIn($("view-" + current)); }
     if (popId) { var pb = document.querySelector('[data-like="' + popId + '"]'); if (pb) pb.classList.add("pop"); popId = null; }
   }
@@ -879,11 +895,13 @@
     var changed = current !== view; current = view;
     ["events", "next", "prefs"].forEach(function (v) {
       $("view-" + v).classList.toggle("hidden", view !== v); $("tab-" + v).classList.toggle("on", view === v); });
+    $("tabs").classList.toggle("hidden", view === "prefs");
     window.scrollTo(0, 0);
     if (changed) animateIn($("view-" + view));
   }
   $("tab-events").onclick = function () { show("events"); };
-  $("tab-prefs").onclick = function () { show("prefs"); };
+  $("tab-prefs").onclick = function () { show(current === "prefs" ? "events" : "prefs"); };
+  $("prefs-back").onclick = function () { show("events"); };
   $("tab-next").onclick = function () { show("next"); };
 
   // ---------- nuova versione dell'app ----------
