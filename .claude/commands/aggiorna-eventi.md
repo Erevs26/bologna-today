@@ -3,7 +3,7 @@ Aggiorna gli eventi dell'app Bologna Today per i profili che hanno scelto i loro
 **Prima regola: niente gusti, niente ricerca.** Si cercano eventi solo per chi si è registrato, cioè chi ha mandato
 dall'app almeno un gusto: almeno una voce in `piace` o `altri_gusti`, oppure un 👍, una proposta accettata,
 una segnalazione o un «ci sono stato». Un messaggio con tutti gli elenchi vuoti non conta.
-Per chi non si è registrato (oggi, 10 dicembre 2026: Ezio, Gabriella e Alessia) lascia `data/eventi/<id>.json` con
+Per chi non si è registrato (al 12 dicembre 2026: Gabriella) lascia `data/eventi/<id>.json` con
 `"eventi": []` e non fare nessuna ricerca per lui: l'app gli dice di scegliere cosa gli piace. Non sprecare ricerche.
 
 Ogni persona ha il suo profilo e il suo elenco di eventi:
