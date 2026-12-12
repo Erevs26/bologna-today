@@ -21,7 +21,7 @@ nuove (`esplora: true` con `perche`).
 ## Com'è fatto il progetto
 - `android/`: app Android in Java senza dipendenze esterne. È una WebView che mostra
   `android/app/src/main/assets/index.html`: benvenuto a passi (chi sei → città → distanza → cosa ti piace →
-  riepilogo), eventi con "Ti potrebbe piacere?", menu ☰ in alto a destra (Le mie scelte, I miei Mi piace, testo più grande, aspetto, cambia persona, nuova versione, come funziona). Le scelte restano sul telefono e vengono
+  riepilogo), eventi con barra in basso (Proposte, Weekend, Prossimamente), menu ☰ in alto a destra (Le mie scelte, I miei Mi piace, testo più grande, aspetto, cambia persona, nuova versione, come funziona). Le scelte restano sul telefono e vengono
   mandate a Claude; i cambiamenti si vedono dal giovedì sera successivo.
 - `data/`: profili, categorie, un file di eventi per persona. L'app li scarica da raw.githubusercontent.com,
   quindi **il repository deve restare pubblico**. Formato nel README.
@@ -55,6 +55,9 @@ nell'app (`alRitorno`, `onResume`) o tirando giù la pagina; meteo del weekend (
 «Oggi!» e «Domani» sulle foto; testo più grande (`setTextZoom`); vista «I miei Mi piace»; «Come funziona».
 Versione 12 (10 dicembre 2026): tolta la divisione per giorni (all'utente non piaceva), resta quella per città; il meteo è
 sul pulsante Weekend (media delle massime di sabato e domenica, cielo del giorno peggiore).
+Versione 13 (12 dicembre 2026): barra fissa in basso con Proposte, Weekend e Prossimamente; Tutti / Brevi / Lunghi sempre visibili
+sotto il saluto; le proposte (`esplora: true`) hanno una scheda tutta loro con «Ti interessa?» Sì / No / «Sì, ma non questo
+evento» (il tipo piace, quell’evento no: `proposte_si_tipo_non_questo`); distanza 75 km.
 Versione 5 (9 dicembre 2026): orario e prezzo (campi `orario`, `prezzo`, `gratis`), «Manda a qualcuno», scheda
 «Prossimamente» separata, avviso di nuova versione (`data/versione.json`: alzarlo insieme a versionCode).
 L'attività cloud può pubblicare solo se la Claude GitHub App è installata sul repository.
