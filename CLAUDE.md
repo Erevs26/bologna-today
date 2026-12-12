@@ -58,6 +58,8 @@ sul pulsante Weekend (media delle massime di sabato e domenica, cielo del giorno
 Versione 13 (12 dicembre 2026): barra fissa in basso con Proposte, Weekend e Prossimamente; Tutti / Brevi / Lunghi sempre visibili
 sotto il saluto; le proposte (`esplora: true`) hanno una scheda tutta loro con «Ti interessa?» Sì / No / «Sì, ma non questo
 evento» (il tipo piace, quell’evento no: `proposte_si_tipo_non_questo`); distanza 75 km.
+Versione 14 (12 dicembre 2026): barra in basso solo con icona e scritta, numeri come notifiche sull’icona, sul Weekend
+l’icona del meteo con la temperatura; saluto e Tutti / Brevi / Lunghi in un unico blocco colorato fisso in alto.
 Versione 5 (9 dicembre 2026): orario e prezzo (campi `orario`, `prezzo`, `gratis`), «Manda a qualcuno», scheda
 «Prossimamente» separata, avviso di nuova versione (`data/versione.json`: alzarlo insieme a versionCode).
 L'attività cloud può pubblicare solo se la Claude GitHub App è installata sul repository.

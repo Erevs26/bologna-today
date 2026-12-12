@@ -29,10 +29,14 @@
   html, body { margin: 0; background: var(--bg); color: var(--ink);
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 17px; line-height: 1.4; }
   button { font: inherit; cursor: pointer; }
-  #top { position: sticky; top: 0; z-index: 5; }
-  header { background: var(--head); color: #fff; padding: 18px 18px 14px; }
+  #top { position: sticky; top: 0; z-index: 5; background: var(--head); box-shadow: 0 4px 14px rgba(40,15,8,.18); }
+  header { color: #fff; padding: 18px 18px 14px; }
   /* Tutti / Brevi / Lunghi: fissi sotto il saluto */
-  .fbar { background: var(--bg); padding: 10px 14px; border-bottom: 1px solid var(--line); box-shadow: 0 4px 10px rgba(60,30,20,.06); }
+  .fbar { padding: 0 14px 14px; margin-top: -2px; }
+  .fbar .filtro button { padding: 8px 4px 7px; gap: 2px; background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.2); color: #fff; box-shadow: none; }
+  .fbar .filtro button small { color: rgba(255,255,255,.75); }
+  .fbar .filtro button.on { background: #FFF8F0; border-color: #FFF8F0; color: #7A2E1F; }
+  .fbar .filtro button.on small { color: #7A2E1F; }
   .fbar .filtro { margin: 0; }
   #list > h2:first-child, #explore > h2:first-child { margin-top: 6px; }
   .fbar .filtro button { padding: 8px 4px 7px; gap: 2px; }
@@ -40,16 +44,17 @@
   .nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 6; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
     background: var(--card); border-top: 1px solid var(--line); box-shadow: 0 -4px 14px rgba(60,30,20,.08);
     padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); }
-  .nav button { border: 0; background: none; color: var(--muted); border-radius: 14px; padding: 7px 2px 6px; min-width: 0;
-    display: flex; flex-direction: column; align-items: center; gap: 3px; line-height: 1.15; position: relative;
+  .nav button { border: 0; background: none; color: var(--muted); border-radius: 14px; padding: 9px 2px 8px; min-width: 0;
+    display: flex; flex-direction: column; align-items: center; gap: 5px; line-height: 1.15; position: relative;
     transition: transform .12s ease, background-color .2s, color .2s; }
-  .nav button i { font-style: normal; font-size: 21px; line-height: 1; height: 22px; }
+  .nav button i { font-style: normal; font-size: 24px; line-height: 1; height: 26px; position: relative; }
   .nav button b { font-size: 13.5px; white-space: nowrap; }
-  .nav button small { font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
   .nav button.on { background: var(--accent-soft); color: var(--accent); }
   .nav button:active { transform: scale(.94); }
-  .nav .badge { position: absolute; top: 3px; left: calc(50% + 8px); min-width: 19px; height: 19px; padding: 0 5px; border-radius: 10px;
-    background: var(--fill); color: #fff; font-size: 11.5px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .nav .badge { position: absolute; top: -6px; left: 17px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px;
+    background: var(--fill); color: #fff; font-size: 12px; font-style: normal; font-weight: 800; line-height: 1;
+    display: flex; align-items: center; justify-content: center; border: 2px solid var(--card); box-sizing: content-box; }
+  .nav .badge.meteo { background: #3F6FA8; }
   main { padding-bottom: 104px !important; }
   /* proposte: ti interessa? */
   .ask { font-size: 18px; font-weight: 800; color: var(--accent); margin: 14px 0 0; }
@@ -306,9 +311,9 @@
 </div>
 
 <nav class="nav" id="tabs">
-  <button id="tab-proposte"><i>💡</i><b>Proposte</b><small id="tab-proposte-n"></small></button>
-  <button id="tab-events" class="on"><i>🎉</i><b>Weekend</b><small id="tab-events-n"></small></button>
-  <button id="tab-next"><i>🗓️</i><b>Prossimamente</b><small id="tab-next-n"></small></button>
+  <button id="tab-proposte"><i>💡<em class="badge hidden" id="tab-proposte-n"></em></i><b>Proposte</b></button>
+  <button id="tab-events" class="on"><i><span id="tab-events-ico">🎉</span><em class="badge meteo hidden" id="tab-events-n"></em></i><b>Weekend</b></button>
+  <button id="tab-next"><i>🗓️<em class="badge hidden" id="tab-next-n"></em></i><b>Prossimamente</b></button>
 </nav>
 <main>
   <section id="view-proposte" class="hidden">
@@ -536,12 +541,13 @@
   function meteoDi(d) { return meteo && meteo.giorni && d >= TODAY ? meteo.giorni[d] : null; }
   function piove(d) { var m = meteoDi(d); return !!m && (m.p >= 60 || (m.c >= 51 && m.c !== 45 && m.c !== 48 && m.p >= 40)); }
   // meteo del weekend: media delle massime di sabato e domenica; come cielo, il peggiore dei due
-  function meteoWeekend() {
-    var g = [meteoDi(SAT), meteoDi(SUN)].filter(Boolean); if (!g.length) return "";
+  function meteoW() {   // media delle massime di sabato e domenica, cielo del giorno peggiore
+    var g = [meteoDi(SAT), meteoDi(SUN)].filter(Boolean); if (!g.length) return null;
     var c = g.reduce(function (x, m) { return Math.max(x, m.c === 45 || m.c === 48 ? 3 : m.c); }, 0);
     var t = Math.round(g.reduce(function (x, m) { return x + m.max; }, 0) / g.length);
-    return " · " + tempo(c)[0] + " " + gradi(t);
+    return { ico: tempo(c)[0], t: gradi(t) };
   }
+  function badge(id, v) { var b = $(id); b.textContent = v; b.classList.toggle("hidden", v === "" || v == null); }
   // al chiuso: lo scrive la ricerca (al_chiuso); se manca lo indoviniamo dal tipo di evento
   function alChiuso(e) { return e.al_chiuso != null ? !!e.al_chiuso : /^(arte|spettacoli|laboratori|fiere|musica)$/.test(e.categoria); }
   var chiusoOra = false;
@@ -695,9 +701,7 @@
       ? '<p class="help">Eventi diversi dal solito. <b>Sì</b>: ti piace questo tipo di evento. <b>No</b>: non ti interessa. ' +
         '<b>Sì, ma non questo evento</b>: il tipo ti piace, ma proprio questo no (lo togliamo e ne cerchiamo altri così).</p>' + picks.map(exploreCard).join("")
       : '<div class="card"><p class="desc" style="margin:0">Per ora nessuna proposta nuova. Arrivano con gli eventi, <b>lunedì e giovedì sera</b>.</p></div>');
-    var np = picks.length; $("tab-proposte-n").textContent = np ? np + (np === 1 ? " nuova" : " nuove") : "nessuna";
-    var bd = $("tab-proposte").querySelector(".badge"); if (bd) bd.remove();
-    if (np) $("tab-proposte").insertAdjacentHTML("beforeend", '<span class="badge">' + np + "</span>");
+    badge("tab-proposte-n", picks.length || "");
     var ev = all.filter(function (e) { return ids.indexOf(e.id) < 0; });
     var dated = ev.filter(function (e) { return e.inizio; }).sort(function (a, b) {
       var sa = a.inizio < TODAY ? TODAY : a.inizio, sb = b.inizio < TODAY ? TODAY : b.inizio; return sa < sb ? -1 : sa > sb ? 1 : 0; });
@@ -734,8 +738,8 @@
       html += '<p class="help" style="margin-top:16px">🌐 apre il sito dell\'evento · 📅 lo mette nell\'agenda del telefono · 👍 e 👎 ci insegnano i tuoi gusti · 📤 lo manda a qualcuno su WhatsApp.</p>';
     }
     $("list").innerHTML = beenCards() + html; $("list-next").innerHTML = next; renderBar();
-    $("tab-events-n").textContent = fmtDate(SAT).slice(0, 5) + " – " + fmtDate(SUN).slice(0, 5) + meteoWeekend();
-    var nn = events ? later.length + tba.length : 0; $("tab-next-n").textContent = nn + (nn === 1 ? " evento" : " eventi");
+    var mw = meteoW(); $("tab-events-ico").textContent = mw ? mw.ico : "🎉"; badge("tab-events-n", mw ? mw.t : "");
+    badge("tab-next-n", events ? later.length + tba.length || "" : "");
     if (animNext) { animNext = false; animateIn($("view-" + current)); }
     if (popId) { var pb = document.querySelector('[data-like="' + popId + '"]'); if (pb) pb.classList.add("pop"); popId = null; }
   }
