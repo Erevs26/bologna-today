@@ -1,6 +1,6 @@
 # Preferenze eventi – Alessandro
 
-Aggiornato: 10 dicembre 2026 (sera)
+Aggiornato: 14 dicembre 2026
 
 ## Città e distanza
 Bologna, 50 km (modificabili nell'app)
@@ -67,11 +67,25 @@ Bologna, 50 km (modificabili nell'app)
 - Pittura e disegno
 - Fiere d'arte
 - Mercatini di Natale
+- Teatro (prosa) (dal 14/12)
+- Rock e pop (dal 14/12)
+- Serate di ballo (dal 14/12)
+- Carnevale (dal 14/12)
 
 Gusti molto ampi: ama soprattutto antiquariato, usato, collezionismo e fiere. Le proposte nuove possono puntare su musica, teatro, laboratori artistici e tradizioni.
 
+## Altro che piace
+(niente per ora)
+
 ## Non piace
 - Classica e opera
+- Presepi e presepi viventi (dal 14/12)
+- Mostre di fotografia (dal 14/12)
+- Fuochi d'artificio (dal 14/12)
+- Grandi mostre d'arte e mostre nei musei: 3 👎 ciascuna (Calcio. Autobiografia di un Paese, Magnus, Da Gaudí a Picasso;
+  Amati riflessi, AGO Modena, Cuoghi Corsello). Restano spuntate nell'app, ma per la regola dei 2 👎 non proporle più
+  (al massimo una mostra molto vicina ai suoi gusti: motori, collezionismo, fumetto, antiquariato)
+- Mercatini artigianali di artisti (👎 DecomelArt)
 - Fiere enogastronomiche grandi in fiera (2 👎: Slow Wine Fair, SANA Food): non riproporle, anche se la categoria è tra i "Piace" (sagre e degustazioni sì)
 
 ## Preferenze arrivate dall'app
@@ -89,3 +103,14 @@ Gusti molto ampi: ama soprattutto antiquariato, usato, collezionismo e fiere. Le
   Proposte sì: Nadèl dal Cuntadèn (poi 👎), Laboratori al MAMbo, Arte Fiera, Mercatino di Natale della Basilica di San Francesco.
   Proposte no: Santa Lucia, concerti di musica classica, presentazioni di libri (Festivamente).
   Nessun "Altro che piace", nessun «Ci sei andato?», nessuna segnalazione.
+- 14/12/2026 (issue #18, aggiornata il 14/12, la più recente): 65 sottocategorie (aggiunti Teatro, Rock e pop, Serate di ballo,
+  Carnevale); non piace: Classica e opera, Presepi, Mostre di fotografia, Fuochi d'artificio.
+  👍 eventi: Incanti & Mercanti a Budrio, Nerd Show, Moto bolognesi degli anni '60, Mercato Antiquario in Piazza Santo Stefano,
+  Voltone del Podestà, Riuso di Castenaso, Mirandola, Savigno, Bologna City Run 2027 (5 km).
+  👎 eventi nuovi: Calcio. Autobiografia di un Paese, Piò (presepi), Rassegna del Presepio, Mercatino solidale di San Francesco,
+  Seguendo la stella (Dozza), AGO Modena, Magnus, Claerbout, Cuoghi Corsello, Elliott Erwitt, Da Gaudí a Picasso, DecomelArt.
+  Ci sei andato?: La Piazzola → non ci è andato (nessun giudizio).
+  Proposte sì: Nadèl dal Cuntadèn, Laboratori al MAMbo, Arte Fiera 2027, Mercatino solidale di San Francesco, Carnevale di Cento 2027.
+  Proposte no: presepi, mostre di fotografia, fuochi (San Silvestro, roghi delle Befane), Geppi Cucciari.
+  «Sì, ma non questo evento»: Iacchetti «Buongiorno, Ministro!» (teatro), Max Pezzali (rock/pop), Gran Ballo Ottocentesco (ballo)
+  → cercare altri spettacoli di teatro, concerti rock/pop e serate di ballo, ma non riproporre quei tre.
