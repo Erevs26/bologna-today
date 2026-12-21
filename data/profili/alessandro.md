@@ -1,6 +1,6 @@
 # Preferenze eventi – Alessandro
 
-Aggiornato: 14 dicembre 2026
+Aggiornato: 21 dicembre 2026
 
 ## Città e distanza
 Bologna, 50 km (modificabili nell'app)
@@ -87,6 +87,8 @@ Gusti molto ampi: ama soprattutto antiquariato, usato, collezionismo e fiere. Le
   (al massimo una mostra molto vicina ai suoi gusti: motori, collezionismo, fumetto, antiquariato)
 - Mercatini artigianali di artisti (👎 DecomelArt)
 - Fiere enogastronomiche grandi in fiera (2 👎: Slow Wine Fair, SANA Food): non riproporle, anche se la categoria è tra i "Piace" (sagre e degustazioni sì)
+- Mostre a tema motori (👎 Moto bolognesi degli anni '60, che prima aveva 👍): niente mostre; fiere e raduni di auto e moto d'epoca restano tra i "Piace"
+- Teatro di prosa classico (👎 «L'importanza di chiamarsi Ernest»): preferire commedie e teatro comico contemporaneo
 
 ## Preferenze arrivate dall'app
 - 9/12/2026 (issue #2): scelte iniziali dall'app, 57 sottocategorie. Nessun evento con ♡ e nessuna risposta alle proposte.
@@ -114,3 +116,7 @@ Gusti molto ampi: ama soprattutto antiquariato, usato, collezionismo e fiere. Le
   Proposte no: presepi, mostre di fotografia, fuochi (San Silvestro, roghi delle Befane), Geppi Cucciari.
   «Sì, ma non questo evento»: Iacchetti «Buongiorno, Ministro!» (teatro), Max Pezzali (rock/pop), Gran Ballo Ottocentesco (ballo)
   → cercare altri spettacoli di teatro, concerti rock/pop e serate di ballo, ma non riproporre quei tre.
+- 19/12/2026 (issue #23, la più recente): stesse 65 sottocategorie e stessi "non piace".
+  Cambiamenti: «Moto bolognesi degli anni '60» passa da 👍 a 👎; nuovo 👎 a «L'importanza di chiamarsi Ernest» (teatro classico).
+  👍 restano: Incanti & Mercanti a Budrio, Nerd Show, Mercato Antiquario Santo Stefano, Riuso di Castenaso, Mirandola, Savigno, Bologna City Run.
+  Proposte e «Sì, ma non questo evento» uguali al #18. Nessun "Altro che piace", nessuna segnalazione.
